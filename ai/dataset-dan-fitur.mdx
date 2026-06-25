@@ -175,14 +175,15 @@ df_hapus = df.dropna()
 print(f"Setelah hapus baris: {len(df_hapus)} baris tersisa dari {len(df)}")
 
 # Cara 2: Isi dengan nilai rata-rata (untuk numerik)
+# Gunakan assignment langsung agar aman dengan pandas versi terbaru
 df_isi = df.copy()
-df_isi['nilai'].fillna(df_isi['nilai'].mean(), inplace=True)
-df_isi['usia'].fillna(df_isi['usia'].median(), inplace=True)
+df_isi['nilai'] = df_isi['nilai'].fillna(df_isi['nilai'].mean())
+df_isi['usia']  = df_isi['usia'].fillna(df_isi['usia'].median())
 print("\nSetelah diisi rata-rata/median:")
 print(df_isi[['nilai', 'usia']])
 
 # Cara 3: Isi dengan modus (untuk kategorikal)
-df_isi['kota'].fillna(df_isi['kota'].mode()[0], inplace=True)
+df_isi['kota'] = df_isi['kota'].fillna(df_isi['kota'].mode()[0])
 print("\nKolom kota setelah diisi modus:")
 print(df_isi['kota'].tolist())
 
@@ -285,6 +286,7 @@ print(df_encoded)
 print()
 
 # Dengan scikit-learn (untuk integrasi di pipeline)
+# sparse_output=False agar hasilnya berupa array biasa (bukan sparse matrix)
 encoder = OneHotEncoder(sparse_output=False, drop='first')
 kota_encoded = encoder.fit_transform(df[['kota']])
 nama_kolom = encoder.get_feature_names_out(['kota'])

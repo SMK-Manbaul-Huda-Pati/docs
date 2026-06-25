@@ -89,7 +89,7 @@ Ini adalah klasifikasi paling fundamental — seberapa "cerdas" sebuah AI diband
 
   **Mengapa AGI sulit diwujudkan?**
 
-  ```
+  ```text
   Manusia bisa:
   ✅ Belajar naik sepeda → langsung tahu cara naik motor (transfer learning alami)
   ✅ Membaca novel → bisa menulis novel sendiri dengan gaya serupa
@@ -212,7 +212,7 @@ Ini tentang **mekanisme** bagaimana AI belajar dari data untuk membuat keputusan
   ])
 
   # Minta AI menemukan 3 kelompok pelanggan
-  kmeans = KMeans(n_clusters=3, random_state=42)
+  kmeans = KMeans(n_clusters=3, n_init=10, random_state=42)
   kelompok = kmeans.fit_predict(data_pelanggan)
 
   # AI secara mandiri menemukan:
@@ -392,7 +392,7 @@ Ini tentang **domain aplikasi** — AI digunakan untuk melakukan apa?
   | **Humanoid Robot** | Robot berbentuk manusia | Atlas (Boston Dynamics), Optimus (Tesla) |
 
   **Komponen AI dalam robotika:**
-  ```
+  ```text
   Sensor (mata/telinga robot)
       ↓
   Persepsi (Computer Vision + pemrosesan sensor)
@@ -463,7 +463,7 @@ Ini tentang **domain aplikasi** — AI digunakan untuk melakukan apa?
   | Whisper | OpenAI | Transkripsi audio ke teks |
 
   **Cara kerja dasar Generative AI (Large Language Model):**
-  ```
+  ```text
   Input teks (prompt)
        ↓
   Tokenisasi (teks dipecah jadi "token")

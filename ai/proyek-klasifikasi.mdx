@@ -1,5 +1,5 @@
 ---
-title: "Proyek ML: Klasifikasi Bunga Iris dengan Python"
+title: "Proyek ML: Klasifikasi Bunga Iris Pakai Scikit-Learn"
 sidebarTitle: "Proyek Klasifikasi"
 description: "Bangun model Machine Learning pertamamu: klasifikasi bunga Iris menggunakan Python dan scikit-learn, lengkap dengan kode dan evaluasi model."
 ---
@@ -35,10 +35,10 @@ Tujuan proyek ini adalah melatih sebuah model yang, ketika diberi 4 angka ukuran
 <Steps>
 
   <Step title="Persiapan Lingkungan">
-    Pertama, pastikan semua library yang dibutuhkan sudah terinstal. Jika kamu menggunakan Google Colab, `scikit-learn` dan `pandas` sudah tersedia — kamu hanya perlu menginstal `seaborn` jika ingin visualisasi yang lebih bagus.
+    Pertama, pastikan semua library yang dibutuhkan sudah terinstal. Jika kamu menggunakan Google Colab, semua library berikut sudah tersedia secara bawaan — cukup jalankan sel import-nya!
 
     ```bash
-    pip install scikit-learn pandas matplotlib seaborn
+    pip install scikit-learn pandas matplotlib
     ```
 
     Kemudian, impor semua library di awal notebook-mu:
@@ -48,7 +48,6 @@ Tujuan proyek ini adalah melatih sebuah model yang, ketika diberi 4 angka ukuran
     import numpy as np
     import pandas as pd
     import matplotlib.pyplot as plt
-    import seaborn as sns
 
     # Scikit-learn untuk ML
     from sklearn.datasets import load_iris
@@ -460,7 +459,7 @@ plt.show()
 <CardGroup cols={2}>
   <Card title="Yang Sudah Kamu Pelajari" icon="graduation-cap">
     - Memuat dan mengeksplorasi dataset dengan pandas
-    - Visualisasi data dengan matplotlib dan seaborn
+    - Visualisasi data dengan matplotlib
     - Membagi data latih dan uji dengan `train_test_split`
     - Melatih model `DecisionTreeClassifier`
     - Mengevaluasi dengan akurasi, classification report, dan confusion matrix

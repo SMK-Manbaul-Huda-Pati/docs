@@ -1,5 +1,5 @@
 ---
-title: "Proyek: Membuat Chatbot Sederhana dengan Python"
+title: "Proyek Python: Membuat Chatbot Sederhana dengan Gemini"
 sidebarTitle: "Proyek Chatbot"
 description: "Buat chatbot sendiri dari nol: mulai dari chatbot rule-based tanpa AI hingga chatbot cerdas menggunakan Gemini API dari Google, lengkap dengan UI web."
 ---
@@ -246,8 +246,12 @@ Sekarang kita naik level! Dengan Gemini API dari Google, chatbot kamu bisa memah
     Install library resmi Google untuk mengakses Gemini API:
 
     ```bash
-    pip install google-generativeai python-dotenv
+    pip install google-genai python-dotenv
     ```
+
+    <Note>
+      Sejak akhir 2024, Google merilis SDK baru yang lebih modern bernama **`google-genai`**. Library lama (`google-generativeai`) sudah tidak aktif dikembangkan dan dukungannya telah berakhir. Selalu gunakan `google-genai` untuk proyek baru.
+    </Note>
 
     Buat file `.env` di folder proyekmu untuk menyimpan API key:
 
@@ -271,10 +275,11 @@ Sekarang kita naik level! Dengan Gemini API dari Google, chatbot kamu bisa memah
 
     ```python
     # chatbot_gemini.py
-    # Chatbot AI menggunakan Google Gemini API
+    # Chatbot AI menggunakan Google Gemini API (google-genai SDK)
 
     import os
-    import google.generativeai as genai
+    from google import genai
+    from google.genai import types
     from dotenv import load_dotenv
 
     # Muat API key dari file .env
@@ -288,9 +293,9 @@ Sekarang kita naik level! Dengan Gemini API dari Google, chatbot kamu bisa memah
         )
 
     # ============================================================
-    # 1. KONFIGURASI MODEL GEMINI
+    # 1. BUAT CLIENT GEMINI
     # ============================================================
-    genai.configure(api_key=API_KEY)
+    client = genai.Client(api_key=API_KEY)
 
     # Instruksi sistem: mendefinisikan kepribadian dan peran chatbot
     SYSTEM_INSTRUCTION = """
@@ -305,20 +310,17 @@ Sekarang kita naik level! Dengan Gemini API dari Google, chatbot kamu bisa memah
     - Jika tidak tahu jawabannya, akui dengan jujur
     """
 
-    # Inisialisasi model
-    model = genai.GenerativeModel(
-        model_name="gemini-1.5-flash",   # Model gratis dan cepat
-        system_instruction=SYSTEM_INSTRUCTION,
-        generation_config=genai.GenerationConfig(
-            temperature=0.7,     # 0.0 = deterministik, 1.0 = kreatif
-            max_output_tokens=1024,
-        )
-    )
-
     # ============================================================
     # 2. MULAI SESI CHAT (mengingat riwayat percakapan)
     # ============================================================
-    chat_session = model.start_chat(history=[])
+    chat_session = client.chats.create(
+        model="gemini-2.0-flash",   # Model gratis dan cepat
+        config=types.GenerateContentConfig(
+            system_instruction=SYSTEM_INSTRUCTION,
+            temperature=0.7,        # 0.0 = deterministik, 1.0 = kreatif
+            max_output_tokens=1024,
+        )
+    )
 
     # ============================================================
     # 3. FUNGSI KIRIM PESAN
@@ -403,29 +405,27 @@ Sekarang kita naik level! Dengan Gemini API dari Google, chatbot kamu bisa memah
 
     import os
     import gradio as gr
-    import google.generativeai as genai
+    from google import genai
+    from google.genai import types
     from dotenv import load_dotenv
 
     # Muat konfigurasi
     load_dotenv()
-    genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
+    client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
-    # Inisialisasi model
-    model = genai.GenerativeModel(
-        model_name="gemini-1.5-flash",
-        system_instruction=(
-            "Kamu adalah asisten belajar bernama Edu untuk siswa SMK. "
-            "Gunakan bahasa Indonesia yang ramah dan mudah dipahami. "
-            "Berikan penjelasan dengan contoh nyata dan semangati siswa."
-        ),
-        generation_config=genai.GenerationConfig(
+    # Simpan sesi chat per pengguna (untuk demo: satu sesi global)
+    chat_session = client.chats.create(
+        model="gemini-2.0-flash",
+        config=types.GenerateContentConfig(
+            system_instruction=(
+                "Kamu adalah asisten belajar bernama Edu untuk siswa SMK. "
+                "Gunakan bahasa Indonesia yang ramah dan mudah dipahami. "
+                "Berikan penjelasan dengan contoh nyata dan semangati siswa."
+            ),
             temperature=0.7,
             max_output_tokens=1024,
         )
     )
-
-    # Simpan sesi chat per pengguna (untuk demo: satu sesi global)
-    chat_session = model.start_chat(history=[])
 
 
     def respond(message: str, history: list) -> str:
@@ -555,7 +555,8 @@ Setelah chatbot berhasil dibuat, kamu bisa mempublikasikannya ke internet secara
 
 import os
 import streamlit as st
-import google.generativeai as genai
+from google import genai
+from google.genai import types
 
 # Konfigurasi halaman
 st.set_page_config(
@@ -574,32 +575,32 @@ if not API_KEY:
     st.error("❌ API key tidak ditemukan. Tambahkan GEMINI_API_KEY di Streamlit Secrets.")
     st.stop()
 
-genai.configure(api_key=API_KEY)
-
 # ============================================================
-# Inisialisasi Model dan Session State
+# Inisialisasi Client dan Session State
 # ============================================================
 @st.cache_resource
-def get_model():
-    return genai.GenerativeModel(
-        model_name="gemini-1.5-flash",
-        system_instruction=(
-            "Kamu adalah Edu, asisten belajar untuk siswa SMK Indonesia. "
-            "Gunakan bahasa Indonesia yang ramah, jelas, dan mudah dipahami. "
-            "Berikan contoh nyata dan semangati siswa dalam belajar."
-        ),
-        generation_config=genai.GenerationConfig(
-            temperature=0.7,
-            max_output_tokens=1024,
-        )
-    )
+def get_client():
+    return genai.Client(api_key=API_KEY)
 
-model = get_model()
+client = get_client()
+
+CHAT_CONFIG = types.GenerateContentConfig(
+    system_instruction=(
+        "Kamu adalah Edu, asisten belajar untuk siswa SMK Indonesia. "
+        "Gunakan bahasa Indonesia yang ramah, jelas, dan mudah dipahami. "
+        "Berikan contoh nyata dan semangati siswa dalam belajar."
+    ),
+    temperature=0.7,
+    max_output_tokens=1024,
+)
 
 # Inisialisasi riwayat chat di session state
 if "chat_history" not in st.session_state:
     st.session_state.chat_history = []
-    st.session_state.chat_session = model.start_chat(history=[])
+    st.session_state.chat_session = client.chats.create(
+        model="gemini-2.0-flash",
+        config=CHAT_CONFIG,
+    )
 
 # ============================================================
 # Tampilan UI
@@ -636,7 +637,10 @@ with st.sidebar:
     st.header("⚙️ Pengaturan")
     if st.button("🗑️ Reset Percakapan", use_container_width=True):
         st.session_state.chat_history = []
-        st.session_state.chat_session = model.start_chat(history=[])
+        st.session_state.chat_session = client.chats.create(
+            model="gemini-2.0-flash",
+            config=CHAT_CONFIG,
+        )
         st.rerun()
 
     st.divider()
@@ -655,7 +659,7 @@ with st.sidebar:
   2. **Buat `requirements.txt`**:
      ```text
      streamlit
-     google-generativeai
+     google-genai
      ```
 
   3. **Daftar di Streamlit Cloud**: Buka [share.streamlit.io](https://share.streamlit.io) dan login dengan GitHub
