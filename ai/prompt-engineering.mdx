@@ -1,0 +1,260 @@
+---
+title: "Prompt Engineering: Seni Berbicara dengan AI"
+sidebarTitle: "Prompt Engineering"
+description: "Pelajari cara membuat prompt yang efektif untuk mendapatkan jawaban AI terbaik, dari teknik zero-shot hingga chain-of-thought prompting."
+---
+
+Bayangkan kamu punya asisten yang sangat pintar, tapi ia hanya bisa bekerja sebaik instruksi yang kamu berikan. Itulah hubunganmu dengan AI — semakin baik cara kamu berbicara dengannya, semakin berguna jawabannya. Kemampuan membuat instruksi yang tepat untuk AI inilah yang disebut **Prompt Engineering**, dan ini adalah salah satu skill paling berharga di era teknologi saat ini.
+
+## Apa Itu Prompt?
+
+**Prompt** adalah instruksi atau pertanyaan yang kamu berikan kepada AI. Setiap kali kamu mengetik sesuatu di ChatGPT, Gemini, atau Claude, kamu sedang membuat sebuah prompt.
+
+Prompt bisa sesederhana "Apa itu fotosintesis?" atau sekompleks sebuah paragraf panjang yang menjelaskan konteks, peran AI, format jawaban yang kamu inginkan, dan batasan-batasan tertentu.
+
+<Note>
+  Dalam dunia profesional, orang yang ahli merancang prompt untuk keperluan bisnis disebut **Prompt Engineer**. Ini adalah salah satu profesi baru yang muncul berkat perkembangan AI Generatif.
+</Note>
+
+## Mengapa Prompt Engineering Penting?
+
+**Output berkualitas = Prompt berkualitas.** Prinsip ini adalah inti dari prompt engineering. AI tidak bisa membaca pikiranmu — ia hanya bisa merespons apa yang kamu tulis.
+
+Dengan prompt yang buruk, kamu akan mendapatkan:
+- Jawaban yang terlalu umum dan tidak berguna
+- Informasi yang tidak relevan dengan kebutuhanmu
+- Format yang sulit dibaca atau digunakan
+- Jawaban yang terlalu panjang atau terlalu pendek
+
+Sebaliknya, dengan prompt yang baik, kamu bisa:
+- Mendapatkan jawaban yang spesifik dan langsung berguna
+- Meminta format tertentu (daftar, tabel, kode, dsb.)
+- Mengarahkan AI untuk berpikir seperti pakar di bidang tertentu
+- Menghemat waktu karena tidak perlu bolak-balik meminta perbaikan
+
+## Elemen Prompt yang Baik
+
+Sebuah prompt berkualitas tinggi biasanya memiliki empat elemen utama:
+
+<Steps>
+  <Step title="Konteks: Berikan Latar Belakang">
+    Ceritakan kepada AI **siapa kamu** dan **situasi yang sedang kamu hadapi**. Semakin relevan konteks yang kamu berikan, semakin tepat sasaran jawaban AI.
+
+    Contoh: *"Saya siswa SMK kelas 11 jurusan RPL yang sedang belajar Python untuk pertama kali..."*
+  </Step>
+  <Step title="Instruksi Spesifik: Katakan dengan Jelas Apa yang Kamu Mau">
+    Hindari instruksi yang ambigu. Gunakan kata kerja yang jelas seperti: **jelaskan**, **buatkan**, **rangkum**, **bandingkan**, **listkan**, atau **terjemahkan**.
+
+    Hindari: *"Ceritakan tentang Python"*
+
+    Lebih baik: *"Jelaskan 5 tipe data dasar di Python beserta contoh penggunaannya"*
+  </Step>
+  <Step title="Format Output: Tentukan Bentuk Jawabannya">
+    AI bisa menyesuaikan format jawabannya sesuai permintaanmu. Kamu bisa meminta: **poin-poin**, **tabel**, **kode program**, **paragraf pendek**, **format markdown**, dsb.
+
+    Contoh: *"...Jawab dalam format tabel dengan kolom: Nama Tipe Data, Contoh Nilai, dan Kapan Digunakan."*
+  </Step>
+  <Step title="Contoh (Opsional tapi Ampuh): Tunjukkan Apa yang Kamu Harapkan">
+    Jika kamu punya contoh output ideal, sertakan dalam prompt. Ini sangat membantu AI memahami gaya, format, dan level detail yang kamu inginkan.
+
+    Contoh: *"...Gunakan gaya bahasa seperti ini: 'Integer adalah tipe data untuk angka bulat, misalnya: x = 10'"*
+  </Step>
+</Steps>
+
+## Teknik-Teknik Prompt Engineering
+
+Ada beberapa teknik yang sudah terbukti menghasilkan output AI yang lebih baik. Kuasai ini dan kamu akan jauh lebih produktif!
+
+### Zero-Shot Prompting
+Langsung meminta AI melakukan sesuatu **tanpa memberikan contoh** sama sekali. Cocok untuk tugas-tugas sederhana atau umum.
+
+<CodeGroup>
+```text Contoh Zero-Shot
+Terjemahkan kalimat berikut ke dalam Bahasa Inggris:
+"Selamat datang di sekolah kami. Semoga kamu nyaman belajar di sini."
+```
+</CodeGroup>
+
+### Few-Shot Prompting
+Memberikan **beberapa contoh** sebelum mengajukan permintaan utama. Teknik ini sangat efektif untuk memandu AI mengikuti pola atau format yang kamu inginkan.
+
+<CodeGroup>
+```text Contoh Few-Shot
+Ubah kalimat berikut menjadi lebih formal. Berikut beberapa contohnya:
+
+Informal: "Eh, lo tau gak sih cara install Python?"
+Formal: "Apakah Anda mengetahui cara menginstal Python?"
+
+Informal: "Makasih ya udah bantu gue kemarin"
+Formal: "Terima kasih atas bantuan yang Anda berikan kemarin."
+
+Sekarang ubah kalimat ini:
+Informal: "Wah, tugasnya susah banget, gue ga ngerti sama sekali"
+```
+</CodeGroup>
+
+### Chain-of-Thought (CoT) Prompting
+Meminta AI untuk **berpikir langkah demi langkah** sebelum memberikan jawaban akhir. Teknik ini sangat berguna untuk soal matematika, logika, atau analisis yang kompleks.
+
+<CodeGroup>
+```text Contoh Chain-of-Thought
+Sebuah toko elektronik menjual laptop seharga Rp 8.000.000.
+Sedang ada diskon 15%, lalu dikenakan pajak 11%.
+Berapa harga akhir yang harus dibayar?
+
+Pikirkan langkah demi langkah sebelum memberikan jawaban akhir.
+```
+</CodeGroup>
+
+### Role Prompting
+Memberikan AI **peran atau persona tertentu** sebelum mengajukan pertanyaan. Ini membuat AI menyesuaikan gaya bahasa, tingkat kedalaman, dan perspektifnya sesuai peran tersebut.
+
+<CodeGroup>
+```text Contoh Role Prompting
+Kamu adalah seorang guru matematika SMA yang sabar dan senang menggunakan
+analogi kehidupan sehari-hari untuk menjelaskan konsep yang sulit.
+
+Jelaskan konsep "fungsi" dalam matematika kepada siswa kelas 10 yang
+baru pertama kali mendengar istilah ini.
+```
+</CodeGroup>
+
+## Prompt Buruk vs Prompt Baik
+
+Perbandingan berikut menunjukkan betapa besar perbedaan yang bisa dibuat hanya dengan memperbaiki cara kamu menulis prompt:
+
+| # | ❌ Prompt Buruk | ✅ Prompt Baik |
+|---|---|---|
+| 1 | "Jelaskan AI" | "Jelaskan apa itu Artificial Intelligence dalam 3 paragraf pendek untuk siswa SMK yang belum pernah belajar IT" |
+| 2 | "Buatkan kode" | "Buatkan kode Python untuk menghitung nilai rata-rata dari sebuah list angka. Sertakan komentar pada setiap baris penting" |
+| 3 | "Tolong bantu tugasku" | "Saya punya esai 500 kata tentang dampak media sosial. Berikan feedback: apa yang sudah baik, apa yang perlu diperbaiki, dan satu saran konkret" |
+| 4 | "Terjemahkan ini" | "Terjemahkan teks berikut dari Bahasa Indonesia ke Bahasa Inggris dengan gaya formal untuk laporan bisnis: [teks]" |
+| 5 | "Ringkas artikel ini" | "Ringkas artikel berikut menjadi maksimal 5 poin utama dalam format bullet points: [artikel]" |
+
+## Contoh Prompt per Kategori
+
+Berikut adalah kumpulan contoh prompt yang bisa langsung kamu gunakan atau modifikasi sesuai kebutuhanmu:
+
+<Accordion title="✍️ Prompt untuk Menulis dan Bahasa">
+  **Membuat Esai:**
+  ```text
+  Kamu adalah asisten menulis akademik. Bantu saya membuat kerangka esai 
+  argumentatif tentang "Dampak Media Sosial terhadap Produktivitas Belajar Remaja".
+  
+  Sertakan: 1 paragraf pembuka, 3 argumen utama dengan masing-masing 1 sub-argumen, 
+  dan 1 paragraf kesimpulan. Gunakan bahasa Indonesia yang formal namun mudah dipahami.
+  ```
+
+  **Memperbaiki Tulisan:**
+  ```text
+  Perbaiki tulisan berikut dari segi tata bahasa, ejaan, dan kejelasan kalimat.
+  Pertahankan makna aslinya. Tampilkan versi yang sudah diperbaiki saja:
+  
+  [Tempelkan tulisanmu di sini]
+  ```
+
+  **Merangkum Teks Panjang:**
+  ```text
+  Rangkum teks berikut menjadi:
+  - 3 poin utama (maksimal 1 kalimat per poin)
+  - 1 kalimat kesimpulan keseluruhan
+  
+  Teks: [Tempelkan teks di sini]
+  ```
+</Accordion>
+
+<Accordion title="💻 Prompt untuk Coding dan Pemrograman">
+  **Meminta Penjelasan Kode:**
+  ```text
+  Jelaskan kode Python berikut baris per baris dengan bahasa yang mudah 
+  dipahami pemula. Setelah penjelasan, sebutkan apa yang dilakukan 
+  program ini secara keseluruhan:
+  
+  def hitung_nilai(nilai_list):
+      total = sum(nilai_list)
+      rata_rata = total / len(nilai_list)
+      return rata_rata
+  ```
+
+  **Meminta Kode Baru:**
+  ```text
+  Buatkan program Python sederhana untuk:
+  - Meminta pengguna memasukkan 5 nilai ujian
+  - Menghitung rata-rata
+  - Menampilkan grade (A/B/C/D/E) berdasarkan rata-rata
+  
+  Gunakan: input(), list, loop for, dan kondisi if-elif-else.
+  Tambahkan komentar pada setiap bagian penting.
+  ```
+
+  **Menemukan Bug:**
+  ```text
+  Kode Python berikut seharusnya menampilkan bilangan genap dari 1 sampai 20,
+  tapi ada yang salah. Temukan bugnya dan jelaskan cara memperbaikinya:
+  
+  for i in range(1, 20):
+      if i % 2 = 0:
+          print(i)
+  ```
+</Accordion>
+
+<Accordion title="🔍 Prompt untuk Analisis dan Penelitian">
+  **Membandingkan Dua Hal:**
+  ```text
+  Bandingkan Python dan JavaScript sebagai bahasa pemrograman pertama 
+  untuk dipelajari oleh siswa SMK. Gunakan format tabel dengan kolom:
+  Aspek, Python, JavaScript. 
+  
+  Aspek yang dibandingkan: kemudahan belajar, ketersediaan pekerjaan, 
+  komunitas, dan tools yang tersedia.
+  ```
+
+  **Membuat Soal Ujian:**
+  ```text
+  Kamu adalah guru mata pelajaran Pemrograman Web SMK.
+  Buatkan 5 soal pilihan ganda tentang HTML dasar dengan tingkat kesulitan sedang.
+  
+  Format setiap soal:
+  - Nomor dan pertanyaan
+  - 4 pilihan jawaban (A, B, C, D)
+  - Kunci jawaban (di bagian akhir semua soal)
+  - Penjelasan singkat mengapa jawaban itu benar
+  ```
+
+  **Analisis Kritis:**
+  ```text
+  Analisis kelebihan dan kekurangan penggunaan AI di dalam kelas sekolah.
+  Berikan perspektif dari sudut pandang: (1) siswa, (2) guru, dan (3) orang tua.
+  Sajikan dalam format yang terstruktur dan seimbang.
+  ```
+</Accordion>
+
+## Tips Menghindari Halusinasi AI
+
+AI terkadang memberikan informasi yang salah tapi terdengar sangat meyakinkan — ini disebut **halusinasi**. Berikut cara mengatasinya:
+
+<Tip>
+  **Cara menghindari dan mengatasi halusinasi AI:**
+
+  1. **Minta AI menyebutkan sumbernya** — tambahkan "Sebutkan sumber atau referensi untuk klaim ini" di akhir promptmu
+  2. **Minta AI mengakui ketidaktahuannya** — tambahkan "Jika kamu tidak yakin, katakan 'Saya tidak yakin' daripada mengarang jawaban"
+  3. **Verifikasi fakta penting** — selalu cek data seperti statistik, tanggal, nama, dan kutipan ke sumber terpercaya
+  4. **Gunakan pertanyaan lanjutan** — tanya "Kamu yakin dengan informasi ini?" atau "Apa dasar dari klaim ini?"
+  5. **Pecah pertanyaan kompleks** — untuk topik spesifik, tanya satu hal dalam satu waktu daripada memborong semua pertanyaan
+</Tip>
+
+<Warning>
+  Jangan gunakan AI sebagai satu-satunya sumber untuk informasi penting seperti kesehatan, hukum, atau keputusan finansial. AI adalah alat bantu, bukan pengganti pakar atau sumber terpercaya.
+</Warning>
+
+## Ringkasan
+
+Selamat! Kamu sudah mempelajari fondasi prompt engineering. Ingat poin-poin kunci ini:
+
+- **Prompt** adalah instruksi yang kamu berikan ke AI — kualitas output bergantung pada kualitas prompt
+- Prompt yang baik memiliki empat elemen: **konteks, instruksi spesifik, format output, dan contoh**
+- Ada empat teknik utama: **zero-shot, few-shot, chain-of-thought, dan role prompting**
+- Selalu **verifikasi fakta penting** karena AI bisa berhalusinasi
+- Prompt engineering adalah **skill yang bisa dilatih** — semakin sering berlatih, semakin baik hasilnya
+
+Praktik adalah kunci! Coba modifikasi contoh-contoh prompt di atas dan perhatikan bagaimana perubahan kecil bisa menghasilkan perbedaan besar pada output AI.

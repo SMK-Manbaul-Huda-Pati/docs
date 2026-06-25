@@ -1,0 +1,602 @@
+---
+title: "Dasar HTML dan CSS untuk Membuat Halaman Web"
+sidebarTitle: "HTML & CSS"
+description: "Pelajari HTML untuk struktur dan CSS untuk tampilan halaman web. Lengkap dengan contoh kode dan latihan membuat kartu profil sederhana."
+---
+
+Sebelum kamu bisa membuat website yang keren, kamu perlu mengenal dua bahasa dasar yang selalu dipakai bersama: **HTML** dan **CSS**. HTML bertugas membangun *struktur* halaman — seperti kerangka tulang pada tubuh manusia — sementara CSS mengurus *tampilan* halaman, mulai dari warna, ukuran font, hingga tata letak. Keduanya bukan bahasa pemrograman, melainkan bahasa *markup* dan *styling*, sehingga lebih mudah dipelajari sebagai titik awal perjalananmu di dunia web.
+
+## Apa Itu HTML?
+
+HTML singkatan dari **HyperText Markup Language**. HTML menggunakan *tag* untuk memberi tahu browser bagaimana menampilkan konten. Setiap tag ditulis di antara tanda `<` dan `>`, dan sebagian besar tag memiliki pasangan pembuka dan penutup.
+
+```html
+<p>Ini adalah paragraf.</p>
+```
+
+Tag `<p>` adalah tag pembuka, dan `</p>` adalah tag penutup. Konten di antara keduanya itulah yang ditampilkan di browser.
+
+## Struktur Dokumen HTML
+
+Setiap file HTML yang valid harus memiliki struktur dasar seperti berikut:
+
+```html
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Judul Halaman</title>
+  </head>
+  <body>
+    <!-- Konten halaman ada di sini -->
+    <h1>Halo, Dunia!</h1>
+  </body>
+</html>
+```
+
+<CardGroup cols={2}>
+  <Card title="<!DOCTYPE html>" icon="file-code">
+    Memberitahu browser bahwa ini adalah dokumen HTML5 — versi HTML terbaru yang digunakan saat ini.
+  </Card>
+  <Card title="<html>" icon="globe">
+    Elemen akar yang membungkus seluruh konten halaman. Atribut `lang="id"` menandakan bahasa Indonesia.
+  </Card>
+  <Card title="<head>" icon="gear">
+    Berisi informasi tentang halaman (metadata) yang tidak ditampilkan langsung di browser, seperti judul dan link ke CSS.
+  </Card>
+  <Card title="<body>" icon="eye">
+    Semua konten yang akan terlihat oleh pengguna — teks, gambar, tombol, dll — ditulis di dalam tag ini.
+  </Card>
+</CardGroup>
+
+## Tag-Tag HTML Penting
+
+Berikut adalah tag-tag yang paling sering kamu gunakan saat membangun halaman web:
+
+<Accordion title="Tag Judul dan Teks">
+  HTML menyediakan enam level judul, dari `<h1>` (paling besar dan penting) hingga `<h6>` (paling kecil). Tag `<p>` digunakan untuk paragraf biasa.
+
+  ```html
+  <h1>Judul Utama Halaman</h1>
+  <h2>Sub Judul</h2>
+  <h3>Sub-Sub Judul</h3>
+  <p>Ini adalah paragraf yang berisi teks panjang.</p>
+  ```
+
+  <Note>
+    Gunakan `<h1>` hanya **satu kali** per halaman untuk judul utama. Ini penting untuk SEO (Search Engine Optimization) agar halaman kamu mudah ditemukan di Google.
+  </Note>
+</Accordion>
+
+<Accordion title="Tag Tautan dan Gambar">
+  Tag `<a>` digunakan untuk membuat tautan (*link*), dan `<img>` untuk menampilkan gambar.
+
+  ```html
+  <!-- Tautan ke halaman lain -->
+  <a href="https://www.google.com">Kunjungi Google</a>
+
+  <!-- Tautan yang membuka tab baru -->
+  <a href="https://www.google.com" target="_blank">Buka di Tab Baru</a>
+
+  <!-- Gambar dengan teks alternatif -->
+  <img src="foto-profil.jpg" alt="Foto profil saya" />
+  ```
+
+  Atribut `alt` pada `<img>` sangat penting — ini teks yang muncul jika gambar gagal dimuat, dan juga membantu pengguna dengan gangguan penglihatan.
+</Accordion>
+
+<Accordion title="Tag Daftar">
+  Ada dua jenis daftar: **tidak berurutan** (`<ul>`) yang ditandai dengan bullet, dan **berurutan** (`<ol>`) yang ditandai dengan angka. Setiap item daftar menggunakan tag `<li>`.
+
+  ```html
+  <!-- Daftar tidak berurutan (bullet) -->
+  <ul>
+    <li>HTML</li>
+    <li>CSS</li>
+    <li>JavaScript</li>
+  </ul>
+
+  <!-- Daftar berurutan (angka) -->
+  <ol>
+    <li>Buka VS Code</li>
+    <li>Buat file baru</li>
+    <li>Tulis kode HTML</li>
+    <li>Simpan dan buka di browser</li>
+  </ol>
+  ```
+</Accordion>
+
+<Accordion title="Tag Kontainer: div dan span">
+  `<div>` dan `<span>` adalah tag kontainer serbaguna yang digunakan untuk mengelompokkan elemen lain.
+
+  ```html
+  <!-- div adalah block element (mengambil satu baris penuh) -->
+  <div class="kartu">
+    <h2>Nama Siswa</h2>
+    <p>Kelas XII RPL</p>
+  </div>
+
+  <!-- span adalah inline element (hanya sebesar kontennya) -->
+  <p>Nilai kamu: <span class="nilai-merah">60</span> — perlu ditingkatkan!</p>
+  ```
+
+  Perbedaannya: `<div>` selalu mulai di baris baru (block), sementara `<span>` mengalir bersama teks di sekitarnya (inline).
+</Accordion>
+
+<Accordion title="Tag Form dan Input">
+  Form digunakan untuk mengumpulkan data dari pengguna, seperti formulir pendaftaran atau login.
+
+  ```html
+  <form action="/kirim" method="POST">
+    <label for="nama">Nama Lengkap:</label>
+    <input type="text" id="nama" name="nama" placeholder="Masukkan namamu" />
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" placeholder="contoh@email.com" />
+
+    <label for="jurusan">Jurusan:</label>
+    <select id="jurusan" name="jurusan">
+      <option value="rpl">Rekayasa Perangkat Lunak</option>
+      <option value="tkj">Teknik Komputer Jaringan</option>
+      <option value="mm">Multimedia</option>
+    </select>
+
+    <button type="submit">Kirim Data</button>
+  </form>
+  ```
+</Accordion>
+
+## Atribut HTML
+
+Atribut memberikan informasi tambahan pada tag HTML. Atribut ditulis di dalam tag pembuka.
+
+| Atribut | Digunakan Pada | Fungsi |
+|---------|---------------|--------|
+| `id` | Semua elemen | Pengidentifikasi unik untuk satu elemen |
+| `class` | Semua elemen | Pengelompokan elemen untuk styling CSS |
+| `href` | `<a>` | URL tujuan tautan |
+| `src` | `<img>`, `<script>` | Lokasi file gambar atau skrip |
+| `alt` | `<img>` | Teks alternatif jika gambar tidak tampil |
+| `type` | `<input>`, `<button>` | Jenis input (text, email, password, dll.) |
+
+```html
+<div id="profil-utama" class="kartu kartu-biru">
+  <img src="foto.jpg" alt="Foto profil Budi" class="foto-bulat" />
+  <a href="halaman-lain.html" id="link-profil">Lihat Profil Lengkap</a>
+</div>
+```
+
+<Tip>
+  Gunakan `id` untuk elemen yang **unik** (hanya muncul sekali di halaman), dan `class` untuk elemen yang muncul **berulang kali**. Satu elemen bisa memiliki beberapa class, dipisahkan dengan spasi.
+</Tip>
+
+---
+
+## Apa Itu CSS?
+
+CSS singkatan dari **Cascading Style Sheets**. CSS digunakan untuk mengatur tampilan elemen HTML — mulai dari warna teks, ukuran font, jarak antar elemen, hingga tata letak halaman secara keseluruhan.
+
+## Cara Menghubungkan CSS ke HTML
+
+Ada tiga cara menambahkan CSS ke halaman HTML:
+
+<Steps>
+  <Step title="Inline CSS — Langsung di Tag HTML">
+    CSS ditulis langsung pada atribut `style` di dalam tag HTML. Cara ini praktis untuk perubahan kecil, tapi tidak disarankan untuk proyek besar karena sulit dikelola.
+
+    ```html
+    <p style="color: red; font-size: 18px;">Teks ini berwarna merah.</p>
+    <h1 style="background-color: yellow; padding: 10px;">Judul dengan Background</h1>
+    ```
+  </Step>
+
+  <Step title="Internal CSS — Di Dalam Tag style">
+    CSS ditulis di dalam tag `<style>` yang diletakkan di bagian `<head>`. Cocok untuk halaman tunggal yang tidak berbagi style dengan halaman lain.
+
+    ```html
+    <!DOCTYPE html>
+    <html lang="id">
+      <head>
+        <style>
+          p {
+            color: blue;
+            font-size: 16px;
+          }
+          h1 {
+            color: darkgreen;
+          }
+        </style>
+      </head>
+      <body>
+        <h1>Judul Hijau</h1>
+        <p>Paragraf berwarna biru.</p>
+      </body>
+    </html>
+    ```
+  </Step>
+
+  <Step title="External CSS — File CSS Terpisah (Direkomendasikan)">
+    CSS ditulis di file `.css` terpisah dan dihubungkan ke HTML menggunakan tag `<link>` di bagian `<head>`. Inilah cara yang **paling direkomendasikan** karena memudahkan pengelolaan style untuk banyak halaman sekaligus.
+
+    ```html
+    <!-- Di file index.html -->
+    <head>
+      <link rel="stylesheet" href="style.css" />
+    </head>
+    ```
+
+    ```css
+    /* Di file style.css */
+    p {
+      color: blue;
+      font-size: 16px;
+    }
+    ```
+  </Step>
+</Steps>
+
+## Selektor CSS
+
+Selektor menentukan elemen HTML mana yang akan diberi style.
+
+```css
+/* Selektor Elemen — menarget semua tag <p> */
+p {
+  color: gray;
+}
+
+/* Selektor Class — menarget semua elemen dengan class="kartu" */
+.kartu {
+  background-color: white;
+  border: 1px solid #ddd;
+}
+
+/* Selektor ID — menarget elemen dengan id="header-utama" */
+#header-utama {
+  background-color: navy;
+  color: white;
+}
+
+/* Selektor Gabungan — elemen <p> di dalam .kartu */
+.kartu p {
+  font-size: 14px;
+  color: #555;
+}
+```
+
+<Warning>
+  Jangan terlalu banyak menggunakan selektor ID (`#`) untuk styling. Karena ID sangat spesifik, sulit di-override jika perlu. Lebih baik gunakan **class** untuk mayoritas styling kamu.
+</Warning>
+
+## Properti CSS Dasar
+
+<CardGroup cols={2}>
+  <Card title="Warna & Latar" icon="palette">
+    ```css
+    .elemen {
+      color: #333333;           /* warna teks */
+      background-color: #f5f5f5; /* warna latar */
+      opacity: 0.8;             /* transparansi */
+    }
+    ```
+  </Card>
+  <Card title="Teks & Font" icon="font">
+    ```css
+    .elemen {
+      font-size: 16px;
+      font-weight: bold;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      line-height: 1.6;
+    }
+    ```
+  </Card>
+  <Card title="Margin & Padding" icon="square-dashed">
+    ```css
+    .elemen {
+      margin: 16px;          /* jarak luar */
+      margin-top: 8px;       /* jarak luar atas saja */
+      padding: 12px 24px;    /* jarak dalam: atas-bawah kiri-kanan */
+    }
+    ```
+  </Card>
+  <Card title="Border & Ukuran" icon="border-all">
+    ```css
+    .elemen {
+      border: 2px solid #ccc;
+      border-radius: 8px;   /* sudut melengkung */
+      width: 300px;
+      height: 200px;
+    }
+    ```
+  </Card>
+</CardGroup>
+
+## Box Model CSS
+
+Setiap elemen HTML adalah sebuah "kotak" yang terdiri dari empat lapisan:
+
+```
+┌─────────────────────────────┐
+│           MARGIN            │  ← Jarak luar (transparan)
+│  ┌───────────────────────┐  │
+│  │        BORDER         │  │  ← Garis tepi elemen
+│  │  ┌─────────────────┐  │  │
+│  │  │     PADDING     │  │  │  ← Jarak dalam (ikut warna background)
+│  │  │  ┌───────────┐  │  │  │
+│  │  │  │  CONTENT  │  │  │  │  ← Isi elemen (teks, gambar, dll)
+│  │  │  └───────────┘  │  │  │
+│  │  └─────────────────┘  │  │
+│  └───────────────────────┘  │
+└─────────────────────────────┘
+```
+
+```css
+.kotak-contoh {
+  /* Content */
+  width: 200px;
+  height: 100px;
+
+  /* Padding — jarak antara konten dan border */
+  padding: 20px;
+
+  /* Border — garis tepi */
+  border: 3px solid steelblue;
+
+  /* Margin — jarak antara elemen ini dengan elemen lain */
+  margin: 16px;
+
+  /* Tip: gunakan box-sizing agar padding tidak menambah lebar total */
+  box-sizing: border-box;
+}
+```
+
+<Note>
+  Dengan `box-sizing: border-box`, lebar elemen yang kamu tulis sudah **termasuk** padding dan border. Ini membuat perhitungan layout jauh lebih mudah. Banyak developer menerapkannya ke semua elemen di awal proyek dengan `* { box-sizing: border-box; }`.
+</Note>
+
+---
+
+## Contoh Proyek: Kartu Profil Siswa
+
+Sekarang saatnya praktik! Kita akan membuat **kartu profil siswa** menggunakan HTML dan CSS. Kartu ini akan menampilkan foto, nama, kelas, dan deskripsi singkat.
+
+<CodeGroup>
+
+```html index.html
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kartu Profil Siswa</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+
+    <div class="halaman">
+      <div class="kartu-profil">
+        <!-- Bagian foto profil -->
+        <div class="foto-container">
+          <img
+            src="https://i.pravatar.cc/120"
+            alt="Foto profil Andi Pratama"
+            class="foto-profil"
+          />
+        </div>
+
+        <!-- Bagian informasi -->
+        <div class="info">
+          <h2 class="nama">Andi Pratama</h2>
+          <span class="badge">XII RPL 2</span>
+          <p class="deskripsi">
+            Siswa SMK yang antusias belajar web development.
+            Suka membuat project kecil-kecilan dengan HTML, CSS, dan JavaScript.
+          </p>
+        </div>
+
+        <!-- Bagian keahlian -->
+        <div class="keahlian">
+          <h3>Keahlian</h3>
+          <ul class="daftar-keahlian">
+            <li>HTML &amp; CSS</li>
+            <li>JavaScript Dasar</li>
+            <li>Desain Figma</li>
+          </ul>
+        </div>
+
+        <!-- Tombol aksi -->
+        <div class="aksi">
+          <a href="#" class="tombol tombol-utama">Lihat Portofolio</a>
+          <a href="#" class="tombol tombol-kedua">Hubungi Saya</a>
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>
+```
+
+```css style.css
+/* ===========================
+   Reset & Base Styles
+=========================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: #f0f4f8;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* ===========================
+   Halaman Wrapper
+=========================== */
+.halaman {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 32px 16px;
+}
+
+/* ===========================
+   Kartu Profil
+=========================== */
+.kartu-profil {
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+  padding: 32px 24px;
+  max-width: 360px;
+  width: 100%;
+  text-align: center;
+}
+
+/* ===========================
+   Foto Profil
+=========================== */
+.foto-container {
+  margin-bottom: 16px;
+}
+
+.foto-profil {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;          /* membuat gambar jadi lingkaran */
+  border: 4px solid #4f8ef7;
+  object-fit: cover;
+}
+
+/* ===========================
+   Informasi Siswa
+=========================== */
+.info {
+  margin-bottom: 20px;
+}
+
+.nama {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1a202c;
+  margin-bottom: 8px;
+}
+
+.badge {
+  display: inline-block;
+  background-color: #ebf4ff;
+  color: #4f8ef7;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+}
+
+.deskripsi {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.7;
+}
+
+/* ===========================
+   Keahlian
+=========================== */
+.keahlian {
+  border-top: 1px solid #eee;
+  padding-top: 20px;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.keahlian h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 10px;
+}
+
+.daftar-keahlian {
+  list-style: none;
+  padding: 0;
+}
+
+.daftar-keahlian li {
+  font-size: 14px;
+  color: #444;
+  padding: 4px 0;
+  padding-left: 20px;
+  position: relative;
+}
+
+.daftar-keahlian li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: #4f8ef7;
+  font-weight: bold;
+}
+
+/* ===========================
+   Tombol Aksi
+=========================== */
+.aksi {
+  display: flex;
+  gap: 10px;
+}
+
+.tombol {
+  flex: 1;
+  padding: 10px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  transition: opacity 0.2s;
+}
+
+.tombol:hover {
+  opacity: 0.85;
+}
+
+.tombol-utama {
+  background-color: #4f8ef7;
+  color: white;
+}
+
+.tombol-kedua {
+  background-color: #edf2ff;
+  color: #4f8ef7;
+}
+```
+
+</CodeGroup>
+
+Simpan kedua file di folder yang sama, lalu buka `index.html` di browser. Kamu akan melihat kartu profil yang sudah terstyling rapi!
+
+<Tip>
+  Coba modifikasi kartu di atas: ganti warna `#4f8ef7` dengan warna favoritmu, ubah nama dan kelas, atau tambahkan lebih banyak keahlian. Eksperimen adalah cara terbaik untuk belajar CSS!
+</Tip>
+
+## Ringkasan
+
+<CardGroup cols={3}>
+  <Card title="HTML = Struktur" icon="code">
+    Menentukan **apa** yang ada di halaman: teks, gambar, tautan, form, dan lain-lain menggunakan tag markup.
+  </Card>
+  <Card title="CSS = Tampilan" icon="paintbrush">
+    Menentukan **bagaimana** tampilan elemen: warna, ukuran, jarak, font, dan tata letak halaman.
+  </Card>
+  <Card title="Langkah Selanjutnya" icon="arrow-right">
+    Pelajari **JavaScript** untuk menambahkan interaktivitas — membuat tombol, animasi, dan logika ke halamanmu!
+  </Card>
+</CardGroup>

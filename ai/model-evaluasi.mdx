@@ -1,0 +1,523 @@
+---
+title: "Evaluasi Model Machine Learning: Mengukur Kualitas"
+sidebarTitle: "Evaluasi Model"
+description: "Pelajari metrik evaluasi untuk klasifikasi dan regresi, cara mengatasi overfitting, dan teknik cross-validation untuk model yang lebih andal."
+---
+
+Kamu sudah membuat model Machine Learning — selamat! Tapi bagaimana kamu tahu apakah model tersebut benar-benar bagus atau tidak? Di sinilah **evaluasi model** berperan. Evaluasi bukan sekadar formalitas — ini adalah langkah kritis untuk memastikan modelmu layak digunakan di dunia nyata, bukan hanya terlihat bagus di data latihan. Di halaman ini, kamu akan mempelajari berbagai metrik evaluasi, memahami Confusion Matrix, dan belajar cara mendiagnosis serta memperbaiki masalah pada model ML.
+
+## Mengapa Evaluasi Model Itu Penting?
+
+Bayangkan kamu membuat model prediksi penyakit yang katanya akurasi 95% — kedengarannya luar biasa! Tapi jika ternyata model itu selalu memprediksi "tidak sakit" untuk semua orang, dan kebetulan 95% orang memang sehat, maka model itu sama sekali tidak berguna. Itulah mengapa satu metrik saja tidak cukup — kamu perlu memahami kinerja model dari berbagai sudut pandang.
+
+<Note>
+  Pilihan metrik evaluasi yang tepat tergantung pada jenis masalah (klasifikasi vs regresi) dan konteks bisnis. Tidak ada metrik universal yang cocok untuk semua situasi.
+</Note>
+
+---
+
+## Metrik Evaluasi untuk Klasifikasi
+
+### Confusion Matrix: Fondasi Semua Metrik
+
+Confusion Matrix adalah tabel yang merangkum semua kemungkinan hasil prediksi model klasifikasi. Memahaminya adalah kunci untuk memahami semua metrik evaluasi klasifikasi.
+
+```
+                    PREDIKSI MODEL
+                  Positif    Negatif
+AKTUAL  Positif │   TP    │   FN   │
+        Negatif │   FP    │   TN   │
+```
+
+| Istilah | Kepanjangan | Arti | Contoh (Prediksi Sakit/Tidak) |
+|---|---|---|---|
+| **TP** | True Positive | Prediksi positif, aktual positif ✅ | Diprediksi sakit → memang sakit |
+| **TN** | True Negative | Prediksi negatif, aktual negatif ✅ | Diprediksi sehat → memang sehat |
+| **FP** | False Positive | Prediksi positif, aktual negatif ❌ | Diprediksi sakit → ternyata sehat |
+| **FN** | False Negative | Prediksi negatif, aktual positif ❌ | Diprediksi sehat → ternyata sakit |
+
+<Warning>
+  Dalam konteks medis, **False Negative (FN)** jauh lebih berbahaya dari False Positive — lebih baik seseorang yang sehat diperiksa lebih lanjut (FP) daripada orang yang sakit tidak terdeteksi (FN). Inilah mengapa pemilihan metrik harus disesuaikan dengan konteks!
+</Warning>
+
+### Rumus dan Penjelasan Metrik Klasifikasi
+
+| Metrik | Rumus | Interpretasi | Kapan Digunakan |
+|---|---|---|---|
+| **Accuracy** | (TP + TN) / Total | % prediksi yang benar | Ketika kelas seimbang |
+| **Precision** | TP / (TP + FP) | Seberapa tepat prediksi positif | Ketika FP mahal (spam filter) |
+| **Recall** | TP / (TP + FN) | Seberapa banyak positif yang terdeteksi | Ketika FN mahal (deteksi penyakit) |
+| **F1-Score** | 2 × (P × R) / (P + R) | Keseimbangan Precision dan Recall | Ketika kelas tidak seimbang |
+
+```python
+import numpy as np
+import pandas as pd
+from sklearn.datasets import make_classification
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import (
+    accuracy_score,
+    precision_score,
+    recall_score,
+    f1_score,
+    confusion_matrix,
+    classification_report,
+    ConfusionMatrixDisplay
+)
+import matplotlib.pyplot as plt
+
+# =============================================
+# 1. Siapkan Data dan Latih Model
+# =============================================
+# Buat dataset sintetis untuk klasifikasi biner
+X, y = make_classification(
+    n_samples=300,
+    n_features=5,
+    n_classes=2,
+    random_state=42
+)
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.25, random_state=42
+)
+
+model = RandomForestClassifier(n_estimators=100, random_state=42)
+model.fit(X_train, y_train)
+y_pred = model.predict(X_test)
+
+# =============================================
+# 2. Hitung Semua Metrik
+# =============================================
+print("=" * 50)
+print("METRIK EVALUASI KLASIFIKASI")
+print("=" * 50)
+
+akurasi   = accuracy_score(y_test, y_pred)
+presisi   = precision_score(y_test, y_pred)
+recall    = recall_score(y_test, y_pred)
+f1        = f1_score(y_test, y_pred)
+
+print(f"  Accuracy  : {akurasi:.4f}  ({akurasi*100:.1f}%)")
+print(f"  Precision : {presisi:.4f}  ({presisi*100:.1f}%)")
+print(f"  Recall    : {recall:.4f}  ({recall*100:.1f}%)")
+print(f"  F1-Score  : {f1:.4f}  ({f1*100:.1f}%)")
+
+# =============================================
+# 3. Confusion Matrix
+# =============================================
+cm = confusion_matrix(y_test, y_pred)
+tn, fp, fn, tp = cm.ravel()
+
+print("\nConfusion Matrix:")
+print(cm)
+print()
+print(f"  True Positive  (TP): {tp}  ← Benar diprediksi Positif")
+print(f"  True Negative  (TN): {tn}  ← Benar diprediksi Negatif")
+print(f"  False Positive (FP): {fp}  ← Salah diprediksi Positif (harusnya Negatif)")
+print(f"  False Negative (FN): {fn}  ← Salah diprediksi Negatif (harusnya Positif)")
+
+# =============================================
+# 4. Laporan Lengkap
+# =============================================
+print("\nClassification Report:")
+print(classification_report(y_test, y_pred, target_names=['Kelas 0', 'Kelas 1']))
+
+# =============================================
+# 5. Visualisasi Confusion Matrix
+# =============================================
+fig, ax = plt.subplots(figsize=(6, 5))
+disp = ConfusionMatrixDisplay(confusion_matrix=cm,
+                               display_labels=['Negatif', 'Positif'])
+disp.plot(ax=ax, cmap='Blues', colorbar=False)
+ax.set_title('Confusion Matrix', fontsize=14, fontweight='bold')
+plt.tight_layout()
+plt.savefig('confusion_matrix.png', dpi=150, bbox_inches='tight')
+print("\nConfusion matrix disimpan sebagai 'confusion_matrix.png'")
+```
+
+---
+
+## Metrik Evaluasi untuk Regresi
+
+Untuk masalah regresi (prediksi angka), kita menggunakan metrik yang mengukur **seberapa jauh prediksi dari nilai aktual**.
+
+| Metrik | Rumus | Interpretasi | Catatan |
+|---|---|---|---|
+| **MAE** | mean(|y_aktual - y_pred|) | Rata-rata selisih absolut | Mudah dipahami, tidak sensitif outlier |
+| **MSE** | mean((y_aktual - y_pred)²) | Rata-rata kuadrat selisih | Menghukum error besar lebih berat |
+| **RMSE** | √MSE | Akar dari MSE, sama satuan dengan data | Paling umum digunakan |
+| **R² Score** | 1 - SS_res/SS_tot | Proporsi variansi yang dijelaskan model | 1.0 = sempurna, 0 = buruk |
+
+```python
+import numpy as np
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.metrics import (
+    mean_absolute_error,
+    mean_squared_error,
+    r2_score
+)
+
+# =============================================
+# 1. Dataset: Prediksi Nilai Akhir Siswa
+# =============================================
+np.random.seed(42)
+n = 150
+
+df = pd.DataFrame({
+    'jam_belajar':   np.random.uniform(1, 8, n),
+    'nilai_uts':     np.random.uniform(50, 95, n),
+    'kehadiran':     np.random.uniform(65, 100, n),
+    'tugas_selesai': np.random.uniform(60, 100, n),
+})
+
+# Nilai akhir ditentukan oleh kombinasi fitur + sedikit noise
+df['nilai_akhir'] = (
+    df['jam_belajar']   * 3.0 +
+    df['nilai_uts']     * 0.4 +
+    df['kehadiran']     * 0.2 +
+    df['tugas_selesai'] * 0.1 +
+    np.random.normal(0, 3, n)
+).clip(40, 100).round(1)
+
+X = df[['jam_belajar', 'nilai_uts', 'kehadiran', 'tugas_selesai']]
+y = df['nilai_akhir']
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.25, random_state=42
+)
+
+# =============================================
+# 2. Bandingkan Dua Model Regresi
+# =============================================
+models = {
+    'Linear Regression': LinearRegression(),
+    'Random Forest':     RandomForestRegressor(n_estimators=100, random_state=42)
+}
+
+print("=" * 60)
+print(f"{'Metrik':<15} {'Linear Regression':>20} {'Random Forest':>20}")
+print("=" * 60)
+
+hasil = {}
+for nama, model in models.items():
+    model.fit(X_train, y_train)
+    y_pred = model.predict(X_test)
+
+    mae  = mean_absolute_error(y_test, y_pred)
+    mse  = mean_squared_error(y_test, y_pred)
+    rmse = np.sqrt(mse)
+    r2   = r2_score(y_test, y_pred)
+
+    hasil[nama] = {'MAE': mae, 'MSE': mse, 'RMSE': rmse, 'R²': r2}
+
+for metrik in ['MAE', 'RMSE', 'R²']:
+    lr_val  = hasil['Linear Regression'][metrik]
+    rf_val  = hasil['Random Forest'][metrik]
+    print(f"{metrik:<15} {lr_val:>20.4f} {rf_val:>20.4f}")
+
+print("=" * 60)
+print()
+
+# =============================================
+# 3. Contoh Prediksi Individual
+# =============================================
+rf_model = models['Random Forest']
+rf_model.fit(X_train, y_train)
+
+siswa_baru = pd.DataFrame({
+    'jam_belajar':   [6.5, 2.0],
+    'nilai_uts':     [85, 58],
+    'kehadiran':     [95, 70],
+    'tugas_selesai': [90, 65]
+})
+
+prediksi = rf_model.predict(siswa_baru)
+print("Prediksi Nilai Akhir:")
+for i, pred in enumerate(prediksi):
+    print(f"  Siswa {i+1}: {pred:.1f}")
+
+# =============================================
+# 4. Interpretasi R² Score
+# =============================================
+rf_r2 = hasil['Random Forest']['R²']
+lr_r2 = hasil['Linear Regression']['R²']
+
+print(f"\nInterpretasi R² Score:")
+print(f"  Random Forest: R² = {rf_r2:.4f}")
+print(f"  → Model menjelaskan {rf_r2*100:.1f}% variasi nilai akhir siswa")
+print(f"\n  Linear Regression: R² = {lr_r2:.4f}")
+print(f"  → Model menjelaskan {lr_r2*100:.1f}% variasi nilai akhir siswa")
+```
+
+---
+
+## Overfitting dan Underfitting
+
+Dua masalah paling umum yang akan kamu temui saat membangun model ML adalah **overfitting** dan **underfitting**.
+
+<CardGroup cols={2}>
+  <Card title="Underfitting" icon="chart-area">
+    Model terlalu **sederhana** — tidak bisa menangkap pola dalam data. Performa buruk baik di data latih maupun data uji.
+
+    **Gejala:** Akurasi training rendah, akurasi testing juga rendah
+
+    **Penyebab:** Model terlalu sederhana, data latih terlalu sedikit, fitur kurang informatif
+
+    **Solusi:** Gunakan model lebih kompleks, tambah fitur, kurangi regularisasi
+  </Card>
+  <Card title="Overfitting" icon="chart-line">
+    Model terlalu **kompleks** — hafal data latih tapi gagal generalisasi ke data baru. Performa bagus di training tapi buruk di testing.
+
+    **Gejala:** Akurasi training sangat tinggi, akurasi testing jauh lebih rendah
+
+    **Penyebab:** Model terlalu kompleks, data latih terlalu sedikit, terlalu banyak fitur
+
+    **Solusi:** Regularisasi, lebih banyak data, dropout (deep learning), pruning
+  </Card>
+</CardGroup>
+
+```python
+import numpy as np
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.metrics import accuracy_score
+
+# Buat dataset simulasi
+np.random.seed(42)
+n = 200
+X = np.random.randn(n, 3)
+y = (X[:, 0] + X[:, 1] > 0).astype(int)
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.3, random_state=42
+)
+
+print("Ilustrasi Overfitting vs Underfitting dengan Decision Tree")
+print("=" * 65)
+print(f"{'Kedalaman (max_depth)':<25} {'Akurasi Train':>15} {'Akurasi Test':>15} {'Kondisi':>12}")
+print("-" * 65)
+
+for depth in [1, 2, 3, 5, 8, 15, None]:
+    model = DecisionTreeClassifier(max_depth=depth, random_state=42)
+    model.fit(X_train, y_train)
+
+    acc_train = accuracy_score(y_train, model.predict(X_train))
+    acc_test  = accuracy_score(y_test,  model.predict(X_test))
+
+    # Diagnosa kondisi
+    gap = acc_train - acc_test
+    if acc_train < 0.75:
+        kondisi = "Underfitting"
+    elif gap > 0.10:
+        kondisi = "Overfitting"
+    else:
+        kondisi = "✅ Ideal"
+
+    depth_str = str(depth) if depth else "Tak Terbatas"
+    print(f"{depth_str:<25} {acc_train:>14.1%} {acc_test:>14.1%} {kondisi:>13}")
+
+print()
+print("Kesimpulan:")
+print("  - max_depth=1 : terlalu sederhana → UNDERFITTING")
+print("  - max_depth=None : terlalu kompleks → OVERFITTING")
+print("  - max_depth=3-5 : keseimbangan optimal → IDEAL")
+
+# =============================================
+# Cara Mengatasi Overfitting dengan Regularisasi
+# =============================================
+print("\n" + "=" * 50)
+print("Solusi: Regularisasi (Batasi Kompleksitas Model)")
+print("=" * 50)
+
+# Decision Tree dengan batasan untuk cegah overfitting
+model_terbaik = DecisionTreeClassifier(
+    max_depth=4,          # Batasi kedalaman pohon
+    min_samples_split=10, # Min sampel untuk split
+    min_samples_leaf=5,   # Min sampel di daun
+    random_state=42
+)
+model_terbaik.fit(X_train, y_train)
+
+print(f"Train accuracy: {accuracy_score(y_train, model_terbaik.predict(X_train)):.1%}")
+print(f"Test accuracy:  {accuracy_score(y_test, model_terbaik.predict(X_test)):.1%}")
+print("Gap kecil → model yang lebih general!")
+```
+
+---
+
+## Cross-Validation: Evaluasi yang Lebih Andal
+
+Train-test split biasa bisa memberikan hasil yang **tidak konsisten** — tergantung data mana yang masuk ke train atau test secara kebetulan. **Cross-validation** mengatasi masalah ini dengan mengevaluasi model pada **berbagai subset data** secara bergantian.
+
+```python
+import numpy as np
+from sklearn.datasets import make_classification
+from sklearn.model_selection import (
+    cross_val_score,
+    StratifiedKFold,
+    cross_validate
+)
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.linear_model import LogisticRegression
+
+# Dataset
+X, y = make_classification(n_samples=300, n_features=6, random_state=42)
+
+# =============================================
+# 1. K-Fold Cross-Validation Sederhana
+# =============================================
+print("K-Fold Cross-Validation (k=5)")
+print("=" * 50)
+print("Cara kerja: Data dibagi 5 bagian (fold).")
+print("Setiap fold sekali jadi data uji, sisanya jadi data latih.")
+print("Hasilnya: 5 nilai akurasi, ambil rata-ratanya.\n")
+
+models = {
+    'Decision Tree':       DecisionTreeClassifier(max_depth=4, random_state=42),
+    'Random Forest':       RandomForestClassifier(n_estimators=50, random_state=42),
+    'Logistic Regression': LogisticRegression(max_iter=200, random_state=42)
+}
+
+cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+
+print(f"{'Model':<22} {'Rata-rata':>10} {'Std Dev':>10} {'Min':>8} {'Max':>8}")
+print("-" * 60)
+
+for nama, model in models.items():
+    scores = cross_val_score(model, X, y, cv=cv, scoring='accuracy')
+    print(f"{nama:<22} {scores.mean():>9.4f} {scores.std():>9.4f} "
+          f"{scores.min():>7.4f} {scores.max():>7.4f}")
+
+# =============================================
+# 2. Evaluasi Multi-Metrik
+# =============================================
+print("\n" + "=" * 50)
+print("Evaluasi Multi-Metrik (Random Forest)")
+print("=" * 50)
+
+rf = RandomForestClassifier(n_estimators=100, random_state=42)
+hasil_cv = cross_validate(
+    rf, X, y,
+    cv=cv,
+    scoring=['accuracy', 'precision', 'recall', 'f1'],
+    return_train_score=True
+)
+
+for metrik in ['accuracy', 'precision', 'recall', 'f1']:
+    test_scores  = hasil_cv[f'test_{metrik}']
+    train_scores = hasil_cv[f'train_{metrik}']
+    print(f"\n  {metrik.capitalize():<12}")
+    print(f"    Train: {train_scores.mean():.4f} ± {train_scores.std():.4f}")
+    print(f"    Test:  {test_scores.mean():.4f} ± {test_scores.std():.4f}")
+
+    gap = train_scores.mean() - test_scores.mean()
+    if gap > 0.05:
+        print(f"    ⚠️  Gap {gap:.3f} — perhatikan kemungkinan overfitting")
+    else:
+        print(f"    ✅ Gap kecil ({gap:.3f}) — model stabil")
+
+# =============================================
+# 3. Memilih Model Terbaik
+# =============================================
+print("\n" + "=" * 50)
+print("Pemilihan Model Terbaik Berdasarkan Cross-Validation")
+print("=" * 50)
+
+skor_terbaik = 0
+model_terbaik_nama = ""
+
+for nama, model in models.items():
+    scores = cross_val_score(model, X, y, cv=cv, scoring='f1')
+    rata = scores.mean()
+    if rata > skor_terbaik:
+        skor_terbaik = rata
+        model_terbaik_nama = nama
+
+print(f"Model terbaik: {model_terbaik_nama}")
+print(f"F1-Score CV:   {skor_terbaik:.4f} ({skor_terbaik*100:.1f}%)")
+```
+
+<Tip>
+  Sebagai aturan umum, gunakan **5-fold atau 10-fold cross-validation**. Lebih banyak fold = estimasi lebih akurat, tapi butuh waktu komputasi lebih lama. Untuk dataset kecil (< 1000 sampel), 10-fold sangat disarankan.
+</Tip>
+
+---
+
+## Rangkuman Metrik Evaluasi
+
+<CardGroup cols={2}>
+  <Card title="Metrik Klasifikasi" icon="tags">
+    | Metrik | Kekuatan |
+    |---|---|
+    | Accuracy | Umum, mudah dipahami |
+    | Precision | Minimasi False Positive |
+    | Recall | Minimasi False Negative |
+    | F1-Score | Kelas tidak seimbang |
+  </Card>
+  <Card title="Metrik Regresi" icon="chart-line">
+    | Metrik | Kekuatan |
+    |---|---|
+    | MAE | Intuitif, robust outlier |
+    | RMSE | Standar industri |
+    | R² Score | Interpretasi persentase |
+    | MSE | Diferensiabel, untuk optimasi |
+  </Card>
+</CardGroup>
+
+<Accordion title="Kapan harus menggunakan Accuracy vs F1-Score?">
+  Gunakan **Accuracy** ketika jumlah data di setiap kelas seimbang dan semua jenis kesalahan sama beratnya. Gunakan **F1-Score** ketika kelas tidak seimbang (misalnya 95% data adalah kelas A dan 5% kelas B) atau ketika False Positive dan False Negative sama-sama penting untuk diperhatikan.
+</Accordion>
+
+<Accordion title="Berapa nilai R² yang dianggap bagus?">
+  Tidak ada angka mutlak, karena tergantung domain. Secara umum: R² > 0.9 dianggap sangat baik, R² 0.7–0.9 cukup baik, R² 0.5–0.7 sedang, dan R² < 0.5 perlu perbaikan. Namun dalam domain tertentu (seperti prediksi perilaku manusia), R² 0.5 sudah bisa dianggap baik karena datanya memang sangat tidak pasti.
+</Accordion>
+
+<Accordion title="Apakah cross-validation menggantikan train-test split?">
+  Tidak sepenuhnya. Cross-validation digunakan untuk **memilih model dan hyperparameter** yang terbaik. Setelah itu, kamu tetap perlu **test set yang benar-benar terpisah** (yang tidak pernah dilihat selama proses CV) untuk evaluasi final model yang dipilih. Ini mencegah "kebocoran" informasi dari data uji ke proses seleksi model.
+</Accordion>
+
+<Accordion title="Apa bedanya MAE dan RMSE dalam praktik?">
+  **MAE** (Mean Absolute Error) memperlakukan semua error secara setara. **RMSE** memberikan penalti lebih besar untuk error yang besar karena mengkuadratkan selisih. Jika datamu memiliki banyak outlier, MAE lebih cocok karena tidak terlalu terpengaruh. Jika error besar sangat tidak diinginkan dalam konteks bisnismu, gunakan RMSE agar model lebih "berhati-hati" terhadap kesalahan besar.
+</Accordion>
+
+---
+
+## Ringkasan Perjalanan Belajar ML
+
+Selamat! Kamu telah menyelesaikan seluruh seri pengenalan Machine Learning. Berikut ringkasan perjalanan belajarmu:
+
+<CardGroup cols={2}>
+  <Card title="Yang Sudah Kamu Pelajari" icon="check-circle">
+    **Halaman 1 — Pengenalan ML**
+    - Konsep ML dan perbedaan dengan pemrograman klasik
+    - Alur kerja ML dari data hingga deployment
+
+    **Halaman 2 — Supervised & Unsupervised**
+    - Klasifikasi dan regresi (supervised)
+    - Clustering dan reduksi dimensi (unsupervised)
+
+    **Halaman 3 — Dataset & Fitur**
+    - Preprocessing: missing values, encoding, normalisasi
+    - Feature engineering dan train-test split
+
+    **Halaman 4 — Evaluasi Model** *(halaman ini)*
+    - Metrik klasifikasi: Accuracy, Precision, Recall, F1
+    - Metrik regresi: MAE, RMSE, R²
+    - Overfitting, underfitting, dan cross-validation
+  </Card>
+  <Card title="Langkah Selanjutnya" icon="rocket">
+    Kamu sudah punya fondasi yang kuat! Untuk melanjutkan perjalanan ML-mu:
+
+    - 🧪 Kerjakan dataset nyata di **Kaggle** (mulai dari kompetisi "Getting Started")
+    - 📚 Pelajari **Deep Learning** dengan TensorFlow atau PyTorch
+    - 🛠️ Coba bangun proyek pribadi: prediksi nilai, rekomendasi lagu, deteksi gambar
+    - 🤝 Ikuti komunitas ML Indonesia di Discord, Telegram, atau LinkedIn
+
+    Ingat: **belajar ML adalah maraton, bukan sprint!** Konsistensi dan praktik langsung adalah kuncinya.
+  </Card>
+</CardGroup>

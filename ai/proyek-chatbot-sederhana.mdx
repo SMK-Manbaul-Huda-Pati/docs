@@ -1,0 +1,688 @@
+---
+title: "Proyek: Membuat Chatbot Sederhana dengan Python"
+sidebarTitle: "Proyek Chatbot"
+description: "Buat chatbot sendiri dari nol: mulai dari chatbot rule-based tanpa AI hingga chatbot cerdas menggunakan Gemini API dari Google, lengkap dengan UI web."
+---
+
+Chatbot ada di mana-mana — dari customer service online hingga asisten virtual di HP kamu. Di proyek ini, kamu akan belajar membuat chatbot sendiri dari nol menggunakan Python. Kita akan membahas dua pendekatan berbeda: yang pertama tanpa AI (cocok untuk pemula), dan yang kedua menggunakan kecerdasan buatan nyata melalui Gemini API dari Google.
+
+<CardGroup cols={2}>
+  <Card title="Pendekatan 1: Rule-Based" icon="code-branch">
+    Chatbot berbasis aturan `if-else` dan dictionary. Tidak butuh internet, cocok untuk FAQ atau menu interaktif sederhana.
+  </Card>
+  <Card title="Pendekatan 2: Gemini API" icon="robot">
+    Chatbot bertenaga AI dari Google. Bisa menjawab pertanyaan bebas, memahami konteks, dan punya UI web dengan Gradio.
+  </Card>
+</CardGroup>
+
+---
+
+## Pendekatan 1: Chatbot Rule-Based (Tanpa AI)
+
+Chatbot rule-based bekerja dengan mencocokkan input pengguna dengan daftar kata kunci atau perintah yang sudah kita tentukan. Meski sederhana, pendekatan ini sangat berguna untuk kasus-kasus spesifik seperti bot FAQ, menu pemesanan, atau asisten informasi sekolah.
+
+### Apa yang Akan Dibuat?
+
+Kita akan membuat chatbot FAQ untuk sekolah yang bisa menjawab pertanyaan umum siswa — seperti jadwal ujian, informasi ekskul, dan cara menghubungi TU.
+
+<Steps>
+
+  <Step title="Struktur Dasar Chatbot Rule-Based">
+    Kode berikut membangun chatbot lengkap dengan kemampuan mengenali berbagai variasi pertanyaan:
+
+    ```python
+    # chatbot_sekolah.py
+    # Chatbot FAQ Sekolah — Rule-Based
+
+    import re
+
+    # ============================================================
+    # 1. DATABASE RESPONS
+    #    Key: tuple berisi kata kunci yang mungkin diketik pengguna
+    #    Value: jawaban yang akan diberikan chatbot
+    # ============================================================
+    RESPONSES = {
+        ('halo', 'hai', 'hello', 'hi', 'selamat pagi', 'selamat siang', 'selamat sore'): (
+            "Halo! 👋 Selamat datang di Chatbot SMK Nusantara. "
+            "Ada yang bisa saya bantu? Ketik 'menu' untuk melihat topik yang tersedia."
+        ),
+        ('menu', 'topik', 'bantuan', 'help', 'apa saja', 'bisa apa'): (
+            "📋 *Menu Informasi yang Tersedia:*\n"
+            "  1. jadwal    — Jadwal pelajaran & ujian\n"
+            "  2. ekskul    — Informasi ekstrakurikuler\n"
+            "  3. tu        — Kontak Tata Usaha\n"
+            "  4. beasiswa  — Informasi beasiswa\n"
+            "  5. perpus    — Jam buka perpustakaan\n\n"
+            "Ketik salah satu kata kunci di atas!"
+        ),
+        ('jadwal', 'ujian', 'ulangan', 'uts', 'uas', 'pts', 'pas'): (
+            "📅 *Informasi Jadwal:*\n"
+            "• PTS Semester 2: 10–14 Maret 2025\n"
+            "• PAS Semester 2: 9–13 Juni 2025\n"
+            "• Jadwal pelajaran harian tersedia di mading kelas masing-masing.\n"
+            "Untuk info lebih lanjut, hubungi wali kelas kamu ya!"
+        ),
+        ('ekskul', 'ekstrakurikuler', 'kegiatan', 'klub', 'organisasi', 'osis'): (
+            "🎯 *Ekstrakurikuler SMK Nusantara:*\n"
+            "• OSIS & MPK (Wajib kelas X)\n"
+            "• Pramuka (Wajib kelas X)\n"
+            "• PMR — Palang Merah Remaja\n"
+            "• Robotika & Coding Club\n"
+            "• Basket, Futsal, Badminton\n"
+            "• English Debate Club\n\n"
+            "Daftar ekskul baru dibuka setiap awal semester!"
+        ),
+        ('tu', 'tata usaha', 'admin', 'administrasi', 'kontak', 'telepon', 'email'): (
+            "📞 *Kontak Tata Usaha SMK Nusantara:*\n"
+            "• Telepon : (021) 555-1234\n"
+            "• Email   : tu@smknusantara.sch.id\n"
+            "• WhatsApp: 0812-3456-7890\n"
+            "• Jam kerja: Senin–Jumat, 07.00–15.00 WIB"
+        ),
+        ('beasiswa', 'pip', 'kip', 'bantuan biaya', 'gratis'): (
+            "💰 *Informasi Beasiswa:*\n"
+            "• PIP (Program Indonesia Pintar): Daftar lewat wali kelas\n"
+            "• KIP Kuliah: Untuk kelas XII yang ingin melanjutkan\n"
+            "• Beasiswa Prestasi Sekolah: Diumumkan setiap semester\n\n"
+            "Syarat & ketentuan berlaku. Tanya ke BK untuk info lengkap!"
+        ),
+        ('perpustakaan', 'perpus', 'buku', 'pinjam', 'koleksi'): (
+            "📚 *Perpustakaan SMK Nusantara:*\n"
+            "• Jam buka: Senin–Jumat 07.30–15.00 WIB\n"
+            "• Lokasi: Gedung B lantai 1\n"
+            "• Batas pinjam: 3 buku, maks 7 hari\n"
+            "• Denda keterlambatan: Rp500/hari per buku"
+        ),
+        ('terima kasih', 'makasih', 'thanks', 'thx', 'oke', 'ok'): (
+            "Sama-sama! 😊 Senang bisa membantu. "
+            "Kalau ada pertanyaan lain, jangan sungkan untuk bertanya ya!"
+        ),
+        ('bye', 'keluar', 'exit', 'selesai', 'sampai jumpa', 'dadah'): (
+            "Sampai jumpa! 👋 Semangat belajarnya ya! 🌟"
+        ),
+    }
+
+    # ============================================================
+    # 2. FUNGSI UTAMA CHATBOT
+    # ============================================================
+
+    def cari_respons(input_pengguna: str) -> str:
+        """
+        Mencari respons yang sesuai berdasarkan input pengguna.
+        Mengembalikan pesan default jika tidak ada kecocokan.
+        """
+        # Normalisasi: ubah ke huruf kecil dan hapus tanda baca berlebih
+        input_bersih = input_pengguna.lower().strip()
+        input_bersih = re.sub(r'[?!.,;]+', '', input_bersih)
+
+        # Cari kecocokan kata kunci
+        for kata_kunci_tuple, respons in RESPONSES.items():
+            for kata_kunci in kata_kunci_tuple:
+                if kata_kunci in input_bersih:
+                    return respons
+
+        # Respons default jika tidak ada kecocokan
+        return (
+            "Hmm, aku belum paham maksudmu. 🤔\n"
+            "Coba ketik 'menu' untuk melihat topik yang aku bisa bantu, "
+            "atau hubungi TU sekolah untuk pertanyaan yang lebih spesifik."
+        )
+
+
+    def jalankan_chatbot():
+        """Fungsi utama untuk menjalankan chatbot di terminal."""
+        print("=" * 50)
+        print("   🤖 CHATBOT SMK NUSANTARA")
+        print("   Ketik 'bye' atau 'keluar' untuk keluar")
+        print("=" * 50)
+        print()
+
+        # Sapa pengguna di awal
+        print(f"Bot: {cari_respons('halo')}\n")
+
+        while True:
+            # Ambil input dari pengguna
+            try:
+                user_input = input("Kamu: ").strip()
+            except (KeyboardInterrupt, EOFError):
+                print("\nBot: Sampai jumpa! 👋")
+                break
+
+            # Lewati jika input kosong
+            if not user_input:
+                continue
+
+            # Cari dan tampilkan respons
+            respons = cari_respons(user_input)
+            print(f"\nBot: {respons}\n")
+
+            # Cek apakah pengguna ingin keluar
+            kata_keluar = {'bye', 'keluar', 'exit', 'selesai', 'sampai jumpa', 'dadah'}
+            if any(kata in user_input.lower() for kata in kata_keluar):
+                break
+
+
+    # ============================================================
+    # 3. JALANKAN PROGRAM
+    # ============================================================
+    if __name__ == "__main__":
+        jalankan_chatbot()
+    ```
+  </Step>
+
+  <Step title="Menjalankan Chatbot Rule-Based">
+    Simpan kode di atas sebagai `chatbot_sekolah.py`, lalu jalankan di terminal:
+
+    ```bash
+    python chatbot_sekolah.py
+    ```
+
+    Contoh sesi percakapan:
+
+    ```text
+    ==================================================
+       🤖 CHATBOT SMK NUSANTARA
+       Ketik 'bye' atau 'keluar' untuk keluar
+    ==================================================
+
+    Bot: Halo! 👋 Selamat datang di Chatbot SMK Nusantara...
+
+    Kamu: hai, mau tanya jadwal ujian
+
+    Bot: 📅 Informasi Jadwal:
+    • PTS Semester 2: 10–14 Maret 2025
+    ...
+
+    Kamu: ada ekskul coding ga?
+
+    Bot: 🎯 Ekstrakurikuler SMK Nusantara:
+    • Robotika & Coding Club
+    ...
+
+    Kamu: makasih ya
+
+    Bot: Sama-sama! 😊 Senang bisa membantu.
+    ```
+  </Step>
+
+</Steps>
+
+<Note>
+  Chatbot rule-based cocok untuk kasus dengan pertanyaan yang sudah bisa diprediksi sebelumnya. Untuk pertanyaan yang lebih bervariasi dan bebas, gunakan Pendekatan 2 dengan AI.
+</Note>
+
+---
+
+## Pendekatan 2: Chatbot dengan Gemini API
+
+Sekarang kita naik level! Dengan Gemini API dari Google, chatbot kamu bisa memahami pertanyaan dalam bahasa natural, menjawab topik apapun, dan bahkan mengingat konteks percakapan sebelumnya.
+
+<Warning>
+  **Jaga Kerahasiaan API Key-mu!** API key ibarat kata sandi pribadi. Jangan pernah:
+  - Membagikan API key ke orang lain
+  - Menyimpan API key langsung di dalam kode yang di-upload ke GitHub
+  - Mengirim API key lewat chat atau media sosial
+
+  Gunakan **environment variable** atau file `.env` untuk menyimpan API key. Jika API key bocor, segera hapus dan buat yang baru di Google AI Studio.
+</Warning>
+
+<Steps>
+
+  <Step title="Mendapatkan API Key Gemini Gratis">
+    Google menyediakan API key Gemini secara gratis untuk penggunaan personal dan belajar.
+
+    1. Buka [aistudio.google.com](https://aistudio.google.com)
+    2. Login dengan akun Google kamu
+    3. Klik tombol **"Get API key"** di pojok kiri atas
+    4. Pilih **"Create API key"** → pilih project atau buat baru
+    5. Salin API key yang muncul dan simpan di tempat aman
+
+    <Note>
+      API key Gemini gratis sudah cukup untuk proyek belajar. Batas pemakaian gratis saat ini adalah **15 request per menit** dan **1 juta token per hari** — lebih dari cukup untuk eksperimen!
+    </Note>
+  </Step>
+
+  <Step title="Instalasi Library">
+    Install library resmi Google untuk mengakses Gemini API:
+
+    ```bash
+    pip install google-generativeai python-dotenv
+    ```
+
+    Buat file `.env` di folder proyekmu untuk menyimpan API key:
+
+    ```bash
+    # File: .env
+    GEMINI_API_KEY=isi_dengan_api_key_kamu_di_sini
+    ```
+
+    Tambahkan `.env` ke `.gitignore` agar tidak terunggah ke GitHub:
+
+    ```bash
+    # File: .gitignore
+    .env
+    __pycache__/
+    *.pyc
+    ```
+  </Step>
+
+  <Step title="Chatbot Gemini di Terminal">
+    Berikut kode chatbot lengkap dengan kemampuan mengingat riwayat percakapan:
+
+    ```python
+    # chatbot_gemini.py
+    # Chatbot AI menggunakan Google Gemini API
+
+    import os
+    import google.generativeai as genai
+    from dotenv import load_dotenv
+
+    # Muat API key dari file .env
+    load_dotenv()
+    API_KEY = os.getenv("GEMINI_API_KEY")
+
+    if not API_KEY:
+        raise ValueError(
+            "API key tidak ditemukan! "
+            "Pastikan file .env sudah dibuat dengan GEMINI_API_KEY=..."
+        )
+
+    # ============================================================
+    # 1. KONFIGURASI MODEL GEMINI
+    # ============================================================
+    genai.configure(api_key=API_KEY)
+
+    # Instruksi sistem: mendefinisikan kepribadian dan peran chatbot
+    SYSTEM_INSTRUCTION = """
+    Kamu adalah asisten belajar untuk siswa SMK yang bernama "Edu".
+    Kepribadianmu ramah, sabar, dan antusias membantu siswa belajar.
+
+    Panduan:
+    - Gunakan bahasa Indonesia yang santai tapi sopan
+    - Berikan penjelasan yang mudah dipahami dengan contoh konkret
+    - Jika ada pertanyaan tentang kode, berikan contoh kode yang lengkap
+    - Semangati siswa ketika mereka kesulitan
+    - Jika tidak tahu jawabannya, akui dengan jujur
+    """
+
+    # Inisialisasi model
+    model = genai.GenerativeModel(
+        model_name="gemini-1.5-flash",   # Model gratis dan cepat
+        system_instruction=SYSTEM_INSTRUCTION,
+        generation_config=genai.GenerationConfig(
+            temperature=0.7,     # 0.0 = deterministik, 1.0 = kreatif
+            max_output_tokens=1024,
+        )
+    )
+
+    # ============================================================
+    # 2. MULAI SESI CHAT (mengingat riwayat percakapan)
+    # ============================================================
+    chat_session = model.start_chat(history=[])
+
+    # ============================================================
+    # 3. FUNGSI KIRIM PESAN
+    # ============================================================
+    def kirim_pesan(pesan: str) -> str:
+        """
+        Mengirim pesan ke Gemini dan mengembalikan respons sebagai string.
+        Riwayat percakapan otomatis disimpan dalam chat_session.
+        """
+        try:
+            response = chat_session.send_message(pesan)
+            return response.text
+        except Exception as e:
+            return f"❌ Terjadi kesalahan: {str(e)}"
+
+
+    # ============================================================
+    # 4. SIMPAN RIWAYAT CHAT KE FILE
+    # ============================================================
+    def simpan_riwayat(nama_file: str = "riwayat_chat.txt"):
+        """Menyimpan seluruh riwayat percakapan ke file teks."""
+        with open(nama_file, 'w', encoding='utf-8') as f:
+            f.write("=== RIWAYAT PERCAKAPAN ===\n\n")
+            for pesan in chat_session.history:
+                role = "Kamu" if pesan.role == "user" else "Edu (AI)"
+                konten = pesan.parts[0].text
+                f.write(f"[{role}]\n{konten}\n\n{'─'*40}\n\n")
+        print(f"✅ Riwayat chat disimpan ke '{nama_file}'")
+
+
+    # ============================================================
+    # 5. LOOP PERCAKAPAN UTAMA
+    # ============================================================
+    def jalankan_chatbot():
+        print("=" * 55)
+        print("   🤖 EDU — Asisten Belajar SMK (powered by Gemini AI)")
+        print("   Ketik 'bye' untuk keluar")
+        print("   Ketik 'simpan' untuk menyimpan riwayat chat")
+        print("=" * 55)
+        print()
+
+        while True:
+            try:
+                user_input = input("Kamu: ").strip()
+            except (KeyboardInterrupt, EOFError):
+                print("\nEdu: Sampai jumpa! Semangat belajarnya! 🌟")
+                break
+
+            if not user_input:
+                continue
+
+            # Perintah khusus
+            if user_input.lower() in {'bye', 'keluar', 'exit', 'selesai'}:
+                print("Edu: Sampai jumpa! Semangat belajarnya! 🌟")
+                break
+            elif user_input.lower() == 'simpan':
+                simpan_riwayat()
+                continue
+
+            # Kirim ke Gemini dan tampilkan respons
+            print("\nEdu: ", end="", flush=True)
+            respons = kirim_pesan(user_input)
+            print(respons)
+            print()
+
+
+    if __name__ == "__main__":
+        jalankan_chatbot()
+    ```
+  </Step>
+
+  <Step title="Membuat UI Web dengan Gradio">
+    Supaya chatbot bisa dipakai lewat browser (bukan hanya terminal), kita tambahkan antarmuka web menggunakan Gradio — library Python yang sangat mudah dipakai.
+
+    ```bash
+    pip install gradio
+    ```
+
+    ```python
+    # chatbot_web.py
+    # Chatbot Gemini dengan UI Web menggunakan Gradio
+
+    import os
+    import gradio as gr
+    import google.generativeai as genai
+    from dotenv import load_dotenv
+
+    # Muat konfigurasi
+    load_dotenv()
+    genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
+
+    # Inisialisasi model
+    model = genai.GenerativeModel(
+        model_name="gemini-1.5-flash",
+        system_instruction=(
+            "Kamu adalah asisten belajar bernama Edu untuk siswa SMK. "
+            "Gunakan bahasa Indonesia yang ramah dan mudah dipahami. "
+            "Berikan penjelasan dengan contoh nyata dan semangati siswa."
+        ),
+        generation_config=genai.GenerationConfig(
+            temperature=0.7,
+            max_output_tokens=1024,
+        )
+    )
+
+    # Simpan sesi chat per pengguna (untuk demo: satu sesi global)
+    chat_session = model.start_chat(history=[])
+
+
+    def respond(message: str, history: list) -> str:
+        """
+        Fungsi yang dipanggil Gradio setiap kali pengguna mengirim pesan.
+
+        Args:
+            message : pesan terbaru dari pengguna
+            history : riwayat percakapan dalam format Gradio
+        Returns:
+            respons dari Gemini sebagai string
+        """
+        if not message.strip():
+            return "Silakan ketik pertanyaanmu ya! 😊"
+
+        try:
+            response = chat_session.send_message(message)
+            return response.text
+        except Exception as e:
+            return f"❌ Maaf, terjadi kesalahan: {str(e)}"
+
+
+    # ============================================================
+    # DESAIN UI GRADIO
+    # ============================================================
+    with gr.Blocks(
+        title="Edu — Asisten Belajar SMK",
+        theme=gr.themes.Soft(primary_hue="blue")
+    ) as demo:
+
+        gr.Markdown(
+            """
+            # 🤖 Edu — Asisten Belajar SMK
+            **Powered by Google Gemini AI**
+
+            Tanyakan apa saja tentang pelajaran, tugas, atau hal seputar sekolah!
+            """
+        )
+
+        # Komponen chat utama
+        chatbot_ui = gr.ChatInterface(
+            fn=respond,
+            chatbot=gr.Chatbot(
+                height=450,
+                placeholder="<strong>Halo! Aku Edu, asisten belajarmu 😊</strong><br>Ketik pertanyaanmu di bawah!",
+            ),
+            textbox=gr.Textbox(
+                placeholder="Tulis pertanyaanmu di sini...",
+                container=False,
+                scale=7
+            ),
+            examples=[
+                "Jelaskan apa itu Machine Learning dengan bahasa yang mudah",
+                "Bagaimana cara membuat fungsi di Python?",
+                "Apa perbedaan HTML dan CSS?",
+                "Bantu aku memahami konsep variabel dalam pemrograman",
+            ],
+            submit_btn="Kirim",
+            retry_btn="🔄 Coba Lagi",
+            undo_btn="↩️ Hapus Terakhir",
+            clear_btn="🗑️ Hapus Semua",
+        )
+
+        gr.Markdown(
+            """
+            ---
+            💡 **Tips:** Kamu bisa bertanya dalam bahasa Indonesia atau Inggris.
+            Semakin detail pertanyaanmu, semakin baik jawaban yang kamu dapatkan!
+            """
+        )
+
+    # Jalankan server web
+    if __name__ == "__main__":
+        demo.launch(
+            server_name="0.0.0.0",
+            server_port=7860,
+            share=False,        # Ubah ke True untuk mendapat link publik sementara
+            inbrowser=True,     # Otomatis buka browser
+        )
+    ```
+
+    Jalankan dengan:
+
+    ```bash
+    python chatbot_web.py
+    ```
+
+    Buka browser dan akses `http://localhost:7860` — chatbot kamu sudah bisa dipakai lewat browser!
+
+    <Tip>
+      Ubah `share=True` di bagian `demo.launch()` untuk mendapatkan link publik sementara (berlaku 72 jam) yang bisa kamu bagikan ke teman-teman tanpa perlu server. Sangat cocok untuk demo proyek sekolah!
+    </Tip>
+  </Step>
+
+</Steps>
+
+---
+
+## Tantangan Pengembangan
+
+Setelah dua pendekatan di atas berhasil, coba kembangkan lebih lanjut dengan tantangan-tantangan berikut:
+
+<CardGroup cols={2}>
+  <Card title="Tantangan 1: Tambah Topik Baru" icon="plus">
+    Pada chatbot rule-based, tambahkan topik baru seperti informasi kantin, jadwal olahraga, atau kontak guru BK. Cukup tambahkan entri baru ke dictionary `RESPONSES`.
+  </Card>
+  <Card title="Tantangan 2: Simpan Riwayat Chat" icon="floppy-disk">
+    Pada chatbot Gemini, kode `simpan_riwayat()` sudah tersedia. Kembangkan agar riwayat juga bisa dimuat kembali sehingga percakapan bisa dilanjutkan di sesi berikutnya.
+  </Card>
+  <Card title="Tantangan 3: Multi-Bahasa" icon="language">
+    Modifikasi chatbot rule-based agar bisa mendeteksi bahasa pengguna (Indonesia atau Inggris) dan menjawab dalam bahasa yang sama.
+  </Card>
+  <Card title="Tantangan 4: Analisis Sentimen" icon="face-smile">
+    Tambahkan fitur deteksi emosi pengguna berdasarkan kata kunci (senang, sedih, bingung) dan sesuaikan nada respons chatbot.
+  </Card>
+</CardGroup>
+
+---
+
+## Ide Pengembangan Lanjutan: Deploy ke Web dengan Streamlit
+
+Setelah chatbot berhasil dibuat, kamu bisa mempublikasikannya ke internet secara gratis menggunakan Streamlit Community Cloud!
+
+```python
+# app.py — Chatbot Gemini dengan Streamlit
+# Deploy gratis di: share.streamlit.io
+
+import os
+import streamlit as st
+import google.generativeai as genai
+
+# Konfigurasi halaman
+st.set_page_config(
+    page_title="Edu — Asisten Belajar SMK",
+    page_icon="🤖",
+    layout="centered"
+)
+
+# ============================================================
+# Konfigurasi API Key
+# Di Streamlit Cloud, simpan API key di Settings > Secrets
+# ============================================================
+API_KEY = st.secrets.get("GEMINI_API_KEY") or os.getenv("GEMINI_API_KEY")
+
+if not API_KEY:
+    st.error("❌ API key tidak ditemukan. Tambahkan GEMINI_API_KEY di Streamlit Secrets.")
+    st.stop()
+
+genai.configure(api_key=API_KEY)
+
+# ============================================================
+# Inisialisasi Model dan Session State
+# ============================================================
+@st.cache_resource
+def get_model():
+    return genai.GenerativeModel(
+        model_name="gemini-1.5-flash",
+        system_instruction=(
+            "Kamu adalah Edu, asisten belajar untuk siswa SMK Indonesia. "
+            "Gunakan bahasa Indonesia yang ramah, jelas, dan mudah dipahami. "
+            "Berikan contoh nyata dan semangati siswa dalam belajar."
+        ),
+        generation_config=genai.GenerationConfig(
+            temperature=0.7,
+            max_output_tokens=1024,
+        )
+    )
+
+model = get_model()
+
+# Inisialisasi riwayat chat di session state
+if "chat_history" not in st.session_state:
+    st.session_state.chat_history = []
+    st.session_state.chat_session = model.start_chat(history=[])
+
+# ============================================================
+# Tampilan UI
+# ============================================================
+st.title("🤖 Edu — Asisten Belajar SMK")
+st.caption("Powered by Google Gemini AI · Tanyakan apa saja tentang pelajaran!")
+
+# Tampilkan riwayat percakapan
+for pesan in st.session_state.chat_history:
+    with st.chat_message(pesan["role"]):
+        st.markdown(pesan["content"])
+
+# Input pesan baru
+if prompt := st.chat_input("Ketik pertanyaanmu di sini..."):
+    # Tampilkan pesan pengguna
+    with st.chat_message("user"):
+        st.markdown(prompt)
+    st.session_state.chat_history.append({"role": "user", "content": prompt})
+
+    # Kirim ke Gemini dan tampilkan respons
+    with st.chat_message("assistant"):
+        with st.spinner("Edu sedang berpikir..."):
+            try:
+                response = st.session_state.chat_session.send_message(prompt)
+                respons_teks = response.text
+            except Exception as e:
+                respons_teks = f"❌ Maaf, terjadi kesalahan: {str(e)}"
+
+        st.markdown(respons_teks)
+    st.session_state.chat_history.append({"role": "assistant", "content": respons_teks})
+
+# Tombol reset chat di sidebar
+with st.sidebar:
+    st.header("⚙️ Pengaturan")
+    if st.button("🗑️ Reset Percakapan", use_container_width=True):
+        st.session_state.chat_history = []
+        st.session_state.chat_session = model.start_chat(history=[])
+        st.rerun()
+
+    st.divider()
+    st.markdown(
+        "**💡 Contoh Pertanyaan:**\n"
+        "- Jelaskan apa itu algoritma\n"
+        "- Bagaimana cara membuat loop di Python?\n"
+        "- Apa beda AI dan Machine Learning?\n"
+        "- Bantu saya belajar HTML dasar"
+    )
+```
+
+<Accordion title="Cara Deploy ke Streamlit Community Cloud (Gratis)">
+  1. **Upload kode ke GitHub**: Buat repository baru dan push file `app.py` serta `requirements.txt`
+
+  2. **Buat `requirements.txt`**:
+     ```text
+     streamlit
+     google-generativeai
+     ```
+
+  3. **Daftar di Streamlit Cloud**: Buka [share.streamlit.io](https://share.streamlit.io) dan login dengan GitHub
+
+  4. **Deploy aplikasi**: Klik "New app", pilih repository dan file `app.py`
+
+  5. **Tambahkan API Key**: Di pengaturan app, buka **Secrets** dan tambahkan:
+     ```toml
+     GEMINI_API_KEY = "isi_api_key_kamu_di_sini"
+     ```
+
+  6. Klik **Deploy** — aplikasi kamu akan live di URL `namakamu.streamlit.app` dalam beberapa menit!
+</Accordion>
+
+---
+
+## Perbandingan Dua Pendekatan
+
+| Aspek | Rule-Based | Gemini API |
+|-------|-----------|------------|
+| **Kemudahan** | ⭐⭐⭐⭐⭐ Sangat mudah | ⭐⭐⭐⭐ Mudah |
+| **Butuh Internet** | ❌ Tidak perlu | ✅ Perlu koneksi |
+| **Fleksibilitas Jawaban** | Terbatas (hanya topik yang diprogram) | Sangat luas |
+| **Biaya** | Gratis sepenuhnya | Gratis (ada batas) |
+| **Cocok untuk** | FAQ, menu terstruktur | Asisten umum, tanya-jawab bebas |
+| **Bisa dikustomisasi** | Penuh kendali | Lewat system instruction |
+
+<Tip>
+  Untuk proyek akhir sekolah atau lomba, kamu bisa **menggabungkan keduanya**: gunakan rule-based untuk pertanyaan yang sudah pasti (jadwal, kontak, dll), dan fallback ke Gemini API untuk pertanyaan yang tidak dikenali. Ini akan membuat chatbot-mu lebih hemat kuota API sekaligus lebih responsif!
+</Tip>

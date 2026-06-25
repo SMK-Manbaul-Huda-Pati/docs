@@ -1,0 +1,195 @@
+---
+title: "Pengenalan Python: Bahasa Pemrograman yang Ramah Pemula"
+sidebarTitle: "Pengenalan"
+description: "Kenali Python: bahasa pemrograman populer yang digunakan di AI, web, dan data science. Tulis program Python pertamamu di sini."
+---
+
+Python adalah salah satu bahasa pemrograman paling populer di dunia saat ini. Kalau kamu baru mulai belajar coding, Python adalah pilihan yang sangat tepat karena sintaksnya bersih, mudah dibaca, dan mirip dengan bahasa manusia sehari-hari. Dari membuat aplikasi web, menganalisis data, hingga membangun kecerdasan buatan — Python bisa melakukan semuanya.
+
+## Sejarah Python
+
+Python diciptakan oleh **Guido van Rossum**, seorang programmer asal Belanda. Ia mulai mengembangkan Python pada akhir tahun 1980-an dan merilis versi pertamanya pada tahun **1991**. Nama "Python" bukan diambil dari nama ular, melainkan dari acara komedi favoritnya, *Monty Python's Flying Circus*.
+
+<Note>
+  Guido van Rossum pernah menyebut dirinya sebagai "Benevolent Dictator For Life" (BDFL) dari proyek Python — artinya ia menjadi pemimpin utama pengembangan bahasa ini selama bertahun-tahun.
+</Note>
+
+Sejak saat itu, Python terus berkembang dan sekarang dikelola oleh komunitas global melalui **Python Software Foundation (PSF)**. Versi yang paling umum digunakan saat ini adalah **Python 3**, yang membawa banyak peningkatan dibanding versi sebelumnya.
+
+## Mengapa Python Sangat Populer?
+
+Ada banyak alasan mengapa Python menjadi bahasa pemrograman nomor satu di berbagai bidang:
+
+- **Sintaks yang bersih dan mudah dibaca** — kode Python terlihat hampir seperti kalimat bahasa Inggris biasa.
+- **Komunitas yang besar** — jika kamu mengalami masalah, ribuan developer di seluruh dunia siap membantu.
+- **Library yang kaya** — Python punya ribuan library siap pakai untuk data science, web, AI, automasi, dan banyak lagi.
+- **Multiplatform** — Python bisa dijalankan di Windows, macOS, dan Linux tanpa perubahan kode.
+- **Gratis dan open source** — kamu bisa mengunduh dan menggunakan Python tanpa biaya apapun.
+
+## Python 3 vs Python 2
+
+Sebelum mulai coding, kamu perlu tahu perbedaan penting ini:
+
+| Fitur | Python 2 | Python 3 |
+|---|---|---|
+| Status | ❌ Tidak didukung lagi (sejak 2020) | ✅ Aktif dikembangkan |
+| Perintah print | `print "Hello"` | `print("Hello")` |
+| Pembagian integer | `5 / 2 = 2` | `5 / 2 = 2.5` |
+| Unicode | Tidak default | Default |
+| Rekomendasi | ❌ Jangan dipakai | ✅ Gunakan ini |
+
+<Warning>
+  Selalu gunakan **Python 3** untuk semua proyek baru. Python 2 sudah tidak mendapat pembaruan keamanan sejak Januari 2020, sehingga tidak aman dan tidak relevan lagi untuk dipelajari.
+</Warning>
+
+## Kelebihan Python Dibanding Bahasa Lain
+
+Untuk memahami keunggulan Python, coba bandingkan cara mencetak teks "Hello, World!" di beberapa bahasa:
+
+<CodeGroup>
+```python Python
+print("Hello, World!")
+```
+
+```java Java
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("Hello, World!");
+    }
+}
+```
+
+```c C
+#include <stdio.h>
+int main() {
+    printf("Hello, World!\n");
+    return 0;
+}
+```
+</CodeGroup>
+
+Terlihat jelas bahwa Python jauh lebih ringkas dan mudah dipahami, terutama untuk pemula. Tidak ada kurung kurawal `{}`, tidak ada titik koma `;`, dan tidak ada deklarasi tipe data yang rumit.
+
+## Python Digunakan di Mana Saja?
+
+Python bukan hanya bahasa untuk belajar — ia digunakan oleh perusahaan-perusahaan teknologi terbesar di dunia:
+
+<CardGroup cols={2}>
+  <Card title="Instagram" icon="instagram">
+    Backend Instagram dibangun menggunakan Django, sebuah framework web berbasis Python. Platform ini melayani lebih dari 1 miliar pengguna aktif per bulan.
+  </Card>
+  <Card title="NASA" icon="rocket">
+    NASA menggunakan Python untuk analisis data ilmiah, simulasi misi luar angkasa, dan pengolahan citra dari teleskop dan satelit mereka.
+  </Card>
+  <Card title="Netflix" icon="tv">
+    Netflix menggunakan Python untuk sistem rekomendasi konten, analisis data penonton, dan mengatur infrastruktur server mereka di seluruh dunia.
+  </Card>
+  <Card title="Google" icon="google">
+    Google adalah salah satu pengguna terbesar Python. Mesin pencari, YouTube, dan banyak layanan Google lainnya menggunakan Python sebagai bagian dari sistemnya.
+  </Card>
+  <Card title="Spotify" icon="music">
+    Spotify menggunakan Python untuk analisis data musik, rekomendasi playlist, dan pemrosesan data dari jutaan lagu yang diputar setiap harinya.
+  </Card>
+  <Card title="Kecerdasan Buatan" icon="brain">
+    Library AI seperti TensorFlow, PyTorch, dan Scikit-learn semuanya berbasis Python — menjadikannya bahasa utama di dunia machine learning dan AI.
+  </Card>
+</CardGroup>
+
+## Program Python Pertamamu
+
+Saatnya kamu menulis kode Python pertamamu! Kita akan mulai dari yang paling sederhana: menampilkan teks ke layar.
+
+### Hello, World!
+
+```python
+# Program Python pertamaku
+print("Hello, World!")
+print("Halo, saya sedang belajar Python!")
+```
+
+```
+Hello, World!
+Halo, saya sedang belajar Python!
+```
+
+Hanya satu baris kode sudah bisa menampilkan teks ke layar. Mudah, bukan?
+
+### Kalkulator Sederhana
+
+Sekarang coba program yang sedikit lebih kompleks — sebuah kalkulator yang bisa menjumlahkan, mengurangi, mengalikan, dan membagi dua angka:
+
+```python
+# Kalkulator sederhana di Python
+angka1 = 20
+angka2 = 5
+
+penjumlahan  = angka1 + angka2
+pengurangan  = angka1 - angka2
+perkalian    = angka1 * angka2
+pembagian    = angka1 / angka2
+
+print("=== Hasil Kalkulator ===")
+print(f"{angka1} + {angka2} = {penjumlahan}")
+print(f"{angka1} - {angka2} = {pengurangan}")
+print(f"{angka1} x {angka2} = {perkalian}")
+print(f"{angka1} / {angka2} = {pembagian}")
+```
+
+```
+=== Hasil Kalkulator ===
+20 + 5 = 25
+20 - 5 = 15
+20 x 5 = 100
+20 / 5 = 4.0
+```
+
+<Tip>
+  Coba ganti nilai `angka1` dan `angka2` dengan angka lain untuk melihat hasilnya berubah. Ini cara terbaik untuk belajar — langsung praktik dan eksplorasi sendiri!
+</Tip>
+
+## Cara Menginstal Python
+
+Sebelum bisa menjalankan program Python di komputermu, kamu perlu menginstalnya terlebih dahulu:
+
+<Steps>
+  <Step title="Unduh Python">
+    Kunjungi situs resmi Python di [python.org](https://www.python.org/downloads/) dan klik tombol **Download Python 3.x.x** (pilih versi terbaru).
+  </Step>
+  <Step title="Jalankan Installer">
+    Buka file installer yang sudah diunduh. **Centang opsi "Add Python to PATH"** sebelum mengklik Install Now — ini penting agar Python bisa dijalankan dari mana saja di komputermu.
+  </Step>
+  <Step title="Verifikasi Instalasi">
+    Buka Command Prompt (Windows) atau Terminal (macOS/Linux), lalu ketik:
+    ```bash
+    python --version
+    ```
+    Jika muncul versi Python seperti `Python 3.12.0`, instalasi berhasil!
+  </Step>
+  <Step title="Pilih Editor Kode">
+    Untuk menulis kode Python dengan nyaman, instal salah satu editor berikut:
+    - **VS Code** — gratis, ringan, banyak ekstensi Python
+    - **PyCharm** — IDE khusus Python, sangat lengkap
+    - **IDLE** — sudah termasuk saat instalasi Python, cocok untuk pemula
+  </Step>
+  <Step title="Jalankan Program Pertamamu">
+    Buat file baru bernama `hello.py`, tulis `print("Hello, World!")`, lalu jalankan dengan perintah:
+    ```bash
+    python hello.py
+    ```
+  </Step>
+</Steps>
+
+## Ringkasan
+
+<Accordion title="Apa yang sudah kamu pelajari?">
+  - Python diciptakan oleh Guido van Rossum pada tahun 1991
+  - Python populer karena sintaksnya bersih, punya banyak library, dan digunakan di AI serta data science
+  - Selalu gunakan Python 3 — Python 2 sudah tidak didukung
+  - Python digunakan oleh Instagram, NASA, Netflix, Google, dan Spotify
+  - Kamu sudah berhasil menulis program Hello World dan kalkulator sederhana
+  - Python bisa diinstal gratis dari python.org
+</Accordion>
+
+<Tip>
+  Langkah selanjutnya adalah mempelajari **struktur dasar program Python** — termasuk indentasi, komentar, input/output, dan operator. Yuk lanjut ke halaman berikutnya!
+</Tip>

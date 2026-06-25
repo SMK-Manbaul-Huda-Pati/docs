@@ -1,0 +1,320 @@
+---
+title: "Menyiapkan Tools untuk Mulai Belajar Coding"
+sidebarTitle: "Tools & Setup"
+description: "Panduan lengkap instalasi Visual Studio Code, Python, dan Google Colab agar kamu siap menulis kode pertamamu hari ini juga."
+---
+
+Sebelum mulai menulis kode, kamu perlu menyiapkan "bengkel kerja" digitalmu. Sama seperti seorang montir butuh kunci dan obeng, seorang programmer butuh **editor kode** dan **bahasa pemrograman** yang terpasang di komputernya. Kabar baiknya, semua tools yang kita butuhkan di sini **gratis sepenuhnya** — tidak perlu beli lisensi apa pun.
+
+## Gambaran Umum Tools yang Dibutuhkan
+
+<CardGroup cols={3}>
+  <Card title="Visual Studio Code" icon="code">
+    Editor kode terpopuler di dunia. Ringan, cepat, dan bisa dikustomisasi dengan ratusan ekstensi.
+  </Card>
+  <Card title="Python" icon="snake">
+    Bahasa pemrograman utama yang akan kita gunakan. Wajib diinstal untuk menjalankan kode Python di komputer lokal.
+  </Card>
+  <Card title="Google Colab" icon="google">
+    Alternatif berbasis browser. Tidak perlu install apa pun — cukup punya akun Google dan koneksi internet.
+  </Card>
+</CardGroup>
+
+<Note>
+**Tidak bisa install software di komputer?** Gunakan **Google Colab** — platform coding Python gratis dari Google yang berjalan 100% di browser. Kamu bisa belajar Python dan AI tanpa perlu menginstal apa pun di komputermu.
+</Note>
+
+---
+
+## Opsi 1: Google Colab (Tanpa Instalasi)
+
+Jika kamu menggunakan komputer sekolah atau belum mau repot menginstal software, Google Colab adalah solusi terbaik. Ini adalah notebook Python interaktif yang berjalan di cloud — semua komputasi terjadi di server Google, bukan di komputermu.
+
+**Cara memulai Google Colab:**
+
+<Steps>
+  <Step title="Buka Browser">
+    Buka Google Chrome, Firefox, atau browser apa pun yang kamu punya.
+  </Step>
+  <Step title="Kunjungi Google Colab">
+    Pergi ke [colab.research.google.com](https://colab.research.google.com). Pastikan kamu sudah login dengan akun Google.
+  </Step>
+  <Step title="Buat Notebook Baru">
+    Klik **"+ New notebook"** di bagian bawah jendela, atau pilih **File → New notebook** dari menu.
+  </Step>
+  <Step title="Tulis dan Jalankan Kode">
+    Klik pada sel kode, ketik kode Python, lalu tekan **Shift + Enter** untuk menjalankannya. Hasilnya langsung muncul di bawah sel tersebut.
+
+    ```python
+    print("Halo, dunia! Ini kode Python pertamaku di Google Colab!")
+    ```
+  </Step>
+  <Step title="Simpan ke Google Drive">
+    Notebook otomatis tersimpan ke Google Drive kamu. Kamu bisa mengaksesnya kapan saja dari perangkat apa pun.
+  </Step>
+</Steps>
+
+<Tip>
+Google Colab sudah dilengkapi dengan library populer seperti NumPy, Pandas, Matplotlib, TensorFlow, dan scikit-learn — semua yang kamu butuhkan untuk belajar AI dan machine learning sudah tersedia tanpa perlu instalasi tambahan!
+</Tip>
+
+---
+
+## Opsi 2: Setup Lokal (Visual Studio Code + Python)
+
+Untuk pengalaman coding yang lebih lengkap dan profesional, instal Visual Studio Code dan Python di komputermu. Ini adalah setup yang digunakan oleh jutaan developer profesional di seluruh dunia.
+
+### Langkah 1: Install Visual Studio Code
+
+<Steps>
+  <Step title="Unduh VS Code">
+    Buka [code.visualstudio.com](https://code.visualstudio.com) dan klik tombol unduh besar berwarna biru. Website akan otomatis mendeteksi sistem operasimu.
+  </Step>
+  <Step title="Jalankan Installer">
+    Buka file installer yang sudah diunduh dan ikuti petunjuk instalasi. Centang opsi **"Add to PATH"** saat muncul — ini penting agar VS Code bisa dibuka dari terminal.
+  </Step>
+  <Step title="Buka VS Code">
+    Setelah instalasi selesai, buka VS Code. Kamu akan disambut dengan halaman Welcome. Jelajahi sebentar untuk mengenal antarmukanya.
+  </Step>
+</Steps>
+
+### Langkah 2: Install Python
+
+<CodeGroup>
+```bash Windows
+# Unduh Python dari python.org
+# Pergi ke https://www.python.org/downloads/
+# Klik "Download Python 3.x.x" (versi terbaru)
+
+# PENTING: Saat installer terbuka, centang kotak
+# "Add Python to PATH" sebelum klik Install Now!
+
+# Verifikasi instalasi — buka Command Prompt (cmd) dan ketik:
+python --version
+# Output yang diharapkan: Python 3.x.x
+
+pip --version
+# Output yang diharapkan: pip xx.x.x from ...
+```
+
+```bash macOS/Linux
+# macOS: Gunakan Homebrew (direkomendasikan)
+# Install Homebrew dulu jika belum ada:
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+# Lalu install Python:
+brew install python3
+
+# Linux (Ubuntu/Debian):
+sudo apt update
+sudo apt install python3 python3-pip
+
+# Verifikasi instalasi:
+python3 --version
+# Output yang diharapkan: Python 3.x.x
+
+pip3 --version
+# Output yang diharapkan: pip xx.x.x from ...
+```
+</CodeGroup>
+
+<Warning>
+Di Windows, pastikan kamu **mencentang "Add Python to PATH"** saat proses instalasi. Kalau tidak, Python tidak akan bisa dijalankan dari Command Prompt dan kamu perlu menginstal ulang.
+</Warning>
+
+### Langkah 3: Install Ekstensi VS Code yang Berguna
+
+Ekstensi membuat VS Code jauh lebih powerful. Buka VS Code, lalu tekan `Ctrl+Shift+X` (Windows/Linux) atau `Cmd+Shift+X` (macOS) untuk membuka panel Extensions. Cari dan install ekstensi-ekstensi berikut:
+
+<CardGroup cols={2}>
+  <Card title="Python (Microsoft)" icon="snake">
+    **Wajib diinstal!** Menambahkan dukungan penuh untuk Python: syntax highlighting, autocomplete cerdas (IntelliSense), linting, debugging, dan integrasi Jupyter Notebook. Cari "Python" dan pilih yang dari Microsoft.
+  </Card>
+  <Card title="Prettier - Code Formatter" icon="paintbrush">
+    Merapikan format kode secara otomatis saat kamu menyimpan file. Mendukung Python, JavaScript, HTML, CSS, dan banyak bahasa lain. Sangat membantu agar kode tetap bersih dan konsisten.
+  </Card>
+  <Card title="GitLens" icon="git-branch">
+    Menambahkan fitur Git yang powerful langsung di dalam editor. Kamu bisa melihat siapa yang menulis baris kode tertentu, menelusuri riwayat perubahan, dan mengelola branch dengan mudah.
+  </Card>
+  <Card title="indent-rainbow" icon="indent">
+    Mewarnai setiap level indentasi dengan warna berbeda. Sangat membantu saat bekerja dengan Python yang sangat bergantung pada indentasi yang benar untuk menentukan struktur kode.
+  </Card>
+</CardGroup>
+
+### Langkah 4: Konfigurasi VS Code untuk Python
+
+Setelah menginstal ekstensi Python, konfigurasikan VS Code agar menggunakan Python interpreter yang benar:
+
+<Steps>
+  <Step title="Buka Command Palette">
+    Tekan `Ctrl+Shift+P` (Windows/Linux) atau `Cmd+Shift+P` (macOS) untuk membuka Command Palette.
+  </Step>
+  <Step title="Pilih Python Interpreter">
+    Ketik **"Python: Select Interpreter"** dan tekan Enter. Pilih versi Python yang baru saja kamu install (biasanya yang paling atas atau yang menampilkan versi terbaru).
+  </Step>
+  <Step title="Aktifkan Format on Save (Opsional)">
+    Buka Settings (`Ctrl+,`), cari **"format on save"**, dan aktifkan opsinya. Sekarang kode kamu akan otomatis dirapikan setiap kali disimpan dengan `Ctrl+S`.
+  </Step>
+</Steps>
+
+---
+
+## Kode Python Pertamamu: Hello World! 🎉
+
+Saatnya menulis kode pertamamu! Ini adalah ritual wajib setiap programmer saat pertama kali mempelajari bahasa baru — menulis program **"Hello, World!"**.
+
+### Di Visual Studio Code
+
+<Steps>
+  <Step title="Buat File Baru">
+    Buka VS Code, lalu buat file baru dengan `Ctrl+N`. Simpan file dengan `Ctrl+S` dan beri nama `hello.py` (ekstensi `.py` menandakan file Python).
+  </Step>
+  <Step title="Tulis Kode Berikut">
+
+    ```python
+    # Program Python pertamaku
+    # Baris yang diawali # adalah komentar — tidak dieksekusi
+
+    print("Halo, Dunia!")
+    print("Nama saya Budi dan saya sedang belajar Python.")
+
+    # Coba input dari pengguna
+    nama = input("Siapa namamu? ")
+    print(f"Halo, {nama}! Selamat datang di dunia coding!")
+    ```
+  </Step>
+  <Step title="Jalankan Kodenya">
+    Klik tombol **▶ Run** (segitiga hijau) di pojok kanan atas, atau tekan `F5`. Terminal akan terbuka di bagian bawah dan menampilkan output programmu.
+  </Step>
+  <Step title="Eksplorasi Lebih Lanjut">
+    Coba ubah teks di dalam `print()`, tambahkan lebih banyak baris, atau coba hitung penjumlahan sederhana:
+
+    ```python
+    # Operasi matematika dasar
+    angka1 = 15
+    angka2 = 7
+
+    print(f"{angka1} + {angka2} = {angka1 + angka2}")
+    print(f"{angka1} - {angka2} = {angka1 - angka2}")
+    print(f"{angka1} × {angka2} = {angka1 * angka2}")
+    print(f"{angka1} ÷ {angka2} = {angka1 / angka2:.2f}")
+    ```
+  </Step>
+</Steps>
+
+### Di Google Colab
+
+Jika kamu menggunakan Google Colab, coba notebook contoh berikut untuk memastikan semuanya berjalan dengan baik:
+
+```python
+# ================================
+# Notebook Python Pertamaku
+# ================================
+
+# 1. Hello World klasik
+print("Halo, Dunia! 🌍")
+
+# 2. Variabel dan tipe data
+nama = "Budi Santoso"
+umur = 16
+kelas = "XI RPL 2"
+nilai_rata = 87.5
+
+print(f"\n=== Data Siswa ===")
+print(f"Nama  : {nama}")
+print(f"Umur  : {umur} tahun")
+print(f"Kelas : {kelas}")
+print(f"Rata  : {nilai_rata}")
+
+# 3. List dan perulangan
+mata_pelajaran = ["Coding & AI", "Matematika", "Bahasa Indonesia", "Bahasa Inggris"]
+
+print(f"\n=== Daftar Mata Pelajaran ===")
+for i, mapel in enumerate(mata_pelajaran, 1):
+    print(f"{i}. {mapel}")
+
+print(f"\nTotal: {len(mata_pelajaran)} mata pelajaran")
+print("\nSelamat! Kode pertamamu berhasil dijalankan! 🚀")
+```
+
+<Tip>
+Di Google Colab, kamu bisa menambahkan **sel teks (markdown)** di antara sel kode untuk menulis catatan atau penjelasan. Klik **+ Text** di toolbar atas. Ini sangat berguna untuk membuat catatan belajarmu lebih terstruktur.
+</Tip>
+
+---
+
+## Perbandingan: VS Code vs Google Colab
+
+| Fitur | Visual Studio Code | Google Colab |
+|---|---|---|
+| Perlu instalasi | Ya | Tidak |
+| Perlu internet | Tidak (setelah install) | Ya (selalu) |
+| Cocok untuk | Project lengkap, file besar | Eksperimen, belajar, AI/ML |
+| GPU gratis | Tidak | Ya (Tesla T4) |
+| Simpan file | Di komputer lokal | Di Google Drive |
+| Ekosistem library AI | Perlu install manual | Sudah tersedia |
+| Pengalaman seperti developer pro | ✅ | Sebagian |
+
+<Note>
+**Rekomendasi untuk siswa SMK:** Mulailah dengan **Google Colab** untuk belajar konsep Python dan AI karena tidak perlu setup. Setelah nyaman, beralih ke **VS Code** untuk proyek yang lebih besar dan pengalaman yang lebih mendekati dunia kerja nyata.
+</Note>
+
+---
+
+## Troubleshooting: Masalah Umum dan Solusinya
+
+<Accordion title="Python tidak dikenali di Command Prompt Windows ('python' is not recognized)">
+  Ini terjadi karena Python tidak ditambahkan ke PATH sistem saat instalasi. Ada dua solusi:
+
+  **Solusi 1: Install ulang Python**
+  Unduh installer Python lagi dari python.org, jalankan, dan **pastikan centang "Add Python to PATH"** sebelum klik Install.
+
+  **Solusi 2: Tambahkan PATH manual**
+  1. Cari lokasi Python di komputer (biasanya di `C:\Users\NamaKamu\AppData\Local\Programs\Python\Python3x\`)
+  2. Buka System Properties → Advanced → Environment Variables
+  3. Edit variabel `Path` dan tambahkan path folder Python tersebut
+  4. Restart Command Prompt dan coba lagi
+
+  ```bash
+  # Setelah memperbaiki PATH, coba jalankan:
+  python --version
+  ```
+</Accordion>
+
+<Accordion title="VS Code tidak menemukan Python interpreter">
+  Buka Command Palette (`Ctrl+Shift+P`), ketik `Python: Select Interpreter`, dan pilih interpreter dari daftar yang muncul. Jika tidak ada yang muncul, pastikan Python sudah terinstall dengan benar dengan menjalankan `python --version` di terminal.
+
+  Jika masih bermasalah, coba restart VS Code setelah menginstall Python.
+</Accordion>
+
+<Accordion title="Google Colab lambat atau sering disconnect">
+  Google Colab gratis memiliki batasan waktu sesi. Jika sesi terputus:
+  1. Klik **Runtime → Reconnect** untuk menyambung kembali
+  2. Jalankan ulang sel-sel kode dari awal (variabel tidak tersimpan saat disconnect)
+  3. Untuk sesi yang lebih panjang, kamu bisa menggunakan **Google Colab Pro** (berbayar) atau pastikan kamu aktif berinteraksi dengan notebook agar tidak dianggap idle
+
+  **Tips:** Simpan kode penting di Google Drive secara berkala dengan `Ctrl+S`.
+</Accordion>
+
+<Accordion title="Muncul error 'ModuleNotFoundError' saat menjalankan kode">
+  Error ini berarti kamu mencoba menggunakan library yang belum diinstal. Instal library menggunakan pip:
+
+  ```bash
+  # Di terminal VS Code atau Command Prompt:
+  pip install nama-library
+
+  # Contoh:
+  pip install numpy
+  pip install pandas
+  pip install matplotlib
+  ```
+
+  Di Google Colab, jalankan perintah ini di sel kode dengan tanda `!` di depannya:
+
+  ```python
+  # Di Google Colab:
+  !pip install nama-library
+  ```
+</Accordion>
+
+Setelah semua tools siap, kamu sudah berada di posisi yang sama dengan jutaan developer profesional di seluruh dunia. Sekarang tidak ada alasan untuk menunda — buka editor kode dan mulai tulis kode pertamamu! 🎯

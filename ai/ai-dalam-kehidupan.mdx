@@ -1,0 +1,508 @@
+---
+title: "AI dalam Kehidupan Sehari-hari dan Peluang Karier"
+sidebarTitle: "AI Sehari-hari"
+description: "Temukan bagaimana AI sudah hadir dalam kehidupanmu setiap hari, dampaknya di berbagai bidang, dan peluang karier AI yang terbuka untuk lulusan SMK."
+---
+
+Kamu mungkin belum pernah menulis satu baris kode AI, tapi tanpa sadar kamu sudah berinteraksi dengan puluhan sistem AI setiap harinya. Saat kamu membuka YouTube di pagi hari, AI memilih video yang ditampilkan. Saat kamu berkirim pesan di WhatsApp, AI menyarankan kata-kata berikutnya. Saat kamu memesan Gojek, AI menentukan driver mana yang diarahkan kepadamu dan rute terpendek yang harus ditempuh. AI bukan lagi teknologi masa depan — ia sudah menjadi bagian tak terpisahkan dari kehidupan hari ini.
+
+## AI yang Sudah Kamu Gunakan Tanpa Sadar
+
+Coba hitung: berapa banyak dari aktivitas berikut yang kamu lakukan hari ini?
+
+<CardGroup cols={3}>
+  <Card title="🎵 Rekomendasi Musik" icon="music">
+    **Spotify, YouTube Music** menganalisis lagu yang kamu dengarkan dan skip, lalu memprediksi lagu apa yang akan kamu sukai berikutnya. Algoritmanya memproses data dari **miliaran** sesi mendengarkan.
+  </Card>
+  <Card title="📱 Filter Foto & AR" icon="camera">
+    Filter wajah di **Instagram, Snapchat, TikTok** menggunakan Computer Vision untuk mendeteksi wajahmu secara real-time dan menambahkan efek. Ini AI yang bekerja dengan 30 frame per detik!
+  </Card>
+  <Card title="🗺️ Navigasi Cerdas" icon="map">
+    **Google Maps & Waze** menggunakan AI untuk memprediksi kemacetan, menghitung rute terpendek berdasarkan kondisi real-time, dan memperkirakan waktu tiba dengan akurasi tinggi.
+  </Card>
+  <Card title="🎬 Rekomendasi Konten" icon="play">
+    **YouTube, Netflix, TikTok** menggunakan AI rekomendasi yang sangat powerful. YouTube melaporkan bahwa **70%** dari semua video yang ditonton adalah hasil rekomendasi AI — bukan dari pencarian manual!
+  </Card>
+  <Card title="💬 Prediksi Teks" icon="keyboard">
+    Fitur **autocomplete dan autocorrect** di keyboard ponselmu adalah AI yang mempelajari gaya penulisanmu dan memprediksi kata berikutnya berdasarkan konteks dan kebiasaanmu.
+  </Card>
+  <Card title="🔒 Keamanan Akun" icon="shield">
+    Saat kamu login dari perangkat atau lokasi baru, AI mendeteksi pola yang tidak biasa dan meminta verifikasi tambahan — melindungi akunmu dari pembajakan secara otomatis.
+  </Card>
+</CardGroup>
+
+<Note>
+  Menurut riset McKinsey, rata-rata orang berinteraksi dengan AI lebih dari **30 kali per hari** tanpa menyadarinya. Mulai dari saat alarm berbunyi hingga saat kamu scroll media sosial sebelum tidur.
+</Note>
+
+---
+
+## AI di Berbagai Bidang Kehidupan
+
+<CardGroup cols={2}>
+  <Card title="🏥 Kesehatan" icon="heart-pulse">
+    AI merevolusi cara penyakit didiagnosis dan diobati
+  </Card>
+  <Card title="🎓 Pendidikan" icon="graduation-cap">
+    AI mempersonalisasi pengalaman belajar untuk setiap siswa
+  </Card>
+  <Card title="🏭 Industri & Manufaktur" icon="industry">
+    AI mengotomasi produksi dan meningkatkan kualitas
+  </Card>
+  <Card title="💰 Keuangan" icon="coins">
+    AI melindungi uangmu dan membantu keputusan investasi
+  </Card>
+</CardGroup>
+
+### 🏥 AI di Bidang Kesehatan
+
+AI adalah salah satu revolusi terbesar dalam sejarah kedokteran modern. Kemampuannya menganalisis data medis dalam skala besar membuka kemungkinan yang sebelumnya tidak terbayangkan.
+
+**Diagnosis Penyakit:**
+Sistem AI seperti **Google's DeepMind** mampu mendeteksi lebih dari 50 penyakit mata dari foto retina dengan akurasi setara dokter spesialis mata berpengalaman. Model AI dari **Stanford** mendiagnosis kanker kulit dari foto dengan akurasi melebihi dermatologis manusia.
+
+```python
+# Contoh konseptual: AI mendeteksi pneumonia dari foto X-Ray
+# (Implementasi nyata digunakan di beberapa rumah sakit Indonesia)
+
+import tensorflow as tf
+from tensorflow.keras.preprocessing import image
+import numpy as np
+
+def analisis_xray(path_foto_xray):
+    """
+    Menganalisis foto X-Ray paru-paru untuk mendeteksi pneumonia.
+    Model ini dilatih dengan 5.863 foto X-Ray berlabel.
+    """
+    model = tf.keras.models.load_model('model_pneumonia_detector.h5')
+
+    # Memuat dan memproses gambar X-Ray
+    img = image.load_img(path_foto_xray, target_size=(224, 224))
+    img_array = image.img_to_array(img) / 255.0
+    img_array = np.expand_dims(img_array, axis=0)
+
+    # Prediksi
+    prediksi = model.predict(img_array)[0][0]
+
+    if prediksi > 0.5:
+        return f"⚠️ Terdeteksi tanda pneumonia (keyakinan: {prediksi*100:.1f}%). Segera konsultasikan dengan dokter."
+    else:
+        return f"✅ Tidak terdeteksi tanda pneumonia (keyakinan normal: {(1-prediksi)*100:.1f}%)."
+
+# Contoh penggunaan
+hasil = analisis_xray('foto_xray_pasien.jpg')
+print(hasil)
+```
+
+**Penemuan Obat:**
+AI dari **DeepMind (AlphaFold)** memecahkan masalah "protein folding" yang sudah membingungkan ilmuwan selama 50 tahun — memprediksi struktur 3D dari 200 juta protein. Ini membuka jalan untuk pengembangan obat-obatan baru jauh lebih cepat dan murah.
+
+**Di Indonesia:**
+- Rumah sakit di Jakarta mulai menggunakan AI untuk membantu radiologis membaca CT scan
+- Startup **Alodokter** menggunakan AI untuk triase pasien dan rekomendasi dokter
+- Kementerian Kesehatan mengembangkan sistem AI untuk surveillance penyakit menular
+
+<Accordion title="Dampak AI Kesehatan di Indonesia">
+  Indonesia menghadapi tantangan kesehatan unik: rasio dokter per penduduk yang masih rendah (sekitar 0.4 dokter per 1.000 penduduk, jauh di bawah standar WHO yaitu 1 per 1.000). AI bisa membantu menjembatani kesenjangan ini dengan:
+
+  - **Telemedicine berbasis AI**: aplikasi seperti Halodoc, Alodokter menggunakan AI untuk membantu triase pasien
+  - **Deteksi dini penyakit tropis**: AI dilatih untuk mendeteksi malaria, dengue, dan TB dari sampel darah atau foto
+  - **Optimasi distribusi obat**: AI memprediksi kebutuhan obat di setiap puskesmas agar tidak kekurangan stok
+</Accordion>
+
+---
+
+### 🎓 AI di Bidang Pendidikan
+
+Pendidikan adalah salah satu bidang yang akan paling transformatif dipengaruhi AI dalam 10 tahun ke depan.
+
+**Sistem Tutor Personal (Intelligent Tutoring System):**
+Platform seperti **Khan Academy** menggunakan AI untuk menganalisis cara belajar setiap siswa dan menyesuaikan tingkat kesulitan soal secara otomatis. Jika kamu terus menjawab salah di topik tertentu, AI akan memperlambat dan memberikan penjelasan dari sudut yang berbeda.
+
+**Penilaian Otomatis (Automated Assessment):**
+AI sudah bisa menilai esai tulisan siswa — bukan hanya ejaan dan tata bahasa, tetapi juga kelogisan argumen, struktur paragraf, dan kekayaan kosakata. Tools seperti **Grammarly** adalah versi konsumen dari teknologi ini.
+
+**Deteksi Keterlibatan Siswa:**
+Sistem AI di beberapa platform e-learning bisa mendeteksi apakah siswa sedang benar-benar belajar atau tidak — melalui pola klik, waktu yang dihabiskan per halaman, dan bahkan ekspresi wajah (dengan consent).
+
+```python
+# Contoh: Sistem rekomendasi materi belajar adaptif
+def rekomendasi_materi_belajar(data_siswa):
+    """
+    Merekomendasikan materi belajar berdasarkan performa dan gaya belajar siswa.
+    """
+    nama = data_siswa['nama']
+    nilai_topik = data_siswa['nilai_per_topik']
+    gaya_belajar = data_siswa['preferensi']  # visual, auditori, kinestetik
+
+    rekomendasi = []
+
+    for topik, nilai in nilai_topik.items():
+        if nilai < 70:  # Nilai di bawah KKM
+            if gaya_belajar == 'visual':
+                rekomendasi.append({
+                    'topik': topik,
+                    'tipe': 'video_animasi',
+                    'prioritas': 'tinggi',
+                    'pesan': f'Coba tonton video animasi tentang {topik}'
+                })
+            elif gaya_belajar == 'auditori':
+                rekomendasi.append({
+                    'topik': topik,
+                    'tipe': 'podcast_penjelasan',
+                    'prioritas': 'tinggi',
+                    'pesan': f'Dengarkan podcast penjelasan {topik}'
+                })
+            else:
+                rekomendasi.append({
+                    'topik': topik,
+                    'tipe': 'latihan_soal_interaktif',
+                    'prioritas': 'tinggi',
+                    'pesan': f'Coba kerjakan latihan interaktif {topik}'
+                })
+
+    return {
+        'siswa': nama,
+        'total_rekomendasi': len(rekomendasi),
+        'materi': rekomendasi
+    }
+
+# Contoh penggunaan
+data = {
+    'nama': 'Budi',
+    'nilai_per_topik': {'Aljabar': 85, 'Trigonometri': 55, 'Kalkulus': 48},
+    'preferensi': 'visual'
+}
+hasil = rekomendasi_materi_belajar(data)
+print(f"Rekomendasi untuk {hasil['siswa']}:")
+for materi in hasil['materi']:
+    print(f"  📚 {materi['pesan']} (Prioritas: {materi['prioritas']})")
+```
+
+---
+
+### 🏭 AI di Bidang Industri dan Manufaktur
+
+Indonesia sebagai negara dengan basis industri manufaktur yang besar punya potensi besar untuk diotomasi dengan AI.
+
+**Quality Control Otomatis:**
+Kamera AI yang terpasang di lini produksi bisa memeriksa **ribuan produk per menit** — mendeteksi cacat, goresan, atau ketidaksesuaian ukuran yang bahkan tidak terlihat oleh mata manusia. Akurasi sistem ini bisa mencapai 99.9%.
+
+**Predictive Maintenance:**
+Sensor IoT yang dipasang pada mesin pabrik mengirim data secara real-time ke sistem AI. AI menganalisis pola getaran, suhu, dan konsumsi energi untuk **memprediksi kapan mesin akan rusak** — sebelum kerusakan benar-benar terjadi. Ini menghemat biaya perbaikan darurat dan downtime produksi.
+
+**Optimasi Rantai Pasokan:**
+AI menganalisis ratusan variabel — permintaan pasar, cuaca, harga bahan baku, kondisi lalu lintas — untuk mengoptimalkan jadwal produksi, manajemen inventori, dan distribusi secara real-time.
+
+<Accordion title="Industri di Indonesia yang Sudah Menggunakan AI">
+  - **Semen Gresik & Semen Indonesia**: menggunakan AI untuk optimasi pembakaran kiln dan prediksi kualitas semen
+  - **PT Astra International**: sistem inspeksi kualitas otomatis di lini perakitan kendaraan
+  - **Indofood**: AI untuk optimasi resep, quality control, dan manajemen rantai pasokan
+  - **PLN**: sistem predictive maintenance untuk transformator dan jaringan listrik
+  - **Pelabuhan Tanjung Priok**: otomasi sistem dokumentasi dan jadwal kapal menggunakan AI
+</Accordion>
+
+---
+
+### 💰 AI di Bidang Keuangan
+
+Sektor keuangan adalah salah satu adopter AI paling awal dan paling agresif — karena di sinilah kesalahan bisa berarti kerugian miliaran rupiah, dan kecepatan adalah segalanya.
+
+**Deteksi Penipuan (Fraud Detection):**
+Setiap kali kamu melakukan transaksi kartu kredit atau transfer bank, AI menganalisis ratusan variabel dalam **milidetik**: lokasi transaksi, jumlah uang, waktu, merchant yang dituju, riwayat transaksimu, hingga pola perilakumu. Jika ada yang tidak biasa, AI langsung memblokir transaksi atau mengirim notifikasi.
+
+**Kredit Scoring Alternatif:**
+Bank tradisional menolak jutaan pengajuan kredit karena pemohon tidak punya riwayat kredit. Fintech seperti **Kredivo, Akulaku**, dan **OVO PayLater** menggunakan AI untuk menilai kelayakan kredit dari data alternatif: riwayat belanja online, pola pengisian pulsa, bahkan jenis ponsel yang digunakan.
+
+**Robo-Advisor:**
+Platform investasi seperti **Bibit dan Bareksa** menggunakan AI untuk merekomendasikan portofolio investasi yang sesuai dengan profil risiko dan tujuan keuangan masing-masing pengguna — layanan yang dulu hanya tersedia dari financial advisor berpengalaman.
+
+---
+
+## Dampak Positif dan Tantangan AI
+
+AI bukan tanpa sisi gelap. Memahami tantangannya sama pentingnya dengan memahami manfaatnya:
+
+<CardGroup cols={2}>
+  <Card title="✅ Dampak Positif" icon="circle-check">
+    **Efisiensi & Produktivitas**: Tugas yang butuh jam bisa diselesaikan dalam detik
+
+    **Aksesibilitas**: Layanan kesehatan, pendidikan, dan keuangan berkualitas tinggi bisa diakses siapa saja
+
+    **Keselamatan**: Deteksi bahaya lebih cepat — dari gempa hingga penipuan
+
+    **Ilmu Pengetahuan**: Percepatan penemuan ilmiah di kedokteran, fisika, biologi
+
+    **Inklusi**: AI bisa membantu penyandang disabilitas melalui text-to-speech, image description, dll.
+  </Card>
+  <Card title="⚠️ Tantangan & Risiko" icon="triangle-exclamation">
+    **Pergeseran Lapangan Kerja**: Pekerjaan rutin dan repetitif paling rentan digantikan
+
+    **Bias Algoritma**: AI yang dilatih data bias akan menghasilkan keputusan bias
+
+    **Privasi Data**: AI butuh data besar — siapa yang mengontrol data kita?
+
+    **Deepfake & Misinformasi**: AI bisa membuat video palsu yang sangat meyakinkan
+
+    **Ketergantungan berlebihan**: Risiko kehilangan kemampuan berpikir kritis jika terlalu bergantung AI
+  </Card>
+</CardGroup>
+
+<Warning>
+  **Bias AI adalah masalah serius.** Pada 2018, Amazon menonaktifkan sistem rekrutmen AI-nya setelah terbukti mendiskriminasi pelamar perempuan — karena model dilatih dengan data historis yang didominasi karyawan laki-laki. AI hanya secerdas data yang digunakan untuk melatihnya. Inilah mengapa **keberagaman dalam tim AI** sangat penting.
+</Warning>
+
+<Accordion title="Lapangan Kerja: Ancaman atau Peluang?">
+  Ini adalah pertanyaan yang paling sering ditanyakan. Jawabannya: **keduanya**, tergantung bagaimana kamu memposisikan diri.
+
+  **Pekerjaan yang paling berisiko digantikan AI:**
+  - Data entry dan pengolahan dokumen manual
+  - Customer service berbasis skrip sederhana
+  - Pengemudi (dalam jangka panjang dengan autonomous vehicle)
+  - Kasir dan operator mesin standar
+
+  **Pekerjaan yang justru tumbuh karena AI:**
+  - AI/ML Engineer dan Data Scientist
+  - Spesialis AI Ethics dan AI Safety
+  - Prompt Engineer (ahli berkomunikasi dengan AI)
+  - AI Product Manager
+  - Teknisi perawatan sistem AI
+  - Kreator konten yang menggunakan AI sebagai alat bantu
+
+  **Kunci**: Bukan tentang "AI vs manusia" — tapi tentang **"manusia dengan AI vs manusia tanpa AI"**. Mereka yang bisa berkolaborasi dengan AI akan jauh lebih produktif dan berharga daripada mereka yang tidak.
+</Accordion>
+
+<Accordion title="Privasi dan Etika AI">
+  Setiap kali kamu menggunakan layanan AI gratis, ingat: **kamu membayar dengan datamu**. Beberapa prinsip yang perlu kamu pahami:
+
+  - **Data Minimization**: hanya berikan data yang benar-benar diperlukan layanan
+  - **Informed Consent**: baca (minimal sekilas) kebijakan privasi sebelum menggunakan layanan AI
+  - **Right to Explanation**: kamu berhak tahu mengapa AI membuat keputusan tertentu tentang kamu (prinsip GDPR di Eropa)
+  - **AI yang bertanggung jawab**: perusahaan AI yang baik memiliki tim AI Ethics dan audit bias secara berkala
+
+  Di Indonesia, **UU Perlindungan Data Pribadi (UU PDP) No. 27 Tahun 2022** memberikan perlindungan hukum terhadap data pribadimu, termasuk yang digunakan oleh sistem AI.
+</Accordion>
+
+---
+
+## Peluang Karier AI untuk Lulusan SMK
+
+Menjadi profesional di bidang AI tidak selalu harus kuliah S1 terlebih dahulu. Dengan keterampilan yang tepat, lulusan SMK bisa langsung terjun ke industri.
+
+<CardGroup cols={2}>
+  <Card title="🚀 Karier Entry-Level (0-2 Tahun Pengalaman)" icon="rocket">
+    **Data Analyst Junior**
+    Mengolah dan memvisualisasikan data menggunakan Excel, SQL, dan Python. Gaji: Rp 4–8 juta/bulan.
+
+    **AI/Chatbot Specialist**
+    Membangun dan mengelola chatbot untuk bisnis menggunakan platform no-code/low-code. Gaji: Rp 4–7 juta/bulan.
+
+    **Computer Vision Technician**
+    Mengoperasikan dan merawat sistem inspeksi berbasis AI di pabrik atau fasilitas. Gaji: Rp 4–6 juta/bulan.
+
+    **Content Creator dengan AI**
+    Menggunakan AI tools (ChatGPT, Midjourney, dll.) untuk produksi konten digital. Gaji: Freelance, tidak terbatas.
+  </Card>
+  <Card title="📈 Karier Mid-Level (2-5 Tahun Pengalaman)" icon="chart-line">
+    **Machine Learning Engineer**
+    Membangun dan mendeploy model ML ke produksi. Gaji: Rp 10–25 juta/bulan.
+
+    **Data Engineer**
+    Membangun pipeline data untuk mendukung sistem AI. Gaji: Rp 8–20 juta/bulan.
+
+    **AI Product Specialist**
+    Mengelola produk berbasis AI, jembatan antara tim teknis dan bisnis. Gaji: Rp 10–20 juta/bulan.
+
+    **MLOps Engineer**
+    Memantau dan mengoptimalkan model AI yang sudah berjalan di produksi. Gaji: Rp 12–25 juta/bulan.
+  </Card>
+</CardGroup>
+
+### Roadmap Belajar AI untuk Siswa SMK
+
+<Steps>
+  <Step title="Tahap 1 — Fondasi (3-6 bulan pertama)">
+    Mulai dari yang paling dasar sebelum masuk ke AI:
+
+    - **Matematika**: statistik dasar (mean, median, standar deviasi), probabilitas, aljabar linear dasar
+    - **Python**: sintaks dasar, tipe data, fungsi, pengolahan file
+    - **Tools**: install Python, VSCode, Jupyter Notebook
+    - **Sumber gratis**: Python.org, W3Schools, freeCodeCamp
+
+    ```python
+    # Target akhir Tahap 1: kamu bisa menulis program seperti ini
+    import statistics
+
+    nilai_siswa = [75, 82, 90, 68, 95, 78, 85, 72, 88, 91]
+
+    print(f"Nilai tertinggi: {max(nilai_siswa)}")
+    print(f"Nilai terendah: {min(nilai_siswa)}")
+    print(f"Rata-rata: {statistics.mean(nilai_siswa):.1f}")
+    print(f"Nilai tengah (median): {statistics.median(nilai_siswa)}")
+
+    # Cari siswa yang perlu remedial (nilai < 75)
+    remedial = [n for n in nilai_siswa if n < 75]
+    print(f"Perlu remedial: {len(remedial)} siswa, nilai: {remedial}")
+    ```
+  </Step>
+  <Step title="Tahap 2 — Data & Analisis (3-4 bulan)">
+    Belajar mengolah data sebelum bisa membangun model AI:
+
+    - **Pandas**: manipulasi data tabular (mirip Excel tapi lebih powerful)
+    - **Matplotlib & Seaborn**: visualisasi data
+    - **SQL**: query database untuk mengambil data
+    - **Proyek**: analisis data penjualan toko, visualisasi tren COVID-19, dll.
+    - **Sumber**: Kaggle Learn (gratis), DataCamp
+
+    ```python
+    # Target akhir Tahap 2: kamu bisa menganalisis dataset nyata
+    import pandas as pd
+    import matplotlib.pyplot as plt
+
+    # Membaca data penjualan dari file CSV
+    df = pd.read_csv('data_penjualan.csv')
+
+    # Analisis cepat
+    print(df.describe())  # Statistik ringkas semua kolom
+
+    # Produk terlaris
+    top_produk = df.groupby('nama_produk')['jumlah_terjual'].sum()
+    top_produk.nlargest(5).plot(kind='bar', title='5 Produk Terlaris')
+    plt.show()
+    ```
+  </Step>
+  <Step title="Tahap 3 — Machine Learning Dasar (3-4 bulan)">
+    Sekarang saatnya masuk ke AI yang sesungguhnya:
+
+    - **Scikit-learn**: library ML paling ramah pemula untuk Python
+    - **Algoritma dasar**: Linear Regression, Logistic Regression, Decision Tree, Random Forest
+    - **Konsep penting**: training/testing split, overfitting, cross-validation, confusion matrix
+    - **Proyek**: prediksi harga rumah, klasifikasi spam, prediksi churn pelanggan
+    - **Sumber**: Scikit-learn docs, Kaggle competitions, fast.ai
+
+    ```python
+    # Target akhir Tahap 3: kamu bisa membangun model ML sendiri!
+    from sklearn.ensemble import RandomForestClassifier
+    from sklearn.model_selection import train_test_split
+    from sklearn.metrics import classification_report
+    import pandas as pd
+
+    # Load dataset
+    df = pd.read_csv('data_kredit.csv')
+    X = df.drop('gagal_bayar', axis=1)  # Fitur
+    y = df['gagal_bayar']               # Target
+
+    # Split data training dan testing
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.2, random_state=42
+    )
+
+    # Latih model
+    model = RandomForestClassifier(n_estimators=100, random_state=42)
+    model.fit(X_train, y_train)
+
+    # Evaluasi
+    y_pred = model.predict(X_test)
+    print(classification_report(y_test, y_pred))
+    ```
+  </Step>
+  <Step title="Tahap 4 — Deep Learning & AI Modern (4-6 bulan)">
+    Level lanjutan untuk membuka peluang karier yang lebih tinggi:
+
+    - **TensorFlow atau PyTorch**: framework deep learning terpopuler
+    - **Neural Networks**: arsitektur dasar, backpropagation
+    - **Transfer Learning**: menggunakan model pre-trained seperti ResNet, BERT
+    - **Hugging Face**: menggunakan dan fine-tuning model NLP modern
+    - **Proyek**: klasifikasi gambar, sentiment analysis, chatbot sederhana
+    - **Sumber**: fast.ai, deeplearning.ai (Coursera), Hugging Face docs
+
+    ```python
+    # Target akhir Tahap 4: kamu bisa menggunakan model AI canggih
+    from transformers import pipeline
+
+    # Menggunakan model NLP pre-trained dari Hugging Face
+    # (Tanpa perlu latih dari nol!)
+    analisis_sentimen = pipeline(
+        "sentiment-analysis",
+        model="indobenchmark/indobert-base-p1"  # Model berbahasa Indonesia!
+    )
+
+    ulasan = [
+        "Aplikasinya sangat membantu, antarmukanya mudah dipahami!",
+        "Kecewa, pesanan saya salah dan susah menghubungi CS.",
+        "Lumayan lah, tapi masih banyak yang perlu diperbaiki.",
+    ]
+
+    for teks in ulasan:
+        hasil = analisis_sentimen(teks)[0]
+        print(f"Teks: '{teks[:50]}...'")
+        print(f"Sentimen: {hasil['label']} ({hasil['score']*100:.1f}%)\n")
+    ```
+  </Step>
+  <Step title="Tahap 5 — Portfolio & Karier">
+    Keterampilan teknis saja tidak cukup — kamu perlu menunjukkannya:
+
+    - **GitHub**: upload semua proyekmu agar bisa dilihat perekrut
+    - **Kaggle**: ikuti kompetisi data science (bahkan medali bronze sudah bernilai di CV!)
+    - **Portfolio website**: buat website sederhana yang menampilkan proyek terbaikmu
+    - **LinkedIn**: bangun jaringan profesional di bidang AI dan teknologi
+    - **Sertifikasi**: Google Cloud AI, AWS Machine Learning, TensorFlow Developer Certificate
+
+    Kamu tidak perlu semua ini sekaligus — mulai dari satu proyek sederhana yang kamu selesaikan dan publikasikan!
+  </Step>
+</Steps>
+
+---
+
+## Komunitas dan Sumber Belajar AI di Indonesia
+
+<CardGroup cols={3}>
+  <Card title="🌐 Online Gratis" icon="globe">
+    - **Kaggle Learn**: kursus ML gratis dengan sertifikat
+    - **fast.ai**: deep learning praktis tanpa teori berlebihan
+    - **Google AI**: tutorial dan tools Google
+    - **Hugging Face**: model dan dataset NLP gratis
+    - **YouTube Indonesia**: channel Data Science Indonesia, Codepolitan
+  </Card>
+  <Card title="🤝 Komunitas Lokal" icon="people-group">
+    - **Data Science Indonesia (DSI)**: komunitas terbesar
+    - **AI for Indonesia**: riset dan diskusi AI lokal
+    - **Hacktiv8**: bootcamp coding + AI
+    - **DQLab**: platform belajar data science bahasa Indonesia
+    - **Tensorflow Indonesia**: komunitas TensorFlow lokal
+  </Card>
+  <Card title="🏆 Platform Kompetisi" icon="trophy">
+    - **Kaggle**: kompetisi data science global
+    - **DrivenData**: kompetisi untuk dampak sosial
+    - **AI Indonesia Challenge**: kompetisi AI lokal
+    - **Gemastik**: kompetisi IT nasional mahasiswa/pelajar
+    - **INAICTA**: penghargaan inovasi TIK Indonesia
+  </Card>
+</CardGroup>
+
+---
+
+## Menggunakan AI dengan Bijak
+
+<Tip>
+  AI adalah alat, bukan pengganti otak. Semakin canggih alat yang kamu gunakan, semakin kritis kamu harus memikirkan hasilnya. Selalu verifikasi informasi yang diberikan AI, terutama untuk hal-hal penting seperti kesehatan, hukum, dan keuangan.
+</Tip>
+
+Beberapa prinsip penggunaan AI yang bertanggung jawab:
+
+1. **Verifikasi fakta** — AI bisa "berhalusinasi" (memberikan informasi yang salah dengan sangat meyakinkan). Selalu cek dari sumber primer.
+2. **Jaga privasi** — Jangan masukkan data sensitif (nomor KTP, password, data pasien) ke AI publik.
+3. **Hargai kreativitas** — Gunakan AI sebagai inspirasi dan asisten, bukan untuk menggantikan kreativitasmu sepenuhnya.
+4. **Pahami batasannya** — AI punya bias, kesalahan, dan area di luar kompetensinya.
+5. **Tetap asah skill manusiawi** — Empati, kreativitas, kepemimpinan, dan etika adalah hal yang tidak bisa digantikan AI.
+
+## Ringkasan
+
+AI sudah hadir di mana-mana — dari ponselmu hingga pabrik, dari rumah sakit hingga bank. Memahami bagaimana AI bekerja dalam kehidupan sehari-hari membantumu:
+
+- **Menggunakannya dengan lebih cerdas dan kritis**
+- **Memahami peluang karier yang terbuka lebar**
+- **Bersiap untuk dunia kerja yang semakin berbasis AI**
+- **Berkontribusi pada pengembangan AI yang bertanggung jawab**
+
+Perjalanan belajarmu tentang AI baru saja dimulai. Dengan fondasi yang kamu bangun di modul ini — memahami apa itu AI, sejarahnya, jenis-jenisnya, dan bagaimana ia diterapkan — kamu sudah punya peta yang jelas untuk melangkah lebih jauh. Selamat belajar!

@@ -1,0 +1,389 @@
+---
+title: "Perulangan: Menjalankan Kode Berulang Kali dengan Efisien"
+sidebarTitle: "Perulangan"
+description: "Pelajari cara menggunakan for loop dan while loop di Python, kapan memakai keduanya, serta cara mengontrol alur perulangan dengan break dan continue."
+---
+
+Bayangkan kamu diminta mengetik kalimat "Saya akan belajar lebih giat" sebanyak 100 kali sebagai hukuman di kelas. Tentu sangat membosankan dan membuang waktu jika dilakukan manual satu per satu. Dalam pemrograman, masalah seperti ini diselesaikan dengan **perulangan (loop)** — sebuah struktur yang memungkinkan kamu menjalankan sekumpulan kode berkali-kali hanya dengan beberapa baris instruksi. Perulangan adalah salah satu konsep paling kuat dalam pemrograman yang akan kamu gunakan di hampir setiap program yang kamu buat.
+
+## Apa Itu Perulangan?
+
+**Perulangan** adalah struktur kontrol yang memerintahkan komputer untuk mengulang eksekusi sebuah blok kode selama kondisi tertentu terpenuhi atau sebanyak jumlah yang ditentukan.
+
+Tanpa perulangan, jika kamu ingin mencetak angka 1 sampai 10, kamu harus menulis:
+
+```python
+# Tanpa perulangan — sangat tidak efisien!
+print(1)
+print(2)
+print(3)
+print(4)
+print(5)
+print(6)
+print(7)
+print(8)
+print(9)
+print(10)
+```
+
+Dengan perulangan, cukup 2 baris kode:
+
+```python
+# Dengan perulangan — jauh lebih efisien!
+for i in range(1, 11):
+    print(i)
+```
+
+Keduanya menghasilkan output yang persis sama, tapi bayangkan perbedaannya jika harus mencetak angka 1 sampai 1.000!
+
+## for Loop
+
+**`for` loop** digunakan ketika kamu sudah tahu **berapa kali** kode harus diulang, atau ketika kamu ingin mengiterasi setiap elemen dalam sebuah koleksi data.
+
+### Menggunakan range()
+
+Fungsi `range()` menghasilkan urutan angka yang bisa diiterasi oleh `for` loop:
+
+```python
+# range(stop): dari 0 sampai stop-1
+for i in range(5):
+    print(i)
+# Output: 0, 1, 2, 3, 4
+
+# range(start, stop): dari start sampai stop-1
+for i in range(1, 6):
+    print(i)
+# Output: 1, 2, 3, 4, 5
+
+# range(start, stop, step): dengan lompatan
+for i in range(0, 20, 5):
+    print(i)
+# Output: 0, 5, 10, 15
+
+# Menghitung mundur
+for i in range(10, 0, -1):
+    print(i)
+# Output: 10, 9, 8, 7, 6, 5, 4, 3, 2, 1
+```
+
+### Mengiterasi Koleksi Data
+
+`for` loop juga sangat berguna untuk memproses setiap elemen dalam daftar (list), string, atau koleksi lainnya:
+
+```python
+# Iterasi list
+buah = ["apel", "mangga", "jeruk", "pisang", "semangka"]
+for nama_buah in buah:
+    print(f"🍎 {nama_buah.title()}")
+
+# Iterasi string (karakter per karakter)
+kata = "Python"
+for huruf in kata:
+    print(huruf, end=" ")
+# Output: P y t h o n
+
+# Iterasi dengan indeks menggunakan enumerate()
+mata_pelajaran = ["Matematika", "Fisika", "Kimia", "Biologi"]
+for nomor, pelajaran in enumerate(mata_pelajaran, start=1):
+    print(f"{nomor}. {pelajaran}")
+```
+
+## while Loop
+
+**`while` loop** digunakan ketika kamu ingin mengulang kode selama kondisi tertentu masih `True`, dan **tidak tahu pasti** berapa kali perulangan akan terjadi.
+
+```python
+# Struktur dasar while loop
+kondisi = True
+while kondisi:
+    # Blok kode yang diulang
+    # Pastikan ada sesuatu yang akan mengubah kondisi menjadi False!
+    kondisi = False  # Loop berhenti setelah satu iterasi
+```
+
+### Contoh Penggunaan while
+
+```python
+# Contoh 1: Menghitung mundur peluncuran roket
+hitung_mundur = 10
+print("🚀 Persiapan peluncuran...")
+
+while hitung_mundur > 0:
+    print(f"T-{hitung_mundur}...")
+    hitung_mundur -= 1  # Kurangi 1 setiap iterasi
+
+print("🔥 LIFTOFF! Roket telah diluncurkan!")
+
+# Contoh 2: Menebak angka
+import random
+angka_rahasia = random.randint(1, 10)
+tebakan = 0
+
+print("🎯 Tebak angka antara 1 sampai 10!")
+
+while tebakan != angka_rahasia:
+    tebakan = int(input("Tebakanmu: "))
+    if tebakan < angka_rahasia:
+        print("📈 Terlalu kecil! Coba lebih besar.")
+    elif tebakan > angka_rahasia:
+        print("📉 Terlalu besar! Coba lebih kecil.")
+
+print(f"🎉 Benar! Angka rahasianya memang {angka_rahasia}!")
+```
+
+<Warning>
+  **Hati-hati dengan Infinite Loop!** Pastikan di dalam `while` loop ada sesuatu yang pada akhirnya akan membuat kondisinya menjadi `False`. Jika tidak, program akan berjalan selamanya dan harus dihentikan paksa dengan `Ctrl + C`.
+  ```python
+  # JANGAN lakukan ini — infinite loop!
+  while True:
+      print("Ini akan berjalan selamanya...")
+      # Tidak ada yang mengubah kondisi!
+  ```
+</Warning>
+
+## Kapan Pakai for vs while?
+
+<CardGroup cols={2}>
+  <Card title="Gunakan for Loop ketika..." icon="repeat">
+    - Kamu tahu berapa kali perulangan terjadi
+    - Kamu ingin mengiterasi setiap elemen dalam list, string, atau koleksi
+    - Perulangan berdasarkan rentang angka yang jelas
+    - Contoh: mencetak tabel, memproses semua siswa dalam daftar, iterasi karakter dalam kata
+  </Card>
+  <Card title="Gunakan while Loop ketika..." icon="arrows-rotate">
+    - Jumlah perulangan bergantung pada input pengguna
+    - Perulangan harus berjalan sampai kondisi tertentu terpenuhi
+    - Kamu tidak tahu berapa kali perulangan akan terjadi
+    - Contoh: menu pilihan, validasi input, game loop, menunggu respons server
+  </Card>
+</CardGroup>
+
+## break, continue, dan pass
+
+Tiga kata kunci ini memberimu kontrol lebih besar atas alur perulangan:
+
+<CodeGroup>
+```python break — Hentikan Loop
+# break: keluar dari loop sepenuhnya
+print("=== Mencari Angka 7 ===")
+angka_ditemukan = False
+
+for i in range(1, 20):
+    print(f"Memeriksa angka {i}...")
+    if i == 7:
+        print(f"✅ Angka 7 ditemukan!")
+        angka_ditemukan = True
+        break  # Keluar dari loop, tidak perlu cek angka selanjutnya
+
+if not angka_ditemukan:
+    print("Angka tidak ditemukan.")
+
+# break pada while — validasi input
+while True:
+    password = input("Masukkan password: ")
+    if password == "rahasia123":
+        print("✅ Login berhasil!")
+        break  # Keluar dari loop jika password benar
+    else:
+        print("❌ Password salah, coba lagi.")
+```
+
+```python continue — Lewati Iterasi
+# continue: lewati iterasi saat ini, lanjut ke iterasi berikutnya
+print("=== Angka Ganjil dari 1-10 ===")
+
+for i in range(1, 11):
+    if i % 2 == 0:    # Jika genap
+        continue      # Lewati, tidak dieksekusi lebih lanjut
+    print(i)          # Hanya angka ganjil yang dicetak
+# Output: 1, 3, 5, 7, 9
+
+# Contoh lain: melewati nilai yang tidak valid
+nilai_ujian = [85, -5, 90, 200, 70, 60, 110, 75]
+print("\n=== Nilai Valid ===")
+total = 0
+jumlah_valid = 0
+
+for nilai in nilai_ujian:
+    if nilai < 0 or nilai > 100:
+        print(f"  ⚠️  Nilai {nilai} tidak valid, dilewati.")
+        continue        # Lewati nilai yang tidak valid
+    total += nilai
+    jumlah_valid += 1
+    print(f"  ✅ Nilai {nilai} diterima.")
+
+print(f"\nRata-rata: {total/jumlah_valid:.1f}")
+```
+
+```python pass — Placeholder
+# pass: tidak melakukan apa-apa (placeholder)
+# Berguna saat kamu ingin buat struktur loop tapi belum isi kodenya
+
+for i in range(5):
+    pass  # TODO: isi nanti
+
+# pass juga sering dipakai dalam kondisi kosong
+for angka in range(1, 11):
+    if angka % 2 == 0:
+        pass    # Untuk angka genap, belum ada aksi
+    else:
+        print(f"Ganjil: {angka}")
+
+# pass TIDAK menghentikan loop, berbeda dengan break
+# pass hanya "melompat" tanpa melakukan apapun
+```
+</CodeGroup>
+
+## Contoh Program: Tabel Perkalian
+
+```python
+# ============================================
+# Program: Mencetak Tabel Perkalian
+# ============================================
+
+print("=== TABEL PERKALIAN ===\n")
+angka = int(input("Masukkan angka (1-10): "))
+
+if 1 <= angka <= 10:
+    print(f"\nTabel Perkalian {angka}:")
+    print("-" * 25)
+    for i in range(1, 11):
+        hasil = angka * i
+        print(f"  {angka} x {i:2d} = {hasil:3d}")
+    print("-" * 25)
+else:
+    print("Angka harus antara 1-10!")
+```
+
+**Output jika input = 7:**
+```
+=== TABEL PERKALIAN ===
+
+Masukkan angka (1-10): 7
+
+Tabel Perkalian 7:
+-------------------------
+  7 x  1 =   7
+  7 x  2 =  14
+  7 x  3 =  21
+  7 x  4 =  28
+  7 x  5 =  35
+  7 x  6 =  42
+  7 x  7 =  49
+  7 x  8 =  56
+  7 x  9 =  63
+  7 x 10 =  70
+-------------------------
+```
+
+## Contoh Program: Menghitung Jumlah Angka
+
+```python
+# ============================================
+# Program: Menghitung Jumlah Angka dari Input
+# ============================================
+
+print("=== KALKULATOR PENJUMLAHAN ===")
+print("Masukkan angka satu per satu.")
+print("Ketik 'selesai' untuk berhenti.\n")
+
+total = 0
+jumlah_angka = 0
+angka_terbesar = None
+angka_terkecil = None
+
+while True:
+    masukan = input(f"Angka ke-{jumlah_angka + 1}: ")
+    
+    # Cek apakah pengguna ingin berhenti
+    if masukan.lower() == "selesai":
+        break
+    
+    # Validasi input — pastikan berupa angka
+    if not masukan.lstrip("-").replace(".", "").isdigit():
+        print("  ⚠️  Itu bukan angka! Coba lagi.\n")
+        continue
+    
+    angka = float(masukan)
+    total += angka
+    jumlah_angka += 1
+    
+    # Update terbesar dan terkecil
+    if angka_terbesar is None or angka > angka_terbesar:
+        angka_terbesar = angka
+    if angka_terkecil is None or angka < angka_terkecil:
+        angka_terkecil = angka
+    
+    print(f"  ✅ Ditambahkan. Total sementara: {total}\n")
+
+# Tampilkan hasil
+if jumlah_angka > 0:
+    print("\n=== HASIL PERHITUNGAN ===")
+    print(f"Jumlah angka      : {jumlah_angka}")
+    print(f"Total             : {total}")
+    print(f"Rata-rata         : {total/jumlah_angka:.2f}")
+    print(f"Angka terbesar    : {angka_terbesar}")
+    print(f"Angka terkecil    : {angka_terkecil}")
+else:
+    print("Tidak ada angka yang dimasukkan.")
+```
+
+## Nested Loop (Perulangan Bersarang)
+
+**Nested loop** adalah loop di dalam loop. Untuk setiap satu iterasi loop luar, loop dalam akan berjalan lengkap dari awal sampai akhir.
+
+```python
+# Contoh 1: Mencetak pola bintang
+print("=== POLA BINTANG ===\n")
+
+for baris in range(1, 6):
+    for kolom in range(baris):
+        print("★", end=" ")
+    print()  # Pindah baris
+
+# Output:
+# ★
+# ★ ★
+# ★ ★ ★
+# ★ ★ ★ ★
+# ★ ★ ★ ★ ★
+
+# Contoh 2: Tabel perkalian lengkap
+print("\n=== TABEL PERKALIAN LENGKAP ===\n")
+
+# Header kolom
+print("   ", end="")
+for j in range(1, 11):
+    print(f"{j:4d}", end="")
+print()
+print("   " + "----" * 10)
+
+# Isi tabel
+for i in range(1, 11):
+    print(f"{i:2d} |", end="")
+    for j in range(1, 11):
+        print(f"{i*j:4d}", end="")
+    print()
+```
+
+<Note>
+  Nested loop bisa sangat memakan waktu komputasi jika jumlah iterasinya besar. Dua loop yang masing-masing beriterasi 1000 kali akan menghasilkan 1.000.000 total operasi! Selalu pertimbangkan efisiensi saat menggunakan nested loop.
+</Note>
+
+## Ringkasan Perbandingan
+
+| Fitur | `for` Loop | `while` Loop |
+|-------|-----------|--------------|
+| Jumlah iterasi | Biasanya sudah diketahui | Bergantung pada kondisi |
+| Kondisi berhenti | Otomatis setelah iterasi selesai | Harus didefinisikan secara eksplisit |
+| Risiko infinite loop | Rendah | Lebih tinggi jika lupa update kondisi |
+| Cocok untuk | Iterasi koleksi, rentang angka | Input pengguna, kondisi dinamis |
+| Kata kunci kontrol | `break`, `continue`, `pass` | `break`, `continue`, `pass` |
+
+<Tip>
+  **Pola umum yang sering dipakai:**
+  - `for i in range(n)` — mengulang tepat n kali
+  - `for item in daftar` — memproses setiap elemen dalam list
+  - `while True: ... if kondisi: break` — loop menu atau validasi input
+  - `while kondisi:` — loop sampai kondisi tidak terpenuhi
+</Tip>

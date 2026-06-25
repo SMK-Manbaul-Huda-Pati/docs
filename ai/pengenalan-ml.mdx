@@ -1,0 +1,202 @@
+---
+title: "Pengenalan Machine Learning: Komputer yang Belajar"
+sidebarTitle: "Pengenalan ML"
+description: "Pahami konsep Machine Learning, perbedaannya dengan pemrograman klasik, dan alur kerja dari data hingga model siap digunakan."
+---
+
+Machine Learning (ML) adalah cabang dari Kecerdasan Buatan (Artificial Intelligence) di mana komputer **belajar dari data** untuk membuat keputusan atau prediksi — tanpa perlu diprogram secara eksplisit untuk setiap aturannya. Bayangkan kamu mengajari seorang teman cara membedakan kucing dan anjing bukan dengan memberi daftar aturan panjang, melainkan dengan menunjukkan ratusan foto dan berkata "ini kucing", "ini anjing". Itulah cara kerja Machine Learning.
+
+## Pemrograman Klasik vs Machine Learning
+
+Sebelum memahami ML lebih jauh, penting untuk tahu perbedaan mendasarnya dengan cara pemrograman tradisional.
+
+<CardGroup cols={2}>
+  <Card title="Pemrograman Klasik" icon="code">
+    Programmer menulis **aturan eksplisit** secara manual. Komputer mengikuti instruksi step-by-step yang sudah ditentukan. Cocok untuk masalah dengan logika yang jelas dan tidak berubah.
+
+    **Contoh:** Jika nilai > 75 maka "Lulus", jika tidak maka "Tidak Lulus".
+  </Card>
+  <Card title="Machine Learning" icon="brain">
+    Programmer menyediakan **data dan contoh jawaban**. Komputer mencari pola sendiri dan membangun aturannya secara otomatis. Cocok untuk masalah kompleks seperti pengenalan gambar atau prediksi.
+
+    **Contoh:** Berikan ribuan foto wajah, komputer belajar mengenali wajah sendiri.
+  </Card>
+</CardGroup>
+
+<Note>
+  Dalam pemrograman klasik, alurnya adalah: **Aturan + Data → Jawaban**. Dalam Machine Learning, alurnya terbalik: **Data + Jawaban → Aturan (Model)**. Model inilah yang nantinya digunakan untuk memprediksi data baru.
+</Note>
+
+## Alur Kerja Machine Learning
+
+Membangun sebuah model ML bukan sekadar menulis kode — ada proses sistematis yang harus kamu ikuti dari awal hingga model siap digunakan.
+
+<Steps>
+  <Step title="Pengumpulan Data">
+    Semua proyek ML dimulai dari data. Kamu perlu mengumpulkan data yang relevan dengan masalah yang ingin diselesaikan. Data bisa berasal dari database, file CSV, API, web scraping, atau dataset publik seperti Kaggle.
+
+    Semakin banyak dan berkualitas datanya, semakin baik model yang bisa dihasilkan.
+  </Step>
+  <Step title="Preprocessing (Persiapan Data)">
+    Data mentah jarang langsung bisa digunakan. Pada tahap ini kamu membersihkan data: menangani nilai yang hilang (*missing values*), menghapus duplikasi, mengubah format data, dan melakukan normalisasi agar model bisa memprosesnya dengan optimal.
+  </Step>
+  <Step title="Eksplorasi dan Visualisasi">
+    Sebelum melatih model, pahami dulu datamu! Gunakan statistik deskriptif dan visualisasi (grafik, histogram, heatmap) untuk menemukan pola, korelasi, dan anomali dalam data.
+  </Step>
+  <Step title="Training Model">
+    Pilih algoritma yang sesuai (misalnya Decision Tree, KNN, atau Linear Regression), lalu latih model menggunakan data latih. Di sinilah komputer "belajar" menemukan pola dari data.
+  </Step>
+  <Step title="Evaluasi Model">
+    Uji seberapa baik model kamu bekerja pada data yang belum pernah dilihat sebelumnya (data uji). Gunakan metrik seperti akurasi, presisi, atau RMSE tergantung jenis masalahnya.
+  </Step>
+  <Step title="Deployment">
+    Setelah model dianggap cukup baik, saatnya digunakan di dunia nyata! Model bisa disematkan ke aplikasi web, mobile, atau sistem backend menggunakan API.
+  </Step>
+</Steps>
+
+## Tiga Tipe Utama Machine Learning
+
+Machine Learning dibagi menjadi tiga pendekatan utama berdasarkan cara model belajar dari data.
+
+<CardGroup cols={3}>
+  <Card title="Supervised Learning" icon="chalkboard-teacher">
+    Belajar dari **data berlabel** — setiap data latih sudah ada jawaban benarnya. Model belajar memetakan input ke output yang diketahui.
+
+    **Contoh:** Prediksi harga rumah, klasifikasi email spam, deteksi penyakit.
+  </Card>
+  <Card title="Unsupervised Learning" icon="magnifying-glass">
+    Belajar dari **data tanpa label** — model menemukan pola dan struktur tersembunyi dalam data secara mandiri.
+
+    **Contoh:** Segmentasi pelanggan, deteksi anomali, kompresi data.
+  </Card>
+  <Card title="Reinforcement Learning" icon="gamepad">
+    Belajar melalui **coba-coba dan reward** — agen melakukan aksi di lingkungan dan mendapat hadiah (reward) atau hukuman berdasarkan hasilnya.
+
+    **Contoh:** Pelatihan AI bermain game, robot navigasi, sistem rekomendasi.
+  </Card>
+</CardGroup>
+
+<Tip>
+  Sebagai pemula, fokuslah dulu pada **Supervised Learning** karena paling mudah dipahami dan paling banyak digunakan dalam aplikasi nyata. Kamu akan mempelajarinya lebih dalam di halaman berikutnya!
+</Tip>
+
+## Aplikasi ML di Dunia Nyata
+
+Machine Learning bukan sekadar teori — teknologi ini sudah ada di sekitar kehidupan kamu sehari-hari!
+
+<CardGroup cols={2}>
+  <Card title="Filter Spam Email" icon="envelope">
+    Gmail menggunakan ML untuk otomatis memindahkan email spam ke folder tersendiri. Model dilatih dari jutaan contoh email spam dan bukan spam.
+  </Card>
+  <Card title="Rekomendasi Konten" icon="film">
+    Netflix, YouTube, dan Spotify menggunakan ML untuk merekomendasikan film, video, atau lagu berdasarkan kebiasaan menonton/mendengarmu.
+  </Card>
+  <Card title="Prediksi Harga" icon="tag">
+    Platform properti seperti Rumah123 menggunakan ML untuk memprediksi harga rumah berdasarkan lokasi, luas, dan fitur lainnya.
+  </Card>
+  <Card title="Asisten Virtual" icon="microphone">
+    Siri, Google Assistant, dan Alexa menggunakan ML (khususnya Natural Language Processing) untuk memahami dan menjawab pertanyaan kamu.
+  </Card>
+  <Card title="Deteksi Penipuan" icon="shield-halved">
+    Bank dan platform pembayaran menggunakan ML untuk mendeteksi transaksi mencurigakan secara real-time dan melindungi rekeningmu.
+  </Card>
+  <Card title="Diagnosa Medis" icon="heart-pulse">
+    ML membantu dokter mendeteksi penyakit dari foto X-Ray atau MRI dengan tingkat akurasi yang sangat tinggi.
+  </Card>
+</CardGroup>
+
+## Library Python untuk Machine Learning
+
+Python adalah bahasa pemrograman paling populer untuk ML berkat ekosistem library-nya yang kaya dan mudah digunakan.
+
+| Library | Kegunaan | Level |
+|---|---|---|
+| **NumPy** | Komputasi numerik, operasi array dan matriks | Pemula |
+| **Pandas** | Manipulasi dan analisis data tabular | Pemula |
+| **Matplotlib / Seaborn** | Visualisasi data dan grafik | Pemula |
+| **Scikit-learn** | Algoritma ML klasik, preprocessing, evaluasi | Pemula–Menengah |
+| **TensorFlow / PyTorch** | Deep Learning dan Neural Network | Menengah–Mahir |
+
+<Note>
+  Untuk memulai belajar ML, kamu hanya butuh **NumPy, Pandas, dan Scikit-learn**. Tiga library ini sudah cukup untuk membangun model ML yang solid dan menyelesaikan sebagian besar masalah dasar.
+</Note>
+
+## Contoh Kode: Model ML Pertamamu
+
+Mari kita lihat bagaimana membangun model ML sederhana menggunakan Python dan Scikit-learn. Kita akan membuat model untuk memprediksi apakah seorang siswa lulus atau tidak berdasarkan nilai ujian.
+
+```python
+# Import library yang dibutuhkan
+import numpy as np
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.metrics import accuracy_score
+
+# 1. Siapkan data (nilai ujian dan hasil kelulusan)
+data = {
+    'nilai_matematika': [85, 60, 75, 45, 90, 55, 80, 40, 70, 95],
+    'nilai_bahasa':     [78, 65, 70, 50, 88, 60, 82, 35, 72, 91],
+    'lulus':            [1,  0,  1,  0,  1,  0,  1,  0,  1,  1]
+    # 1 = Lulus, 0 = Tidak Lulus
+}
+
+df = pd.DataFrame(data)
+print("Dataset:")
+print(df)
+print()
+
+# 2. Pisahkan fitur (X) dan label (y)
+X = df[['nilai_matematika', 'nilai_bahasa']]  # Fitur/input
+y = df['lulus']                                # Label/output
+
+# 3. Bagi data menjadi data latih dan data uji
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y,
+    test_size=0.3,    # 30% untuk pengujian
+    random_state=42   # Agar hasil reproducible
+)
+
+print(f"Jumlah data latih: {len(X_train)}")
+print(f"Jumlah data uji:   {len(X_test)}")
+print()
+
+# 4. Buat dan latih model Decision Tree
+model = DecisionTreeClassifier(random_state=42)
+model.fit(X_train, y_train)
+print("Model berhasil dilatih!")
+
+# 5. Prediksi menggunakan data uji
+y_pred = model.predict(X_test)
+print(f"Prediksi: {y_pred.tolist()}")
+print(f"Aktual:   {y_test.tolist()}")
+print()
+
+# 6. Evaluasi akurasi model
+akurasi = accuracy_score(y_test, y_pred)
+print(f"Akurasi Model: {akurasi * 100:.1f}%")
+
+# 7. Coba prediksi data baru
+siswa_baru = np.array([[88, 76]])  # nilai_matematika=88, nilai_bahasa=76
+prediksi = model.predict(siswa_baru)
+print(f"\nSiswa baru (Mat:88, BI:76) → {'Lulus' if prediksi[0] == 1 else 'Tidak Lulus'}")
+```
+
+<Tip>
+  Coba jalankan kode di atas di **Google Colab** — platform notebook Python gratis dari Google yang tidak perlu instalasi apapun. Kunjungi [colab.research.google.com](https://colab.research.google.com) dan langsung mulai coding!
+</Tip>
+
+## Ringkasan
+
+<CardGroup cols={2}>
+  <Card title="Yang Sudah Kamu Pelajari" icon="check-circle">
+    - Machine Learning adalah sistem yang belajar dari data, bukan dari aturan eksplisit
+    - Alur kerja ML: Data → Preprocessing → Training → Evaluasi → Deployment
+    - Tiga tipe ML: Supervised, Unsupervised, dan Reinforcement Learning
+    - ML sudah ada di kehidupan sehari-hari (spam filter, rekomendasi, dll.)
+    - Library utama: NumPy, Pandas, Scikit-learn
+  </Card>
+  <Card title="Langkah Selanjutnya" icon="arrow-right">
+    Di halaman berikutnya, kamu akan mempelajari perbedaan **Supervised dan Unsupervised Learning** secara lebih mendalam, lengkap dengan algoritma-algoritma populer dan contoh implementasinya.
+  </Card>
+</CardGroup>

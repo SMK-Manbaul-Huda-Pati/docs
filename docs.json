@@ -1,72 +1,108 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
-  "name": "Mintlify Starter Kit",
+  "theme": "almond",
+  "name": "Wiki Koding & AI SMK",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#ef7025",
+    "light": "#eec9bc",
+    "dark": "#4fa1ab"
   },
   "favicon": "/favicon.svg",
-  "navigation": {
-    "pages": [
-      {
-        "group": "Getting Started",
-        "pages": [
-          "index",
-          "quickstart"
-        ]
-      }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
-  },
   "logo": {
     "light": "/logo/light.svg",
     "dark": "/logo/dark.svg"
   },
-  "navbar": {
-    "links": [
+  "navigation": {
+    "tabs": [
       {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
+        "tab": "Pemrograman",
+        "groups": [
+          {
+            "group": "Mulai di Sini",
+            "pages": [
+              "pengantar",
+              "cara-belajar",
+              "tools-setup"
+            ]
+          },
+          {
+            "group": "Dasar Pemrograman",
+            "pages": [
+              "pemrograman/apa-itu-pemrograman",
+              "pemrograman/algoritma-flowchart",
+              "pemrograman/variabel-tipe-data",
+              "pemrograman/percabangan",
+              "pemrograman/perulangan",
+              "pemrograman/fungsi"
+            ]
+          },
+          {
+            "group": "Python",
+            "pages": [
+              "python/pengenalan-python",
+              "python/struktur-dasar",
+              "python/list-dict-tuple",
+              "python/oop-python"
+            ]
+          },
+          {
+            "group": "Web & Aplikasi",
+            "pages": [
+              "web/html-css-dasar",
+              "web/javascript-dasar",
+              "web/membuat-website-sederhana"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Kecerdasan Buatan",
+        "groups": [
+          {
+            "group": "Konsep AI",
+            "pages": [
+              "ai/apa-itu-ai",
+              "ai/sejarah-ai",
+              "ai/jenis-jenis-ai",
+              "ai/ai-dalam-kehidupan"
+            ]
+          },
+          {
+            "group": "Machine Learning",
+            "pages": [
+              "ai/pengenalan-ml",
+              "ai/supervised-unsupervised",
+              "ai/dataset-dan-fitur",
+              "ai/model-evaluasi"
+            ]
+          },
+          {
+            "group": "AI Generatif",
+            "pages": [
+              "ai/ai-generatif",
+              "ai/prompt-engineering",
+              "ai/tools-ai-populer"
+            ]
+          },
+          {
+            "group": "Proyek AI",
+            "pages": [
+              "ai/proyek-klasifikasi",
+              "ai/proyek-chatbot-sederhana"
+            ]
+          }
+        ]
       }
-    ],
-    "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://app.mintlify.com"
-    }
-  },
-  "contextual": {
-    "options": [
-      "copy",
-      "view",
-      "chatgpt",
-      "claude",
-      "perplexity",
-      "mcp",
-      "cursor",
-      "vscode"
     ]
   },
-  "footer": {
-    "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
+  "navbar": {
+    "primary": {
+      "type": "button",
+      "label": "Mulai Belajar",
+      "href": "/pengantar"
     }
+  },
+  "footer": {
+    "socials": {}
   }
 }
