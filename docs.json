@@ -3,9 +3,9 @@
   "theme": "mint",
   "name": "Wiki Koding & AI SMK",
   "colors": {
-    "primary": "#ef7025",
-    "light": "#eec9bc",
-    "dark": "#4fa1ab"
+    "primary": "#76b900",
+    "light": "#bff230",
+    "dark": "#5a8d00"
   },
   "favicon": "/favicon.svg",
   "logo": {
@@ -20,6 +20,7 @@
           {
             "group": "Mulai di Sini",
             "pages": [
+              "index",
               "pendahuluan",
               "pengantar",
               "cara-belajar"
@@ -62,7 +63,8 @@
           {
             "group": "Berpikir Komputasional",
             "pages": [
-              "berpikir-komputasional/babs/bab-01"
+              "berpikir-komputasional/babs/bab-01",
+              "berpikir-komputasional/babs/bab-02"
             ]
           }
         ]
