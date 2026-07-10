@@ -1,0 +1,58 @@
+---
+title: "Menulis Prompt Yang Efektif"
+sidebarTitle: "Efektif Prompt"
+description: "Tujuan pembelajaran untuk Unit 15: Menyusun prompt sederhana yang efektif untuk menghasilkan teks atau gambar menggunakan AI generatif (4 JP)."
+---
+
+## Tujuan Pembelajaran
+- Memahami apa itu prompt dalam konteks AI generatif (teks-to-teks, teks-to-gambar, dsb.).
+- Menguasai prinsip penulisan prompt yang jelas, spesifik, danberi konteks yang cukup.
+- Menghasilkan output yang relevan menggunakan model AI generatif teks (misalnya GPT-3.5/4) atau gambar (misalnya DALL-E, Stable Diffusion) melalui prompt yang telah disusun.
+
+## Materi
+- Prompt = instruksi teks yang diberikan kepada model AI untuk menghasilkan hasil tertentu.
+- Elemen prompt yang baik:
+  - Tujuan jelas (misalnya: "Tuliskan descriptive paragraph tentang pantai bersih").
+  - Konteks atau latar belakang (misalnya: "Sebagai seorang wisatawan yang ingin mempromosikan wisata desa").
+  - Format atau struktur yang diharapkan (misalnya: "Dalam bentuk bullet points sebanyak 5 poin", "Buat puisi 4 baris dengan rima AABB").
+  - Batasan panjang atau jumlah (misalnya: "Maksimal 150 kata", "Buat gambar dengan resolusi 512x512").
+  - Gaya atau tono (misalnya: "Gaya formal", "Narahumoris", "Deskriptif dan gairah").
+  - Contoh atau acuan (opsional): memberikan contoh output yang diinginkan.
+- Teknik improving prompt:
+  - Gunakan kata-kata kunci yang spesifik (menghindari kata netral seperti "apa saja").
+  - Beri contoh one-shot atau few-shot bila model memerlukannya.
+  - Hindari ambigu: jelaskan siapa subjek, apa tindakan, dan di mana/waktu bila relevan.
+  - Gunakan tanda kutip untuk mencatat frasa yang harus dipertahankan 정확히.
+  - Jika ingin menghasilkan daftar, tuliskan struktur daftar secara eksplisit.
+- Contoh ineffective vs effective prompt:
+  - Ineffective: "Buatlah cerita tentang kucing".
+  - Effective: "Tuliskan cerita pendek (200 kata) tentang anak anak yang menemukan kucing keliling di taman kota, dengan suasana penuh penasaran dan akhir yang hangat, gaya naratif seperti dalam buku anak-anak berusia 8-10 tahun."
+- Praktik menjalankan prompt di platform AI generatif gratis (misalnya ChatGPT, Gemini, Leonardo.Ai, atau Hugging Face Spaces).
+- Evaluasi output: apakah sesuai permintaan? Jika tidak, revisi prompt (menambah detail, mengurangi konflik, menyesuaikan gaya).
+
+## Aktivitas Praktikum
+1. Buka layanan AI generatif teks gratis (misalnya https://chat.openai.com atau https://gemini.google.com). Jika belum memiliki akun, daftar dengan email sekolah.
+2. Pada sesi pertama, coba menghasilkan teks deskriptif tentang "Makanan favorite saya" dengan prompt awal yang sangat pendek ("Tuliskan tentang makanan favorit"). Catat output.
+3. Pada sesi kedua, ubah prompt menjadi lebih spesifik: "Tuliskan deskripsiSecara lengkap (150-200 kata) tentang makanan favorit saya, yaitu nasi goreng dengan telur mata dan kecap manis, serta alasan mengapa saya menyukainya (rasa, kenangan, ketersediaan). Gunakan gaya naratif pribadi yang hangat dan refleksif." Catat output dan perbandingan kualitas.
+4. Pada sesi ketiga, coba menghasilkan gambar menggunakan layanan teks-to-gambar gratis (misalnya Bing Image Creator atau Craiyon). Buat prompt: "Ilustrasi warna fulldarya seorang siswa SMK yang sedang belajar pemrograman di laptop, gaya kartoon, latar belakang kelas dengan papan tulis yang berisi kode Python".
+5. Diskusikan hasil dalam kelompok: apakah gambar sesuai意志? Apakah ada elemen yang kurang atau berlebihan? Jika tidak sesuai, revisi prompt (misalnya tambahkan detail tentang pose siswa, atau ubah gaya dari kartoon ke réalistik).
+6. Latihan individu: setiap anggota memilih topik sederhana (misalnya "Poster promosikan olahraga basket sekolah", "Undangan ulang tahun teman", "Desain logo klub robotik") dan menulis dua versi prompt (kurang detail dan lebih detail). Simpan screenshots atau output teks dan tuliskan refleksi singkat tentang efek penambahan detail.
+
+## Latihan / Quiz
+1. Jelaskan mengapa menambahkan konteks ("Sebagai seorang guru TIK...") dapat meningkatkan relevansi output AI.
+2. Sebutkan tiga elemen yang biasanya termasuk dalam prompt efektif untuk pembuatan teks.
+3. Jika Anda ingin AI menghasilkan daftar langkah-langkah mencuci tangan yang benar, tuliskan prompt yang spesifik.
+4. Apa risiko jika prompt terlalu membatasi (misalnya memberikan terlalu banyak detail yang kompleks) pada model yang memiliki batasan konteks?
+5. Dari contoh di atas, perbandingan output antara prompt pendek dan prompt detail cukup menunjukkan apa?
+
+## Referensi
+- Panduan Penulisan Prompt untuk ChatGPT: https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-openai-api
+- Artikel: The Art of the Prompt - [Medium atau Towards Data Science link]
+- Video Tutorial: Prompt Engineering untuk Pemula - [YouTube link]
+- Situs layanan teks-to-gambar gratis: https://www.bing.com/images/create (Bing Image Creator), https://www.craiyon.com (formerly DALL·E mini)
+- Koleksi contoh prompt terbaik: https://promptbase.com/ (beberapa gratis)
+
+## Catatan Jurusan
+- **TSM**: prompt untuk menghasilkan deskripsi layanan service sepeda motor yang menarik dan informatif: "Buatlah iklan singkat (100 kata) untuk bengkel sepeda motor 'XX Speedway', menjelaskan layanan servis rutin, ganti oli, dan diagnosa komputer, dengan tono profesional dan inklusif, sertakan Faq tentang jaminan 30 hari."
+- **TAV**: prompt untuk membuat narasi video tutorial dasar editing: "Tulisman skrip video durasi 3 menit yang menjelaskan tiga langkah dasar editing video (import, potong, tambah transisi), dengan narasi bersifat ramah dan menggunakan analogi memasak untuk mempermudah pemahaman."
+- **TB**: prompt untuk menghasilkan gambar ilustrasi struktur beton bertulang: "Buat ilustrasi teknis balok beton bertulang dengan tampilan kutub dan baja yang jelas, gaya gambar teknis, label bagian (beton, tulangan lentaran, tulangan geser), ukuran skala 1:50, latar belakang putih netral".

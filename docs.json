@@ -1,6 +1,6 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "almond",
+  "theme": "mint",
   "name": "Wiki Koding & AI SMK",
   "colors": {
     "primary": "#ef7025",
@@ -22,29 +22,47 @@
             "pages": [
               "pendahuluan",
               "pengantar",
-              "cara-belajar",
-              "tools-setup"
+              "cara-belajar"
             ]
           },
           {
-            "group": "Elemen 1 — Berpikir Komputasional",
+            "group": "Berpikir Komputasional",
             "icon": "brain-circuit",
             "pages": [
-              "elemen-1/ikhtisar.mdx"
+              "berpikir-komputasional/pengatar",
+              "berpikir-komputasional/masalah-dan-solusi",
+              "berpikir-komputasional/langkah-penyelesaian",
+              "berpikir-komputasional/flowchart"
             ]
           },
           {
-            "group": "Elemen 2 — Literasi Digital",
+            "group": "Literasi Digital",
             "icon": "newspaper",
             "pages": [
-              "elemen-2/ikhtisar.mdx"
+              "literasi-digital/pengantar",
+              "literasi-digital/konten-dan-etika-digital",
+              "literasi-digital/presentasi-digital",
+              "literasi-digital/infografis"
             ]
           },
           {
-            "group": "Elemen 3 — Algoritma & Pemrograman",
+            "group": "Algoritma & Pemrograman",
             "icon": "code",
             "pages": [
-              "elemen-3/ikhtisar.mdx"
+              "algoritma-dan-pemrograman/pengantar",
+              "algoritma-dan-pemrograman/algoritma-dan-instruksi",
+              "algoritma-dan-pemrograman/program-visual-sederhana"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "RPP - Semester 1",
+        "groups": [
+          {
+            "group": "Berpikir Komputasional",
+            "pages": [
+              "berpikir-komputasional/babs/bab-01"
             ]
           }
         ]
@@ -53,24 +71,32 @@
         "tab": "Semester 2",
         "groups": [
           {
-            "group": "Elemen 4 — Analisis Data",
+            "group": "Analisis Data",
             "icon": "chart-column",
             "pages": [
-              "elemen-4/ikhtisar.mdx"
+              "analisis-data/pengantar",
+              "analisis-data/mengenal-data",
+              "analisis-data/kesimpulan-data",
+              "analisis-data/tabel-and-grafik"
             ]
           },
           {
-            "group": "Elemen 5 — Literasi & Etika AI",
+            "group": "Literasi & Etika AI",
             "icon": "shield-check",
             "pages": [
-              "elemen-5/ikhtisar.mdx"
+              "literasi-and-etika-ai/pengantar",
+              "literasi-and-etika-ai/a-i-sehari-hari",
+              "literasi-and-etika-ai/etika-and-keamanan",
+              "literasi-and-etika-ai/deepfake"
             ]
           },
           {
-            "group": "Elemen 6 — Pemanfaatan AI Generatif",
+            "group": "Pemanfaatan AI Generatif",
             "icon": "sparkles",
             "pages": [
-              "elemen-6/ikhtisar.mdx"
+              "pemanfaatan-ai-generatif/pengantar",
+              "pemanfaatan-ai-generatif/konten-digital-berbantuan-ai",
+              "pemanfaatan-ai-generatif/efektif-prompt"
             ]
           }
         ]
