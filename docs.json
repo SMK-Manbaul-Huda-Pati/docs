@@ -9,8 +9,14 @@
   },
   "favicon": "/favicon.svg",
   "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
+    "light": "/assets/logo/light.svg",
+    "dark": "/assets/logo/dark.svg"
+  },
+  "search": {
+    "prompt": "Search the docs..."
+  },
+  "metadata": {
+    "timestamp": true
   },
   "navigation": {
     "tabs": [
