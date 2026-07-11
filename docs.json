@@ -136,6 +136,16 @@
       }
     ]
   },
+  "contextual": {
+    "options": [
+      "copy",
+      "view",
+      "assistant",
+      "chatgpt",
+      "claude",
+      "download-pdf"
+    ]
+  },
   "footer": {
     "socials": {}
   }
