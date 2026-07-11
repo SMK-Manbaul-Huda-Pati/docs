@@ -36,29 +36,29 @@
             "group": "Berpikir Komputasional",
             "icon": "brain-circuit",
             "pages": [
-              "berpikir-komputasional/pengatar",
-              "berpikir-komputasional/masalah-dan-solusi",
-              "berpikir-komputasional/langkah-penyelesaian",
-              "berpikir-komputasional/flowchart"
+              "materials/berpikir-komputasional/pengatar",
+              "materials/berpikir-komputasional/masalah-dan-solusi",
+              "materials/berpikir-komputasional/langkah-penyelesaian",
+              "materials/berpikir-komputasional/flowchart"
             ]
           },
           {
             "group": "Literasi Digital",
             "icon": "newspaper",
             "pages": [
-              "literasi-digital/pengantar",
-              "literasi-digital/konten-dan-etika-digital",
-              "literasi-digital/presentasi-digital",
-              "literasi-digital/infografis"
+              "materials/literasi-digital/pengantar",
+              "materials/literasi-digital/konten-dan-etika-digital",
+              "materials/literasi-digital/presentasi-digital",
+              "materials/literasi-digital/infografis"
             ]
           },
           {
             "group": "Algoritma & Pemrograman",
             "icon": "code",
             "pages": [
-              "algoritma-dan-pemrograman/pengantar",
-              "algoritma-dan-pemrograman/algoritma-dan-instruksi",
-              "algoritma-dan-pemrograman/program-visual-sederhana"
+              "materials/algoritma-dan-pemrograman/pengantar",
+              "materials/algoritma-dan-pemrograman/algoritma-dan-instruksi",
+              "materials/algoritma-dan-pemrograman/program-visual-sederhana"
             ]
           }
         ]
@@ -69,8 +69,19 @@
           {
             "group": "Berpikir Komputasional",
             "pages": [
-              "berpikir-komputasional/babs/bab-01",
-              "berpikir-komputasional/babs/bab-02"
+              "materials/berpikir-komputasional/babs/bab-01",
+              "materials/berpikir-komputasional/babs/bab-02",
+              "materials/berpikir-komputasional/babs/bab-03",
+              "materials/berpikir-komputasional/babs/bab-04"
+            ]
+          },
+          {
+            "group": "Literasi Digital",
+            "pages": [
+              "materials/literasi-digital/babs/bab-01",
+              "materials/literasi-digital/babs/bab-02",
+              "materials/literasi-digital/babs/bab-03",
+              "materials/literasi-digital/babs/bab-04"
             ]
           }
         ]
@@ -82,29 +93,29 @@
             "group": "Analisis Data",
             "icon": "chart-column",
             "pages": [
-              "analisis-data/pengantar",
-              "analisis-data/mengenal-data",
-              "analisis-data/kesimpulan-data",
-              "analisis-data/tabel-and-grafik"
+              "materials/analisis-data/pengantar",
+              "materials/analisis-data/mengenal-data",
+              "materials/analisis-data/kesimpulan-data",
+              "materials/analisis-data/tabel-and-grafik"
             ]
           },
           {
             "group": "Literasi & Etika AI",
             "icon": "shield-check",
             "pages": [
-              "literasi-and-etika-ai/pengantar",
-              "literasi-and-etika-ai/a-i-sehari-hari",
-              "literasi-and-etika-ai/etika-and-keamanan",
-              "literasi-and-etika-ai/deepfake"
+              "materials/literasi-and-etika-ai/pengantar",
+              "materials/literasi-and-etika-ai/a-i-sehari-hari",
+              "materials/literasi-and-etika-ai/etika-and-keamanan",
+              "materials/literasi-and-etika-ai/deepfake"
             ]
           },
           {
             "group": "Pemanfaatan AI Generatif",
             "icon": "sparkles",
             "pages": [
-              "pemanfaatan-ai-generatif/pengantar",
-              "pemanfaatan-ai-generatif/konten-digital-berbantuan-ai",
-              "pemanfaatan-ai-generatif/efektif-prompt"
+              "materials/pemanfaatan-ai-generatif/pengantar",
+              "materials/pemanfaatan-ai-generatif/konten-digital-berbantuan-ai",
+              "materials/pemanfaatan-ai-generatif/efektif-prompt"
             ]
           }
         ]
@@ -116,7 +127,14 @@
       "type": "button",
       "label": "Mulai Belajar",
       "href": "/pengantar"
-    }
+    },
+    "links": [
+      {
+        "label": "@darkterminal",
+        "href": "https://github.com/darkterminal",
+        "icon": "github"
+      }
+    ]
   },
   "footer": {
     "socials": {}
