@@ -119,7 +119,7 @@ Untuk membuat algoritma yang runtut dan logis, ikutilah prosedur berikut:
 
 ### **E. Rangkuman**
 
-Menyusun algoritma sederhana mengajarkan kita untuk berpikir runtun sebelum bertindak. Algoritma yang logis menggunakan kalimat sehari-hari yang lugas akan memandu jalannya pekerjaan dengan rapi. Pemahaman algoritma dasar ini merupakan modal mutlak sebelum Anda belajar membuat diagram alur (*flowchart*) dan menulis baris kode pemrograman (*coding*) pada bab berikutnya.
+Menyusun algoritma sederhana mengajarkan kita untuk berpikir runtun sebelum bertindak. Algoritma yang logis menggunakan kalimat sehari-hari yang lugas akan memandu jalannya pekerjaan dengan rapi. Pemahaman algoritma dasar ini merupakan modal mutlak sebelum Anda belajar membuat program menggunakan bahasa pemrograman text seperti Python pada bab berikutnya.
 
 ---
 

@@ -1,0 +1,385 @@
+---
+title: "Algoritma Dan Pemrograman - BAB 4: Membuat Program Python Sederhana Menggunakan Input, Output, dan Komentar"
+sidebarTitle: "BAB 4 - Membuat Program Python Sederhana Menggunakan Input, Output, dan Komentar"
+description: "Pada Bab 4 ini, kalian akan belajar membuat program Python sederhana yang interaktif menggunakan fungsi input() untuk menerima masukan dari pengguna, fungsi print() untuk menampilkan output, dan komentar untuk dokumentasi program. Materi ini mencakup konsep dasar input-output, struktur sequential, dan studi kasus sesuai jurusan Teknik Sepeda Motor, Teknik Audio Video, dan Tata Busana."
+---
+
+![Banner Membuat Program Python Sederhana Menggunakan Input, Output, dan Komentar](/assets/images/membuat-program-python-sederhana-menggunakan-input-output-dan-komentar.png)
+
+## Tujuan Pembelajaran
+
+Setelah mempelajari bab ini, kalian mampu:
+
+- Menjelaskan fungsi `print()` sebagai perintah keluaran.
+- Menggunakan `input()` untuk menerima masukan pengguna.
+- Menulis komentar menggunakan `#` untuk dokumentasi kode.
+- Menjalankan program Python secara berurutan (*sequence*).
+- Mengidentifikasi dan memperbaiki kesalahan sintaks sederhana.
+
+## Pendahuluan
+
+Pada bab sebelumnya kalian telah mengenal lingkungan pemrograman Python dan cara menjalankan program pertama. Pada bab ini kalian akan membuat program yang lebih interaktif menggunakan fungsi `input()` untuk menerima data dari pengguna dan `print()` untuk menampilkan hasilnya.
+
+<Info>
+Program interaktif merupakan dasar dari hampir semua aplikasi modern, mulai dari sistem kasir, aplikasi bengkel, hingga perangkat berbasis kecerdasan artifisial.
+</Info>
+
+## Konsep Dasar
+
+### Fungsi `print()`
+
+#### Apa itu `print()`?
+
+Fungsi `print()` merupakan fungsi bawaan (*built-in function*) dalam bahasa pemrograman Python yang bertugas untuk menampilkan data, informasi, atau teks ke perangkat standar keluaran, yaitu layar monitor Anda.
+
+#### Aturan Penulisan (Sintaks)
+
+Teks yang ingin ditampilkan harus diletakkan di dalam tanda kurung `()` dan wajib diapit oleh sepasang tanda kutip ganda (`"..."`) atau tanda kutip tunggal (`'...'`).
+
+#### Contoh
+
+```python
+print("Selamat Datang di Laboratorium Koding!")
+```
+
+<Info>
+Seluruh data yang ditampilkan melalui `print()` akan muncul di terminal sebagai teks biasa.
+</Info>
+
+---
+
+### Fungsi `input()`
+
+#### Apa itu `input()`?
+
+Fungsi `input()` digunakan untuk menghentikan sementara jalannya eksekusi program, memunculkan teks panduan di terminal, dan menunggu hingga pengguna mengetikkan data lalu menekan tombol *Enter*.
+
+#### Aturan Penulisan (Sintaks)
+
+Data yang dimasukkan melalui fungsi `input()` secara otomatis akan dibaca sebagai tipe data teks (*string*).
+
+#### Contoh
+
+```python
+nama = input("Masukkan nama Anda: ")
+```
+
+<Info>
+Data yang diterima melalui `input()` selalu bertipe string, meskipun pengguna mengetikkan angka.
+</Info>
+
+---
+
+### Komentar
+
+#### Apa itu Komentar?
+
+Komentar adalah baris kode yang ditulis khusus untuk dibaca oleh manusia (pemrogram atau sesama rekan kerja) dan akan sepenuhnya diabaikan oleh *interpreter* Python saat program dijalankan. Komentar ditandai dengan simbol pagar (`#`).
+
+#### Manfaat Komentar
+
+- Menjelaskan tujuan dari suatu baris kode agar tidak lupa.
+- Mempermudah kolaborasi kerja tim di industri.
+
+#### Contoh
+
+```python
+# Program ini dibuat oleh Budi untuk mencatat data pelanggan
+print("Sistem Aktif")
+```
+
+<Tip>
+Biasakan menambahkan komentar pada bagian awal program agar kode lebih mudah dipahami.
+</Tip>
+
+---
+
+### Kesalahan Sintaks (*Syntax Error*)
+
+#### Apa itu Syntax Error?
+
+*Syntax Error* atau kesalahan sintaks terjadi ketika kode program yang Anda tulis melanggar aturan tata bahasa baku yang ditetapkan oleh Python. Jika terdapat satu saja kesalahan sintaks, *interpreter* Python tidak akan mampu menerjemahkan instruksi, dan program akan macet total sebelum sempat dijalankan.
+
+#### Penyebab Umum *Syntax Error* bagi Pemula
+
+* **Kurung tidak lengkap:** Membuka tanda kurung tetapi lupa menutupnya. Contoh: `print("Halo"`
+* **Tanda kutip tidak berpasangan:** Lupa memberikan tanda kutip penutup pada string. Contoh: `print("Halo)`
+* **Salah menulis nama fungsi (*Typo*):** Menuliskan perintah yang tidak dikenal komputer. Contoh: `prin("Selamat Pagi")`
+
+<Warning>
+Python bersifat *case-sensitive*. `Print()` berbeda dengan `print()`.
+</Warning>
+
+## Langkah Praktik
+
+### Membuat Program Pertama
+
+<Steps>
+   <Step title="Buka IDE">
+      Jalankan Visual Studio Code atau Thonny.
+   </Step>
+   <Step title="Buat File Baru">
+      Simpan dengan nama
+
+      ```bash
+      latihan1.py
+      ```
+   </Step>
+   <Step title="Tulis Program">
+      ```python
+      # Program pertama saya
+      print("Halo Dunia")
+      ```
+   </Step>
+   <Step title="Jalankan Program">
+      Klik **Run** atau tekan **F5**.
+   </Step>
+   <Step title="Periksa Output">
+      Pastikan program berjalan tanpa error.
+   </Step>
+</Steps>
+
+## Diagram Alur Program
+
+```mermaid
+flowchart LR
+    A[Buka IDE]
+    B[Buat File .py]
+    C[Tulis Program]
+    D[Run]
+    E[Input]
+    F[Output]
+    A --> B --> C --> D --> E --> F
+```
+
+## Debugging Program
+
+```mermaid
+flowchart TD
+    A[Run Program]
+    B{Ada Error?}
+    C[Periksa Pesan Error]
+    D[Perbaiki Kode]
+    E[Jalankan Kembali]
+    F[Program Berhasil]
+    A --> B
+    B -->|Ya| C
+    C --> D --> E --> B
+    B -->|Tidak| F
+```
+
+## Studi Kasus Berdasarkan Jurusan
+
+<AccordionGroup>
+
+<Accordion title="Teknik Sepeda Motor">
+
+### Program
+
+```python
+# Program Registrasi Pelanggan Bengkel TSM
+print("--- SISTEM INFORMASI BENGKEL SMK OTO ---")
+
+# Meminta input dari pemilik motor
+nama_pemilik = input("Masukkan nama pemilik sepeda motor: ")
+keluhan_mesin = input("Masukkan keluhan utama pada motor Anda: ")
+
+# Menampilkan output ringkasan data
+print("Data Berhasil Disimpan!")
+print("Pelanggan atas nama", nama_pemilik, "mengalami kendala:", keluhan_mesin)
+```
+
+### Output
+
+```text
+--- SISTEM INFORMASI BENGKEL SMK OTO ---
+Masukkan nama pemilik sepeda motor: Budi
+Masukkan keluhan utama pada motor Anda: Mesin tidak mau menyala
+Data Berhasil Disimpan!
+Pelanggan atas nama Budi mengalami kendala: Mesin tidak mau menyala
+```
+
+### Contoh Kesalahan
+
+```python
+print("--- SISTEM INFORMASI BENGKEL SMK OTO ---  # Galat: SyntaxError: unterminated string literal
+```
+
+</Accordion>
+
+<Accordion title="Teknik Audio Video">
+
+### Program
+
+```python
+# Program Pengujian Perangkat Audio Lab TAV
+print("=== APLIKASI AUDIO FREQUENCY TESTER ===")
+
+# Meminta input spesifikasi alat yang diuji
+nama_alat = input("Masukkan nama perangkat audio (misal: Amplifier): ")
+print("Memulai kalibrasi sistem untuk perangkat...")
+
+# Menampilkan keluaran status siap uji
+print("Perangkat", nama_alat, "siap dilakukan pengujian respon frekuensi.")
+```
+
+### Output
+
+```text
+=== APLIKASI AUDIO FREQUENCY TESTER ===
+Masukkan nama perangkat audio (misal: Amplifier): Speaker
+Memulai kalibrasi sistem untuk perangkat...
+Perangkat Speaker siap dilakukan pengujian respon frekuensi.
+```
+
+### Contoh Kesalahan
+
+```python
+nama_alat = input"Masukkan nama perangkat audio: "  # Galat: SyntaxError: invalid syntax
+```
+
+</Accordion>
+
+<Accordion title="Tata Busana">
+
+### Program
+
+```python
+# Program Pencatatan Ukuran Pola Busana
+print("--- DIGITAL FASHION PATTERN STUDIO ---")
+
+# Meminta input nama pelanggan dan detail ukuran tubuh
+nama_pelanggan = input("Masukkan nama pelanggan busana: ")
+lingkar_dada = input("Masukkan ukuran lengkar dada pelanggan (cm): ")
+
+# Menampilkan kembali data untuk konfirmasi pemotongan pola
+print("--- Ringkasan Ukuran Pembuatan Pola ---")
+print("Nama Pelanggan:", nama_pelanggan)
+print("Ukuran Lingkar Dada:", lingkar_dada, "cm")
+```
+
+### Output
+
+```text
+--- DIGITAL FASHION PATTERN STUDIO ---
+Masukkan nama pelanggan busana: Siti
+Masukkan ukuran lengkar dada pelanggan (cm): 88
+--- Ringkasan Ukuran Pembuatan Pola ---
+Nama Pelanggan: Siti
+Ukuran Lingkar Dada: 88 cm
+```
+
+### Contoh Kesalahan
+
+```python
+print("Nama Pelanggan:", nama_pelanggan  # Galat: SyntaxError: unexpected EOF while parsing
+```
+
+</Accordion>
+
+</AccordionGroup>
+
+## Kesalahan Umum
+
+| Kesalahan          | Penyebab                | Solusi          |
+| ------------------ | ----------------------- | --------------- |
+| `SyntaxError`      | Kurung tidak lengkap    | Lengkapi kurung |
+| `SyntaxError`      | Kutip tidak berpasangan | Tutup kutip     |
+| `NameError`        | Salah nama variabel     | Periksa ejaan   |
+| `IndentationError` | Indentasi salah         | Rapikan spasi   |
+
+## Ringkasan
+
+- Program Python dijalankan secara berurutan (*sequence*).
+- `print()` digunakan untuk menampilkan output.
+- `input()` digunakan untuk menerima masukan.
+- Komentar diawali dengan simbol `#`.
+- Kesalahan sintaks harus diperbaiki sebelum program dapat dijalankan.
+
+## Knowledge Base
+
+| Istilah      | Penjelasan                               |
+| ------------ | ---------------------------------------- |
+| Input        | Data yang dimasukkan ke program          |
+| Output       | Informasi yang ditampilkan program       |
+| String       | Data berupa teks                         |
+| Comment      | Catatan yang tidak dieksekusi            |
+| Syntax Error | Kesalahan penulisan kode                 |
+| Debugging    | Proses mencari dan memperbaiki kesalahan |
+
+## Eksplorasi
+
+<Cards cols={2}>
+
+<Card title="Ubah Pesan">
+Ganti teks pada fungsi `print()` dengan kalimat buatan kalian sendiri.
+</Card>
+
+<Card title="Tambah Input">
+Tambahkan masukan untuk asal sekolah atau hobi, kemudian tampilkan kembali hasilnya menggunakan `print()`.
+</Card>
+
+</Cards>
+
+## Latihan Mandiri / Asesmen Sumatif
+
+**Petunjuk Tugas:**
+Buatlah sebuah program Python sederhana yang bersifat interaktif menggunakan IDE komputer Anda masing-masing, dengan mengikuti spesifikasi ketentuan mutlak berikut ini:
+
+1. **Struktur Kode Program:**
+   * Wajib menuliskan minimal satu baris **komentar (`#`)** di bagian paling atas program untuk menerangkan Nama Lengkap, Kelas, Jurusan, dan Judul Program Anda.
+   * Gunakan fungsi **`print()`** untuk memunculkan kalimat ucapan selamat datang di awal jalannya program.
+   * Gunakan fungsi **`input()`** untuk meminta pengguna memasukkan nama lengkap mereka ke dalam program.
+   * Gunakan kembali fungsi **`print()`** di baris akhir untuk menampilkan teks salam gabungan yang menyapa kembali nama pengguna yang telah dimasukkan tadi.
+
+2. **Kualitas Teknis:**
+   * Seluruh baris kode program harus disusun secara berurutan (*sequence*) yang logis.
+   * Program harus dapat dijalankan secara lancar dan **100% terbebas dari kesalahan sintaks (*syntax error*)** (tidak memunculkan pesan teks merah di terminal).
+
+**Contoh Tampilan Operasional yang Benar pada Terminal:**
+Apabila program dijalankan dan pengguna memasukkan nama "Andi", maka terminal harus menampilkan output terstruktur seperti berikut:
+
+```text
+=== PROGRAM PERKENALAN INTERAKTIF ===
+Masukkan nama Anda: Andi
+Selamat Datang, Andi! Program Python Anda berhasil berjalan.
+```
+
+**Prosedur Penilaian:**
+
+* Jalankan (*Run*) program Anda di komputer laboratorium.
+* Pastikan program menerima input nama dengan lancar dan tidak mengeluarkan pesan kesalahan (*SyntaxError*) berwarna merah di terminal.
+* Jika eksekusi program telah berhasil dan memunculkan output yang tepat, biarkan terminal tetap terbuka dan laporkan hasil layar monitor Anda kepada guru pengampu untuk dilakukan penilaian rubrik.
+
+### Rubrik Penilaian
+
+| Aspek | Skor 1 | Skor 2 | Skor 3 | Skor 4 |
+|---|---|---|---|---|
+| **Penulisan Sintaks Python** | Struktur penulisan kode kurang tepat dan banyak simbol salah. | Struktur penulisan kode cukup tepat, terdapat sedikit ketidaksesuaian aturan baku. | Struktur penulisan kode tepat sesuai aturan sintaks bahasa Python. | Struktur penulisan kode sangat tepat, bersih, dan mengikuti standar industri. |
+| **Penggunaan `print()` dan `input()`** | Penggunaan fungsi *input* dan *output* kurang tepat atau tertukar fungsinya. | Penggunaan fungsi cukup tepat namun penempatan argumen di dalamnya kurang rapi. | Penggunaan fungsi *input* dan *output* dilakukan secara tepat untuk interaksi. | Penggunaan fungsi sangat tepat dengan variasi penggabungan teks keluaran yang sangat baik. |
+| **Program Berjalan** | Program belum berhasil dijalankan akibat tertahan galat kritis. | Program sebagian berhasil berjalan, namun terhenti di tengah alur proses. | Program berhasil dijalankan penuh secara runtut dari atas sampai bawah. | Program berjalan sangat baik, responsif, dan memberikan performa keluaran yang optimal. |
+| **Perbaikan Kesalahan Sintaks** | Belum mampu mengidentifikasi maupun memperbaiki adanya kesalahan sintaks. | Cukup mampu mengidentifikasi kesalahan, namun butuh panduan guru untuk memperbaiki. | Mampu mengidentifikasi letak kesalahan sintaks secara mandiri dan memperbaikinya. | Sangat mampu melacak kesalahan dengan cepat dan memberikan solusi perbaikan kode secara akurat. |
+| **Presentasi Hasil** | Penjelasan alur program kurang jelas dan siswa pasif saat ditanya. | Penjelasan alur program cukup jelas namun istilah akademis kurang digunakan. | Penjelasan alur program disampaikan secara jelas, runtun, dan mudah dipahami. | Penjelasan alur program disampaikan secara sangat jelas, percaya diri, serta menggunakan istilah akademis yang tepat. |
+
+## Pengayaan dan Remedial
+
+### Pengayaan
+
+Bagi siswa yang programnya berhasil berjalan tanpa kesalahan pada percobaan pertama, kembangkan program Anda agar mampu **meminta lebih dari satu masukan**. Tambahkan input baru untuk mendata informasi "Asal Sekolah". Kemudian, tampilkan seluruh informasi gabungan tersebut secara rapi pada baris-baris terpisah menggunakan beberapa variasi fungsi `print()`, serta lengkapi dengan komentar penjelas di setiap blok kode barunya.
+
+### Remedial
+
+Bagi siswa yang masih mengalami kendala atau mengalami kegagalan *SyntaxError*, silakan salin contoh kode acuan standar di bawah ini secara bertahap ke dalam editor baru:
+
+```python
+# Program Acuan Remedial
+print("Selamat Datang")
+nama = input("Masukkan nama Anda: ")
+print("Halo,", nama)
+```
+
+Periksa kembali kesesuaian letak tanda kurung buka-tutup dan keaslian simbol tanda kutip ganda yang Anda ketikkan. Jalankan ulang program secara perlahan didampingi oleh guru pengampu hingga tidak ada pesan galat yang tersisa.
+
+<Note>
+Pada bab berikutnya kalian akan mempelajari **variabel dan tipe data**, yaitu cara menyimpan hasil dari `input()` agar dapat diolah lebih lanjut dalam program Python.
+</Note>

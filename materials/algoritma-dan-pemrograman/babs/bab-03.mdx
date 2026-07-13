@@ -1,0 +1,232 @@
+---
+title: "Algoritma Dan Pemrograman - BAB 3: Mengenal Lingkungan Pemrograman Python"
+sidebarTitle: "BAB 3 - Mengenal Lingkungan Pemrograman Python"
+description: "Pada Bab 3 ini, kita akan belajar tentang lingkungan pemrograman Python, termasuk dasar-dasar bahasa, IDE, dan contoh penerapan sesuai jurusan Teknik Sepeda Motor, Teknik Audio Video, dan Tata Busana."
+---
+
+![Banner Mengenal Lingkungan Pemrograman Python](/assets/images/mengenal-lingkungan-pemrograman-python.png)
+
+## Tujuan Pembelajaran
+
+Setelah mempelajari bab ini, peserta didik mampu:
+
+- Menjelaskan apa itu Python dan mengapa dipilih sebagai bahasa pemrograman pertama.
+- Mengidentifikasi komponen utama lingkungan pemrograman Python (IDE, interpreter, terminal).
+- Menulis dan menjalankan program Python sederhana menggunakan fungsi `print()`.
+- Menerapkan urutan instruksi sekuens dalam kasus nyata sesuai jurusan.
+- Mengidentifikasi dan menghindari kesalahan sintaks umum saat menulis kode Python.
+
+## Mengenal Python
+
+Python adalah bahasa pemrograman tingkat tinggi (*high-level programming language*) yang dirancang dengan fokus pada keterbacaan kode. Kata "tingkat tinggi" berarti sintaks atau aturan penulisan Python sangat dekat dengan bahasa manusia, sehingga mudah dipelajari oleh pemula namun sangat andal untuk digunakan oleh profesional.
+
+### Mengapa disebut High Level Language
+
+Karena Python mengabstraksikan detail kompleks dari perangkat keras, programmer dapat fokus pada logika masalah tanpa harus mengurus manajemen memori atau instruksi tingkat mesin.
+
+### Mengapa Python dipilih
+
+Di dunia industri, Python digunakan secara masif untuk:
+
+- **Kecerdasan Artifisial (A.I.) dan Machine Learning:** Mengatur otak komputer agar bisa berpikir cerdas.
+- **Otomatisasi Sistem:** Membuat skrip otomatis untuk mengontrol perangkat keras (*hardware*).
+- **Pengembangan Aplikasi web:** Membangun bagian belakang (*backend*) sistem informasi.
+
+Bahasanya sangat bersih, ringkas, dan menggunakan kosakata bahasa Inggris yang intuitif. Ini menjadikannya pilihan ideal untuk belajar pemrograman dasar.
+
+<Info>
+Python bersifat *case-sensitive*. `Print()` berbeda dengan `print()`.
+</Info>
+
+## Mengenal IDE
+
+Untuk menulis program Python, kita memerlukan perangkat lunak khusus yang disebut **IDE (Integrated Development Environment)** atau Lingkungan Pengembangan Terintegrasi. IDE ibarat sebuah bengkel atau studio lengkap yang menyediakan seluruh peralatan untuk membuat program di satu tempat.
+
+Beberapa perangkat lunak yang sering digunakan untuk mengeksekusi Python di antaranya:
+
+- **Python Interpreter:** Mesin utama yang menerjemahkan kode teks Python menjadi bahasa mesin yang dipahami oleh prosesor.
+- **Thonny IDE:** Perangkat lunak editor yang sangat ringan dan ramah untuk pemula di sekolah.
+- **Visual Studio Code (VS Code):** Editor kode standar industri modern yang memiliki fitur lengkap untuk proyek berskala besar.
+
+### Bagian-Bagian Utama Lingkungan Pemrograman Python
+
+Ketika kalian membuka IDE (seperti Thonny atau VS Code), kalian akan melihat beberapa area utama:
+
+- **Explorer / File Manager:** Bagian untuk mengatur, membuat, dan melihat daftar berkas (*file*) program di dalam komputer.
+- **Code Editor:** Area halaman putih/gelap utama tempat kita menuliskan baris-baris perintah Python.
+- **Terminal / Console:** Jendela tempat komputer menampilkan hasil keluaran (*output*) dari program yang kita jalankan, atau menampilkan pesan kesalahan (*error*) jika penulisan kode kita keliru.
+- **Tombol Run (Ikon Segitiga Hijau):** Tombol kendali untuk memerintahkan komputer segera mengeksekusi dan menjalankan seluruh instruksi di dalam editor kode.
+
+## Sintaks Dasar Python
+
+### Fungsi `print()`
+
+Instruksi bawaan Python yang berfungsi untuk menampilkan informasi berupa teks atau angka ke layar terminal.
+
+### Tanda Kutip (`" "` atau `' '`)
+
+Digunakan untuk mengapit teks (dalam ilmu komputer disebut *String*) di dalam fungsi print agar komputer tahu bahwa objek tersebut adalah teks biasa, bukan sebuah variabel atau perintah sistem.
+
+### Komentar (`#`)
+
+Karakter pagar digunakan untuk menulis catatan kaki di dalam kode. Komputer akan mengabaikan baris yang diawali dengan tanda `#` saat program dijalankan. Komentar berfungsi membantu pemrogram memberikan penjelasan pada kodenya agar mudah dibaca orang lain.
+
+<Warning>
+Jangan lupa menyimpan file dengan ekstensi `.py` sebelum menjalankan program.
+</Warning>
+
+<Tip>
+Biasakan memberi nama file menggunakan huruf kecil dan tanpa spasi, misalnya `latihan1.py`.
+</Tip>
+
+## Praktik: Alur Kerja Pembuatan Program Python
+
+Proses mengeksekusi alur sekuens (*sequence*) pada Python wajib mengikuti prosedur terstruktur berikut:
+
+```mermaid
+flowchart LR
+A[Buka IDE]
+B[Buat File .py]
+C[Tulis Kode]
+D[Klik Run]
+E[Amati Output Terminal]
+A --> B --> C --> D --> E
+```
+
+### Langkah-langkahnya:
+
+1. **Membuka Perangkat Lunak:** Jalankan aplikasi VS Code atau Thonny IDE pada komputer laboratorium.
+2. **Membuat dan Menyimpan Berkas:** Buat dokumen baru (*New File*). Langkah krusial berikutnya adalah menyimpan berkas tersebut dengan ekstensi **`.py`** (misalnya: `latihan1.py`). Ekstensi `.py` memberi tahu komputer bahwa berkas ini berisi instruksi bahasa Python.
+3. **Menulis Instruksi:** Ketik perintah pada editor kode baris demi baris secara berurutan dari atas ke bawah.
+4. **Mengeksekusi Program:** Klik tombol **Run** pada panel kendali atas IDE.
+5. **Evaluasi Hasil:** Lihat ke jendela terminal di bagian bawah. Jika muncul teks sesuai perintah, program berhasil. Jika muncul teks merah bertuliskan *SyntaxError*, periksa kembali penulisan tanda kurung atau tanda kutip pada kode kalian.
+
+## Studi Kasus Kontekstual Penerapan Berdasarkan Jurusan
+
+Untuk memahami bagaimana komputer mengeksekusi teks perintah dari baris pertama hingga akhir secara berurutan (*sequence*), perhatikan contoh simulasi program di layar terminal monitor komputer praktikum berdasarkan bidang keahlian kalian:
+
+### Jurusan Teknik Sepeda Motor (TSM)
+
+*Siswa membuat program simulasi laporan teks untuk membaca kondisi sistem elektronik injeksi motor matic.*
+
+**Kode pada Editor:**
+```python
+# Program Diagnosis Sistem EFI Motor Matic
+print("--- DIAGNOSIS ENGINE CONTROL UNIT ---")
+print("Membaca data sensor...")
+print("Tekanan Bahan Bakar: 294 kPa (NORMAL)")
+print("Suhu Mesin: 85 Derajat Celcius (STABIL)")
+```
+
+**Keluaran pada Terminal:**
+```text
+--- DIAGNOSIS ENGINE CONTROL UNIT ---
+Membaca data sensor...
+Tekanan Bahan Bakar: 294 kPa (NORMAL)
+Suhu Mesin: 85 Derajat Celcius (STABIL)
+```
+
+### Jurusan Teknik Audio Video (TAV)
+
+*Siswa membuat program teks untuk menampilkan menu pengaturan pada perangkat display osiloskop atau penguat suara.*
+
+**Kode pada Editor:**
+```python
+# Program Identifikasi Sinyal Audio Generator
+print("=====================================")
+print("SISTEM KALIBRASI FREKUENSI AUDIO")
+print("=====================================")
+print("Sinyal Input: Gelombang Sinus")
+print("Frekuensi Resonansi: 1000 Hz")
+```
+
+**Keluaran pada Terminal:**
+```text
+=====================================
+SISTEM KALIBRASI FREKUENSI AUDIO
+=====================================
+Sinyal Input: Gelombang Sinus
+Frekuensi Resonansi: 1000 Hz
+```
+
+### Jurusan Tata Busana (TB)
+
+*Siswa membuat program lembar digital untuk mencatat spesifikasi ukuran busana pesanan pelanggan.*
+
+**Kode pada Editor:**
+```python
+# Program Database Ukuran Pelanggan Busana Kerja
+print("--- DATA SHEET DESAINER BUSANA ---")
+print("Nama Pelanggan: Amanda Kirana")
+print("Lingkar Dada   : 92 cm")
+print("Panjang Lengan : 55 cm")
+print("Status Pola    : Siap Gunting")
+```
+
+**Keluaran pada Terminal:**
+```text
+--- DATA SHEET DESAINER BUSANA ---
+Nama Pelanggan: Amanda Kirana
+Lingkar Dada   : 92 cm
+Panjang Lengan : 55 cm
+Status Pola    : Siap Gunting
+```
+
+## Kesalahan Umum
+
+Berikut beberapa kesalahan sintaks yang sering ditemui pemula dan cara mengatasinya:
+
+| Error            | Penyebab                             | Solusi                         |
+| ---------------- | ------------------------------------ | ------------------------------ |
+| SyntaxError      | Kurung tidak lengkap atau tanda kutip hilang | Pastikan setiap `(` memiliki `)` dan setiap kutip memiliki pasangannya |
+| NameError        | Menggunakan nama variabel yang belum didefinisikan | Periksa ejaan variabel dan pastikan didefinisikan sebelum digunakan |
+| IndentationError | Spasi atau tab tidak konsisten pada blok kode | Gunakan spasi (bukan tab) dan pastikan indentasi sama untuk semua statements dalam blok |
+| EOFError         | Input yang dibutuhkan tidak diberikan (misalnya `input()` tanpa masukan) | Pastikan memberikan input ketika diminta atau gunakan nilai default |
+
+## Knowledge Base
+
+| Istilah     | Penjelasan                                                    |
+| ----------- | ------------------------------------------------------------- |
+| Python      | Bahasa pemrograman tingkat tinggi berbasis teks yang populer, mudah dibaca, dan digunakan secara luas di bidang kecerdasan artifisial. |
+| IDE         | Perangkat lunak aplikasi terpadu yang menggabungkan alat editor kode, compiler/interpreter, dan terminal untuk mempermudah aktivitas pemrograman. |
+| Interpreter | Penerjemah kode Python yang mengubah instruksi teks menjadi bahasa mesin. |
+| Syntax      | Aturan penulisan kata kunci, simbol, dan tata bahasa baku yang wajib dipenuhi agar program komputer dapat diproses oleh interpreter tanpa memicu kesalahan. |
+| String      | Jenis tipe data di komputer yang terdiri dari kumpulan karakter teks (huruf, angka, atau simbol) yang dalam penulisannya wajib diapit oleh tanda kutip. |
+| Output      | Hasil eksekusi program yang ditampilkan di terminal atau console. |
+| Ekstensi .py | Format penamaan akhir sebuah berkas digital yang menandakan bahwa berkas tersebut berisi baris kode instruksi bahasa Python. |
+
+## Rangkuman
+
+Python adalah bahasa pemrograman berbasis teks tingkat tinggi yang menggunakan sintaksis sederhana dan lugas. Menulis kode Python membutuhkan lingkungan kerja berupa IDE yang menyediakan editor kode sebagai tempat menulis instruksi, interpreter untuk menerjemahkan perintah, dan terminal untuk menampilkan hasil akhir program. Setiap baris instruksi di dalam file berakhiran `.py` dijalankan secara berurutan dari atas ke bawah (*sequence*), sehingga ketelitian urutan penulisan kata kunci dan simbol sangat menentukan keberhasilan jalannya sebuah program.
+
+## Tugas Individu / Asesmen Sumatif
+
+**Petunjuk Pelaksanaan Tugas:**
+
+1. Nyalakan komputer kalian di laboratorium koding, buka aplikasi IDE yang tersedia (Thonny IDE atau Visual Studio Code).
+2. Kerjakan tugas ini secara mandiri dan penuh konsentrasi. Gunakan kemampuan bernalar kritis kalian untuk memastikan tidak ada kesalahan penulisan simbol (*syntax error*).
+
+**Instruksi Soal Proyek Sederhana:**
+Buatlah sebuah program Python pertama kalian yang menerapkan urutan instruksi sekuens (*sequence*) dengan memenuhi ketentuan spesifik berikut:
+
+1. Buat berkas baru pada IDE dan simpan dengan nama format: `nama_kalian_bab3.py` (pastikan menggunakan akhiran ekstensi `.py`).
+2. Program kalian wajib menampilkan **minimal tiga (3) baris teks** di layar terminal menggunakan fungsi bawaan `print()`.
+3. Spesifikasi isi teks pada setiap baris ditentukan sebagai berikut:
+   * **Baris Pertama:** Menampilkan teks sapaan resmi, contoh: `"Halo Dunia!"` atau `"Selamat Pagi Guru!"`.
+   * **Baris Kedua:** Menampilkan identitas kalian dengan struktur kalimat: `"Nama saya [Tulis Nama Lengkap Kalian]."`
+   * **Baris Ketiga:** Wajib menampilkan kalimat persis seperti berikut: `"Saya sedang belajar Python."`
+4. Jalankan (*Run*) program tersebut hingga berhasil menampilkan hasil teks secara berurutan di terminal tanpa memunculkan pesan kesalahan (*error*).
+
+**Contoh Tampilan Hasil Akhir yang Benar di Terminal:**
+
+```text
+Selamat Pagi Guru!
+Nama saya Ahmad Dani.
+Saya sedang belajar Python.
+```
+
+*Jika program telah berjalan sukses, pertahankan tampilan layar monitor kalian dan tunjukkan hasilnya secara langsung kepada guru pengampu di depan meja praktikum untuk pengambilan nilai asesmen individu kalian. Selamat mencoba dan mulailah mengetik kode pertama kalian!*
+
+<Note>
+Pada bab berikutnya kalian akan mempelajari **variabel dan tipe data**, yaitu cara menyimpan informasi di dalam program Python agar dapat diolah dan digunakan kembali.
+</Note>

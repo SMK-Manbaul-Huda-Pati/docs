@@ -83,6 +83,16 @@
               "materials/literasi-digital/babs/bab-03",
               "materials/literasi-digital/babs/bab-04"
             ]
+          },
+          {
+            "group": "Algoritma & Pemrograman",
+            "pages": [
+              "materials/algoritma-dan-pemrograman/babs/bab-01",
+              "materials/algoritma-dan-pemrograman/babs/bab-02",
+              "materials/algoritma-dan-pemrograman/babs/bab-03",
+              "materials/algoritma-dan-pemrograman/babs/bab-04",
+              "materials/algoritma-dan-pemrograman/babs/bab-05"
+            ]
           }
         ]
       },
